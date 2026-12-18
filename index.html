@@ -1,0 +1,3576 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vaqtga doir muammoli masalalar — Vizual Tushuntirish Studiyasi (1–59)</title>
+  <!-- Google Fonts: Inter (offline fallback included) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* ======================== DESIGN TOKENS ======================== */
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --surface-3: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #cbd5e1;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: #e0e7ff;
+      --emerald: #059669;
+      --emerald-soft: #d1fae5;
+      --rose: #e11d48;
+      --rose-soft: #ffe4e6;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --sky: #0284c7;
+      --sky-soft: #e0f2fe;
+      --shadow: 0 8px 24px -6px rgba(15, 23, 42, 0.08);
+      --radius: 16px;
+      --radius-sm: 10px;
+      --clock-face: #ffffff;
+      --clock-rim: #334155;
+      --led-bg: #0b1120;
+      --led-off: #1e293b;
+      --led-on: #10b981;
+    }
+    html.dark {
+      --bg: #0b1120;
+      --surface: #131c31;
+      --surface-2: #19243d;
+      --surface-3: #243354;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: #2c3e66;
+      --primary: #6366f1;
+      --primary-hover: #818cf8;
+      --primary-soft: rgba(99, 102, 241, 0.22);
+      --emerald: #34d399;
+      --emerald-soft: rgba(16, 185, 129, 0.18);
+      --rose: #fb7185;
+      --rose-soft: rgba(244, 63, 94, 0.18);
+      --amber: #fbbf24;
+      --amber-soft: rgba(245, 158, 11, 0.18);
+      --sky: #38bdf8;
+      --sky-soft: rgba(14, 165, 233, 0.18);
+      --shadow: 0 12px 30px -8px rgba(0, 0, 0, 0.45);
+      --clock-face: #1e293b;
+      --clock-rim: #64748b;
+      --led-bg: #020617;
+      --led-off: #1e293b;
+      --led-on: #34d399;
+    }
+
+    /* ======================== BASE RESET ======================== */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      height: 100%;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    body {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+    button, input {
+      font-family: inherit;
+      color: inherit;
+    }
+    button { cursor: pointer; }
+
+    /* ======================== TOP HEADER ======================== */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 16px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+      flex-shrink: 0;
+      flex-wrap: wrap;
+      z-index: 30;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #4f46e5, #0ea5e9);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 800;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.35);
+    }
+    .brand-title {
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .nav-group, .tool-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
+      transition: all 0.16s ease;
+      user-select: none;
+      white-space: nowrap;
+    }
+    .btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+      transform: translateY(-1px);
+    }
+    .btn:active:not(:disabled) { transform: translateY(0); }
+    .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+      color: #fff;
+    }
+    .btn-emerald {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #fff;
+    }
+    .btn-emerald:hover:not(:disabled) {
+      filter: brightness(1.06);
+      color: #fff;
+      border-color: var(--emerald);
+      background: var(--emerald);
+    }
+    .jump-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .jump-input {
+      width: 44px;
+      border: none;
+      background: transparent;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--primary);
+      outline: none;
+    }
+    .jump-input::-webkit-inner-spin-button,
+    .jump-input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+
+    /* Error notification banner */
+    .error-banner {
+      display: none;
+      background: var(--rose-soft);
+      border-bottom: 1px solid var(--rose);
+      color: var(--rose);
+      padding: 8px 16px;
+      font-size: 13px;
+      font-weight: 700;
+      text-align: center;
+      flex-shrink: 0;
+    }
+    .error-banner.show { display: block; }
+
+    /* ======================== MAIN SPLIT STAGE ======================== */
+    .stage {
+      flex: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
+      gap: 14px;
+      padding: 14px;
+      min-height: 0;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    /* ======================== LEFT PANEL: VISUALIZER ======================== */
+    .visual-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 14px;
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+      flex-shrink: 0;
+    }
+    .cat-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .state-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--sky-soft);
+      color: var(--sky);
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .visual-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 14px;
+      overflow-y: auto;
+      min-height: 280px;
+    }
+    .visual-caption {
+      font-size: 13.5px;
+      font-weight: 700;
+      text-align: center;
+      color: var(--text);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 14px;
+      max-width: 100%;
+      line-height: 1.4;
+    }
+    .visual-sub-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      max-width: 100%;
+    }
+    .chip-btn {
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      transition: all 0.14s ease;
+    }
+    .chip-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .chip-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .chip-btn.good { background: var(--emerald-soft); border-color: var(--emerald); color: var(--emerald); }
+    .chip-btn.bad { background: var(--rose-soft); border-color: var(--rose); color: var(--rose); }
+
+    /* ======================== ANIMATION CONTROL DOCK ======================== */
+    .anim-dock {
+      padding: 10px 14px 12px;
+      background: var(--surface-2);
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .anim-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .anim-btns {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .anim-btn {
+      padding: 7px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 700;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .anim-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .anim-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .anim-btn.play-btn {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      min-width: 118px;
+      justify-content: center;
+    }
+    .anim-btn.play-btn:hover:not(:disabled) {
+      background: var(--primary-hover);
+      color: #fff;
+    }
+    .anim-btn.loop-on {
+      background: var(--emerald-soft);
+      border-color: var(--emerald);
+      color: var(--emerald);
+    }
+    .speed-group {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .speed-pill {
+      padding: 5px 9px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+    .speed-pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .scrubber-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .scrubber {
+      flex: 1;
+      height: 7px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+    .scrub-pct {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--primary);
+      min-width: 40px;
+      text-align: right;
+    }
+    /* Horizontal state jump strip (e.g. #1..#22 for Q11, #1..#44 for Q15) */
+    .state-strip {
+      display: none;
+      gap: 5px;
+      overflow-x: auto;
+      padding: 4px 2px 2px;
+      scrollbar-width: thin;
+      white-space: nowrap;
+      position: relative;
+    }
+    .state-strip.show { display: flex; }
+    .state-pill {
+      padding: 4px 9px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 11.5px;
+      font-weight: 700;
+      flex-shrink: 0;
+      transition: all 0.14s ease;
+    }
+    .state-pill:hover { border-color: var(--primary); color: var(--primary); }
+    .state-pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      transform: scale(1.04);
+    }
+
+    /* ======================== ROTATABLE CLOCK (Q24) ======================== */
+    .rotatable-clock-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      border-radius: 50%;
+      border: 3px dashed var(--border);
+      background: radial-gradient(circle, var(--surface-2) 60%, transparent 100%);
+      cursor: grab;
+      touch-action: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .rotatable-clock-wrap:hover {
+      border-color: var(--primary);
+    }
+    .rotatable-clock-wrap.dragging {
+      cursor: grabbing;
+      border-style: solid;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 8px rgba(79, 70, 229, 0.22);
+    }
+    .rotatable-clock-wrap svg {
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-user-drag: none;
+      display: block;
+    }
+    .rot-handle-badge {
+      position: absolute;
+      bottom: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      pointer-events: none;
+      box-shadow: 0 3px 10px rgba(79, 70, 229, 0.35);
+      white-space: nowrap;
+    }
+    .rot-readout-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+    }
+    .rot-stat {
+      padding: 6px 12px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .rot-slider-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      max-width: 340px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .rot-slider-wrap input[type="range"] {
+      flex: 1;
+      accent-color: var(--primary);
+    }
+
+    /* ======================== 7-SEGMENT LED ======================== */
+    .seg {
+      transition: fill 0.16s ease, filter 0.16s ease;
+    }
+    .seg.clickable { cursor: pointer; }
+    .seg.clickable:hover { opacity: 0.8; }
+
+    /* ======================== TABLES / TIMELINES / CALENDARS ======================== */
+    .viz-table-wrap {
+      width: 100%;
+      max-width: 560px;
+      overflow-x: auto;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .viz-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      text-align: center;
+    }
+    .viz-table th, .viz-table td {
+      padding: 7px 8px;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+    }
+    .viz-table th:last-child, .viz-table td:last-child { border-right: none; }
+    .viz-table tr:last-child td { border-bottom: none; }
+    .viz-table th {
+      background: var(--surface-2);
+      font-weight: 800;
+      color: var(--text);
+    }
+    .viz-cell-hi {
+      background: var(--primary-soft) !important;
+      color: var(--primary) !important;
+      font-weight: 800;
+    }
+    .viz-cell-ok {
+      background: var(--emerald-soft) !important;
+      color: var(--emerald) !important;
+      font-weight: 800;
+    }
+    .viz-cell-bad {
+      background: var(--rose-soft) !important;
+      color: var(--rose) !important;
+      font-weight: 800;
+    }
+    .viz-cell-warn {
+      background: var(--amber-soft) !important;
+      color: var(--amber) !important;
+      font-weight: 800;
+    }
+
+    .arith-board {
+      width: 100%;
+      max-width: 540px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .arith-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      font-size: 14px;
+      font-weight: 700;
+      transition: all 0.2s ease;
+    }
+    .arith-row.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+      transform: scale(1.015);
+    }
+    .arith-row.done {
+      border-color: var(--emerald);
+      background: var(--emerald-soft);
+      color: var(--emerald);
+    }
+    .arith-row.bad {
+      border-color: var(--rose);
+      background: var(--rose-soft);
+      color: var(--rose);
+    }
+
+    .timeline-track {
+      width: 100%;
+      max-width: 560px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .tl-bar {
+      display: flex;
+      width: 100%;
+      height: 44px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+    }
+    .tl-seg {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 800;
+      color: #fff;
+      padding: 0 4px;
+      text-align: center;
+      transition: opacity 0.25s, transform 0.25s;
+      overflow: hidden;
+      white-space: nowrap;
+      border-right: 1px solid rgba(255, 255, 255, 0.35);
+    }
+    .tl-seg:last-child { border-right: none; }
+    .tl-seg.dim { opacity: 0.26; }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 5px;
+      width: 100%;
+      max-width: 440px;
+    }
+    .cal-hdr {
+      text-align: center;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--text-muted);
+      padding: 4px 0;
+    }
+    .cal-day {
+      aspect-ratio: 1;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 12.5px;
+      font-weight: 700;
+      transition: all 0.18s ease;
+    }
+    .cal-day.empty {
+      border-color: transparent;
+      background: transparent;
+    }
+    .cal-day.hi {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      transform: scale(1.05);
+    }
+    .cal-day.alt {
+      background: var(--emerald-soft);
+      border-color: var(--emerald);
+      color: var(--emerald);
+    }
+    .cal-day.warn {
+      background: var(--amber-soft);
+      border-color: var(--amber);
+      color: var(--amber);
+    }
+    .cal-day.bad {
+      background: var(--rose-soft);
+      border-color: var(--rose);
+      color: var(--rose);
+    }
+    .cal-day small { font-size: 9px; font-weight: 800; line-height: 1; }
+
+    .mini-clocks-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      width: 100%;
+    }
+    .mini-opt-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      padding: 8px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: var(--surface-2);
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .mini-opt-card.correct {
+      border-color: var(--emerald);
+      background: var(--emerald-soft);
+      color: var(--emerald);
+    }
+
+    /* ======================== RIGHT PANEL: PROBLEM & STEPS ======================== */
+    .problem-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-height: 0;
+    }
+    .prob-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .prob-num {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .status-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      background: var(--surface-3);
+      color: var(--text-muted);
+    }
+    .status-pill.solved { background: var(--emerald-soft); color: var(--emerald); }
+    .status-pill.wrong { background: var(--rose-soft); color: var(--rose); }
+    .problem-text {
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.55;
+      color: var(--text);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .opt-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13.5px;
+      font-weight: 700;
+      text-align: left;
+      transition: all 0.16s ease;
+    }
+    .opt-btn:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .opt-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--surface-3);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+    .opt-btn.correct {
+      border-color: var(--emerald);
+      background: var(--emerald-soft);
+      color: var(--emerald);
+    }
+    .opt-btn.correct .opt-letter {
+      background: var(--emerald);
+      color: #fff;
+    }
+    .opt-btn.wrong {
+      border-color: var(--rose);
+      background: var(--rose-soft);
+      color: var(--rose);
+    }
+    .opt-btn.wrong .opt-letter {
+      background: var(--rose);
+      color: #fff;
+    }
+
+    .steps-section {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .steps-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .steps-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .steps-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .step-card {
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      font-size: 13.5px;
+      line-height: 1.48;
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .step-card.hidden-step {
+      opacity: 0.36;
+      filter: blur(0.4px);
+    }
+    .step-card.active-step {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      box-shadow: 0 3px 12px rgba(79, 70, 229, 0.14);
+      opacity: 1;
+      filter: none;
+    }
+    .step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .tip-box {
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--amber);
+      background: var(--amber-soft);
+      color: var(--text);
+      font-size: 13px;
+      line-height: 1.45;
+      font-weight: 600;
+    }
+    .tip-box strong { color: var(--amber); }
+
+    /* ======================== MODAL DRAWER (1–59 GRID) ======================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 780px;
+      max-height: 86vh;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.3);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .modal-head {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .modal-title { font-size: 16px; font-weight: 800; }
+    .filter-row {
+      padding: 10px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      background: var(--surface-2);
+    }
+    .grid-wrap {
+      padding: 16px 18px;
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(54px, 1fr));
+      gap: 8px;
+    }
+    .q-tile {
+      height: 48px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 800;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.14s ease;
+    }
+    .q-tile:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+      transform: translateY(-2px);
+    }
+    .q-tile.current {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .q-tile.solved {
+      border-color: var(--emerald);
+      background: var(--emerald-soft);
+      color: var(--emerald);
+    }
+    .q-tile.current.solved {
+      background: var(--emerald);
+      color: #fff;
+    }
+
+    /* ======================== DESKTOP 100vh & MOBILE ======================== */
+    @media (min-width: 980px) {
+      body { height: 100vh; overflow: hidden; }
+      .stage { height: calc(100vh - 60px); overflow: hidden; }
+    }
+    @media (max-width: 979px) {
+      .stage {
+        grid-template-columns: 1fr;
+        overflow: visible;
+      }
+      .card { overflow: visible; }
+      .visual-body { min-height: 290px; }
+      .problem-body { overflow-y: visible; }
+      .options-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .topbar { padding: 8px 10px; gap: 6px; }
+      .brand-sub { display: none; }
+      .btn { padding: 7px 9px; font-size: 12px; }
+      .anim-btn { padding: 6px 8px; font-size: 11.5px; }
+      .anim-btn.play-btn { min-width: 98px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- TOP HEADER BAR -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon">⏱</div>
+      <div>
+        <div class="brand-title">Vaqtga doir muammoli masalalar</div>
+        <div class="brand-sub">Vizual Tushuntirish Studiyasi (1–59)</div>
+      </div>
+    </div>
+
+    <div class="nav-group">
+      <button class="btn" id="prevBtn" title="Oldingi masala (Shift+←)">◀ Oldingi</button>
+      <div class="jump-wrap" title="Masala raqamini kiriting (1–59)">
+        <span>#</span>
+        <input class="jump-input" id="jumpInput" type="number" min="1" max="59" value="1" aria-label="Masala raqami" />
+        <span style="color:var(--text-muted)">/ 59</span>
+      </div>
+      <button class="btn" id="nextBtn" title="Keyingi masala (Shift+→)">Keyingi ▶</button>
+      <button class="btn btn-primary" id="gridBtn" title="Barcha 59 ta masalalar ro'yxati">☰ 1–59</button>
+    </div>
+
+    <div class="tool-group">
+      <button class="btn" id="soundBtn" title="Ovozni yoqish / o'chirish">🔊 Ovoz</button>
+      <button class="btn" id="themeBtn" title="Kunduzgi / Tungi mavzu">🌙 Tun</button>
+      <button class="btn" id="fullBtn" title="To'liq ekran">⛶ To'liq ekran</button>
+    </div>
+  </header>
+
+  <!-- SAFE ERROR NOTIFICATION BANNER -->
+  <div id="errorBanner" class="error-banner" role="alert"></div>
+
+  <!-- MAIN SPLIT STAGE -->
+  <main class="stage">
+    <!-- LEFT PANEL: INTERACTIVE VISUALIZER + ANIMATION CONTROLS -->
+    <section class="card" aria-label="Vizual ko'rgazma">
+      <div class="visual-header">
+        <span class="cat-badge" id="catBadge">🕒 Analog soat</span>
+        <span class="state-badge" id="stateBadge">0 / 0</span>
+      </div>
+
+      <div class="visual-body" id="visualBody"></div>
+
+      <!-- UNIVERSAL ANIMATION CONTROL BAR -->
+      <div class="anim-dock">
+        <div class="anim-row">
+          <div class="anim-btns">
+            <button class="anim-btn" id="animFirstBtn" title="Boshiga (Home)">⏮ Boshiga</button>
+            <button class="anim-btn" id="animPrevBtn" title="Oldingi holat ([)">⏪ Oldingi</button>
+            <button class="anim-btn play-btn" id="animPlayBtn" title="Boshlash / To'xtatish (Space)">▶ Boshlash</button>
+            <button class="anim-btn" id="animNextBtn" title="Keyingi holat (])">⏩ Keyingi</button>
+            <button class="anim-btn" id="animLastBtn" title="Oxiriga (End)">⏭ Oxiriga</button>
+          </div>
+          <div class="speed-group">
+            <button class="speed-pill" data-speed="0.5" title="Sekin (1)">0.5x</button>
+            <button class="speed-pill active" data-speed="1" title="Normal (2)">1x</button>
+            <button class="speed-pill" data-speed="2" title="Tez (3)">2x</button>
+            <button class="anim-btn" id="animLoopBtn" title="Takrorlash (L)">🔁 Takrorlash</button>
+          </div>
+        </div>
+
+        <div class="scrubber-wrap">
+          <input class="scrubber" id="animScrubber" type="range" min="0" max="100" step="1" value="0" aria-label="Animatsiya jarayoni" />
+          <span class="scrub-pct" id="animPctLabel">0%</span>
+        </div>
+
+        <!-- QUICK STATE JUMP PILLS (e.g. Q11: 22 overlaps, Q15: 44 right angles) -->
+        <div class="state-strip" id="stateStrip" aria-label="Tezkor holatlar"></div>
+      </div>
+    </section>
+
+    <!-- RIGHT PANEL: PROBLEM TEXT, OPTIONS, STEPS, TIP -->
+    <section class="card" aria-label="Masala sharti va yechimi">
+      <div class="problem-body">
+        <div class="prob-meta">
+          <span class="prob-num" id="problemNum">Masala #1</span>
+          <span class="status-pill" id="statusPill">⏳ Yechilmagan</span>
+        </div>
+
+        <div class="problem-text" id="problemText"></div>
+
+        <div class="options-grid" id="optionsGrid"></div>
+
+        <div class="steps-section">
+          <div class="steps-head">
+            <span class="steps-title">Qadamma-qadam yechim (<span id="stepCounter">0/0</span>)</span>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button class="btn" id="nextStepBtn">➕ Keyingi qadam</button>
+              <button class="btn btn-emerald" id="allStepsBtn">👁 Barcha qadamlar</button>
+            </div>
+          </div>
+          <div class="steps-list" id="stepsList"></div>
+        </div>
+
+        <div class="tip-box" id="tipBox"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- PROBLEM DRAWER MODAL (1–59) -->
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-label="Masalalar ro'yxati">
+    <div class="modal">
+      <div class="modal-head">
+        <span class="modal-title">📚 Barcha masalalar (1–59)</span>
+        <button class="btn" id="closeModalBtn">✖ Yopish</button>
+      </div>
+      <div class="filter-row" id="filterRow">
+        <button class="chip-btn active" data-filter="all">Barchasi (59)</button>
+        <button class="chip-btn" data-filter="analog">🕒 Analog soat</button>
+        <button class="chip-btn" data-filter="angle">📐 Burchaklar</button>
+        <button class="chip-btn" data-filter="arith">🧮 Hisob va jadval</button>
+        <button class="chip-btn" data-filter="digital">💡 Raqamli va ko'zgu</button>
+        <button class="chip-btn" data-filter="tz">✈️ Vaqt mintaqalari</button>
+        <button class="chip-btn" data-filter="calendar">📅 Kalendar</button>
+      </div>
+      <div class="grid-wrap" id="modalGrid"></div>
+    </div>
+  </div>
+
+<script>
+/* =====================================================================
+   HELPERS, SAFE FORMATTING & WEB AUDIO CHIME SYNTHESIZER
+   ===================================================================== */
+let soundEnabled = true;
+let audioCtx = null;
+
+function pad2(n) {
+  const s = String(Math.floor(Math.abs(n)));
+  return s.length < 2 ? '0' + s : s;
+}
+function padRight5(s) {
+  return (String(s || '') + '     ').slice(0, 5);
+}
+function fmtHM(totalMins) {
+  const m = ((Math.round(totalMins) % 1440) + 1440) % 1440;
+  return pad2(Math.floor(m / 60)) + ':' + pad2(m % 60);
+}
+function fmtHMS(totalSec) {
+  const s = ((Math.round(totalSec) % 86400) + 86400) % 86400;
+  const hh = Math.floor(s / 3600);
+  const mm = Math.floor((s % 3600) / 60);
+  const ss = s % 60;
+  return pad2(hh) + ':' + pad2(mm) + ':' + pad2(ss);
+}
+function showAppError(msg) {
+  const banner = document.getElementById('errorBanner');
+  if (banner) {
+    banner.textContent = 'Xatolik: ' + msg;
+    banner.classList.add('show');
+  }
+}
+function clearAppError() {
+  const banner = document.getElementById('errorBanner');
+  if (banner) {
+    banner.textContent = '';
+    banner.classList.remove('show');
+  }
+}
+
+function getAudioCtx() {
+  if (!soundEnabled) return null;
+  try {
+    if (!audioCtx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) audioCtx = new AC();
+    }
+    if (audioCtx && audioCtx.state === 'suspended') {
+      audioCtx.resume();
+    }
+    return audioCtx;
+  } catch (e) {
+    return null;
+  }
+}
+function playTone(freq, dur, type, vol) {
+  const ctx = getAudioCtx();
+  if (!ctx) return;
+  try {
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = type || 'sine';
+    osc.frequency.value = freq;
+    gain.gain.value = vol || 0.06;
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    const now = ctx.currentTime;
+    gain.gain.setValueAtTime(vol || 0.06, now);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+    osc.start(now);
+    osc.stop(now + dur);
+  } catch (e) {}
+}
+function sfxCorrect() {
+  playTone(523.25, 0.14, 'triangle', 0.08);
+  setTimeout(function () { playTone(659.25, 0.14, 'triangle', 0.08); }, 90);
+  setTimeout(function () { playTone(783.99, 0.24, 'triangle', 0.08); }, 180);
+}
+function sfxWrong() {
+  playTone(240, 0.18, 'sawtooth', 0.05);
+  setTimeout(function () { playTone(180, 0.24, 'sawtooth', 0.05); }, 130);
+}
+function sfxTick() {
+  playTone(720, 0.04, 'sine', 0.03);
+}
+
+/* Exact overlap timestamps starting from 08:00:00 (22 overlaps in 24h) */
+function buildQ11States() {
+  const list = [{ label: 'Boshlanish', min: 8 * 60, sec: 8 * 3600, desc: '08:00:00 — Kuzatuv boshlandi', step: 0 }];
+  for (let k = 8; k <= 29; k++) {
+    const hrs = (k * 12) / 11;
+    const totalSec = hrs * 3600;
+    const idx = k - 7;
+    const tStr = fmtHMS(totalSec);
+    list.push({
+      label: '#' + idx + ' ' + tStr,
+      min: hrs * 60,
+      sec: totalSec,
+      desc: idx + '-uchrashuv: ' + tStr + ' (k = ' + k + ')',
+      step: idx < 11 ? 1 : (idx < 22 ? 2 : 3)
+    });
+  }
+  return list;
+}
+
+/* Exact 5 overlap timestamps between 01:10 and 06:40 */
+function buildQ12States() {
+  const list = [{ label: '01:10', min: 70, sec: 70 * 60, desc: '01:10:00 — Kuzatuv boshlandi', step: 0 }];
+  for (let k = 2; k <= 6; k++) {
+    const hrs = (k * 12) / 11;
+    const totalSec = hrs * 3600;
+    const idx = k - 1;
+    const tStr = fmtHMS(totalSec);
+    list.push({
+      label: '#' + idx + ' ' + tStr,
+      min: hrs * 60,
+      sec: totalSec,
+      desc: idx + '-uchrashuv: ' + tStr + ' (01:10–06:40 oralig\'ida)',
+      step: idx <= 3 ? 1 : 2
+    });
+  }
+  return list;
+}
+
+/* Exact 44 perpendicular (90°) timestamps in 24 hours */
+function buildQ15States() {
+  const list = [{ label: '00:00', min: 0, sec: 0, desc: '00:00:00 — Sutka boshlanishi (0°)', step: 0 }];
+  for (let k = 0; k < 44; k++) {
+    const mins = ((2 * k + 1) * 180) / 11;
+    const totalSec = mins * 60;
+    const idx = k + 1;
+    const tStr = fmtHMS(totalSec);
+    list.push({
+      label: '#' + idx + ' ' + tStr,
+      min: mins,
+      sec: totalSec,
+      desc: idx + '-marta 90° burchak: ' + tStr,
+      step: idx <= 22 ? 1 : (idx < 44 ? 2 : 3)
+    });
+  }
+  return list;
+}
+
+/* Exact mirror map for 7-segment display */
+const SEG_DEF = {
+  '0': ['a','b','c','d','e','f'],
+  '1': ['b','c'],
+  '2': ['a','b','g','e','d'],
+  '3': ['a','b','g','c','d'],
+  '4': ['f','g','b','c'],
+  '5': ['a','f','g','c','d'],
+  '6': ['a','f','g','e','c','d'],
+  '7': ['a','b','c'],
+  '8': ['a','b','c','d','e','f','g'],
+  '9': ['a','b','c','d','f','g'],
+  ' ': []
+};
+const MIRROR_CHAR = { '0':'0', '1':'1', '2':'5', '5':'2', '8':'8', ':':':', ' ':' ' };
+
+function mirrorTimeStr(str) {
+  const arr = str.split('').reverse();
+  let out = '';
+  for (let i = 0; i < arr.length; i++) {
+    out += MIRROR_CHAR[arr[i]] || '?';
+  }
+  return out;
+}
+
+const CAT_META = {
+  analog: { icon: '🕒', name: 'Analog soat' },
+  angle: { icon: '📐', name: 'Burchaklar' },
+  arith: { icon: '🧮', name: 'Hisob va jadval' },
+  digital: { icon: '💡', name: "Raqamli va ko'zgu" },
+  tz: { icon: '✈️', name: 'Vaqt mintaqalari' },
+  calendar: { icon: '📅', name: 'Kalendar' }
+};
+
+/* =====================================================================
+   ALL 59 VERIFIED PROBLEMS DATABASE (PMTESTS PDF)
+   ===================================================================== */
+const PROBLEMS = [
+  {
+    id: 1, cat: 'analog',
+    q: "Agar hozirgi soat rasmdagi holatda bo'lsa (10:10), 2 soat 55 daqiqa oldin soat necha edi?",
+    opts: ["05:15", "07:15", "05:25", "06:25", "13:05"], ans: 1,
+    steps: [
+      "Rasmdagi soatga qaraymiz: soat mili 10 dan biroz o'tgan, minut mili 2 da — demak hozir 10:10.",
+      "2 soat 55 daqiqani ayirish qulay bo'lishi uchun avval 3 soat ayiramiz: 10:10 − 3:00 = 07:10.",
+      "5 daqiqa ortiqcha ayirganimiz uchun 5 daqiqa qayta qo'shamiz: 07:10 + 0:05 = 07:15."
+    ],
+    tip: "55 daqiqa ayirish o'rniga 1 soat ayirib, 5 daqiqa qo'shish — xatosiz va eng tez usul!",
+    viz: { type: 'analog', startMin: 610, endMin: 435, label: '10:10 dan 2 soat 55 daqiqa orqaga → 07:15',
+      states: [
+        { label: '10:10', min: 610, desc: 'Boshlang\'ich holat: 10:10', step: 0 },
+        { label: '−3 soat', min: 430, desc: '3 soat orqaga: 07:10', step: 1 },
+        { label: '+5 min', min: 435, desc: '5 daqiqa qo\'shamiz: 07:15 ✓', step: 2 }
+      ]
+    }
+  },
+  {
+    id: 2, cat: 'arith',
+    q: "Sa'diy Sheroziy 1203-yili Sheroz shahrida tug'ilgan va 1292-yil vafot etgan. U necha yil umr ko'rgan?",
+    opts: ["90", "88", "89", "91"], ans: 2,
+    steps: [
+      "Tug'ilgan yili: 1203-yil.",
+      "Vafot etgan yili: 1292-yil.",
+      "Umr davomiyligini topish uchun ayiramiz: 1292 − 1203 = 89 yil."
+    ],
+    tip: "Yillar farqini topishda 1292 − 1200 = 92, so'ng 92 − 3 = 89 deb og'zaki hisoblang.",
+    viz: { type: 'arith', rows: [
+      { k: "Tug'ilgan yili", v: "1203-yil" },
+      { k: "Vafot etgan yili", v: "1292-yil" },
+      { k: "Hisoblash", v: "1292 − 1203 = 89 yil", done: true }
+    ] }
+  },
+  {
+    id: 3, cat: 'arith',
+    q: "Hisoblang: 8 h 13 min 15 s − 4 h 45 min 50 s",
+    opts: ["4 h 32 min 35 s", "3 h 27 min 25 s", "3 h 37 min 25 s", "3 h 47 min 35 s"], ans: 1,
+    steps: [
+      "Soniyadan boshlaymiz: 15 s dan 50 s ni ayirib bo'lmaydi. 1 min = 60 s qarz olamiz: 8 h 12 min 75 s.",
+      "Endi minut: 12 min dan 45 min ni ayirib bo'lmaydi. 1 h = 60 min qarz olamiz: 7 h 72 min 75 s.",
+      "Ustunlab ayiramiz: (7−4) h (72−45) min (75−50) s = 3 h 27 min 25 s."
+    ],
+    tip: "Vaqtdan qarz olganda 10 emas, har doim 60 qo'shilishini unutmang!",
+    viz: { type: 'arith', rows: [
+      { k: "Boshlang'ich ifoda", v: "8 h 13 min 15 s − 4 h 45 min 50 s" },
+      { k: "1 min = 60 s qarz", v: "8 h 12 min 75 s − 4 h 45 min 50 s" },
+      { k: "1 h = 60 min qarz", v: "7 h 72 min 75 s − 4 h 45 min 50 s" },
+      { k: "Yakuniy natija", v: "3 h 27 min 25 s", done: true }
+    ] }
+  },
+  {
+    id: 4, cat: 'arith',
+    q: "Malika 4-sinf o'quvchisi. Quyidagilardan qaysi biri uning yoshiga yaqinroq?",
+    opts: ["120 soat", "120 kun", "120 hafta", "120 oy", "120 yil"], ans: 3,
+    steps: [
+      "4-sinf o'quvchisi odatda taxminan 10 yoshda bo'ladi.",
+      "Variantlarni yilga aylantiramiz: 120 soat = 5 kun; 120 kun ≈ 4 oy; 120 hafta ≈ 2,3 yil.",
+      "120 oy ÷ 12 = 10 yil! Bu 4-sinf o'quvchisining yoshiga aynan mos keladi."
+    ],
+    tip: "1 yil = 12 oy ekanidan 120 oy = 10 yil ekanini tezda aniqlash mumkin.",
+    viz: { type: 'arith', rows: [
+      { k: "120 soat", v: "120 ÷ 24 = 5 kun" },
+      { k: "120 kun", v: "≈ 4 oy" },
+      { k: "120 hafta", v: "≈ 2,3 yil" },
+      { k: "120 oy", v: "120 ÷ 12 = 10 yil ✓", done: true },
+      { k: "120 yil", v: "Juda katta (keksalik)" }
+    ] }
+  },
+  {
+    id: 5, cat: 'analog',
+    q: "Soatga qarab hozirgi vaqtni toping (11:45). 2 soat 40 minutdan keyin soat necha bo'ladi?",
+    opts: ["14:25", "14:35", "15:15", "14:30"], ans: 0,
+    steps: [
+      "Rasmdagi ko'k soatda minut mili 9 da (45 min), soat mili 12 ga yaqinlashgan: 11:45.",
+      "Avval 2 soat qo'shamiz: 11:45 + 2:00 = 13:45.",
+      "So'ng 40 minut qo'shamiz: 13:45 + 15 min = 14:00, yana 25 min = 14:25."
+    ],
+    tip: "Daqiqalarni to'liq soatgacha to'ldirib qo'shish (45 + 15 = 60, qoldiq 25) xatoning oldini oladi.",
+    viz: { type: 'analog', startMin: 705, endMin: 865, label: '11:45 + 2 soat 40 min → 14:25',
+      states: [
+        { label: '11:45', min: 705, desc: 'Hozirgi vaqt: 11:45', step: 0 },
+        { label: '+2 soat', min: 825, desc: '2 soat qo\'shamiz: 13:45', step: 1 },
+        { label: '+15 min', min: 840, desc: 'To\'liq soat: 14:00', step: 2 },
+        { label: '+25 min', min: 865, desc: 'Yakuniy vaqt: 14:25 ✓', step: 2 }
+      ]
+    }
+  },
+  {
+    id: 6, cat: 'arith',
+    q: "Kichkina shahzoda yashaydigan sayyorada bir yilda 20 oy bor. Har oy esa 6 haftadan iborat. O'sha sayyorada chorak yil necha haftadan iborat?",
+    opts: ["9", "30", "60", "90"], ans: 1,
+    steps: [
+      "Bir yildagi jami haftalar sonini topamiz: 20 × 6 = 120 hafta.",
+      "Chorak yil — bu bir yilning 1/4 qismi.",
+      "120 ÷ 4 = 30 hafta."
+    ],
+    tip: "Yoki avval chorak yildagi oylarni toping: 20 ÷ 4 = 5 oy; 5 × 6 = 30 hafta.",
+    viz: { type: 'arith', rows: [
+      { k: "1 yil", v: "20 oy" },
+      { k: "1 oy", v: "6 hafta" },
+      { k: "1 yil (haftada)", v: "20 × 6 = 120 hafta" },
+      { k: "Chorak yil (1/4)", v: "120 ÷ 4 = 30 hafta", done: true }
+    ] }
+  },
+  {
+    id: 7, cat: 'analog',
+    q: "Katta soatning raqamlari o'rniga \"O'ZBEKISTONDA\" harflari yozilgan (12=O', 1=Z, 2=B, 3=E, 4=K, 5=I, 6=S, 7=T, 8=O, 9=N, 10=D, 11=A). Mehmon soat D dan E minut o'tganda kelib, soat O' dan B minut o'tganda chiqib ketdi. Mehmon qancha vaqt ishxonada bo'lgan?",
+    opts: ["1 h 55 min", "2 h 15 min", "1 h 15 min", "3 h 15 min"], ans: 0,
+    steps: [
+      "Harflarni raqamlarga almashtiramiz: D = 10, E = 3 (3×5 = 15 min) → kelgan vaqti 10:15.",
+      "O' = 12, B = 2 (2×5 = 10 min) → ketgan vaqti 12:10.",
+      "Farqni topamiz: 12:10 − 10:15 = 11:70 − 10:15 = 1 h 55 min."
+    ],
+    tip: "Minut mili har bir harfda 5 daqiqaga ortishini unutmang: B=2 → 10 min, E=3 → 15 min.",
+    viz: { type: 'analog', ozbClock: true, startMin: 615, endMin: 730, label: 'D:E (10:15) → O\':B (12:10) = 1 h 55 min',
+      states: [
+        { label: 'D:E (10:15)', min: 615, desc: 'Kelgan vaqt: D (10) va E (3×5=15) → 10:15', step: 0 },
+        { label: '+1 soat', min: 675, desc: '1 soat o\'tdi → 11:15', step: 1 },
+        { label: 'O\':B (12:10)', min: 730, desc: 'Ketgan vaqt: O\' (12) va B (2×5=10) → 12:10 (+55 min)', step: 2 }
+      ]
+    }
+  },
+  {
+    id: 8, cat: 'arith',
+    q: "Maktabda har bir dars 45 minutdan davom etadi. Birinchi va ikkinchi darsdan keyin 5 minutdan tanaffus, uchinchi darsdan keyin esa 15 minut tanaffus bo'ladi. Birinchi dars boshlangandan to'rtinchi dars tugaguncha qancha vaqt o'tadi?",
+    opts: ["2 h 5 min", "3 h 25 min", "3 h 5 min", "2 h 25 min"], ans: 1,
+    steps: [
+      "4 ta darsning umumiy vaqti: 4 × 45 = 180 minut (3 soat).",
+      "Tanaffuslar (4-darsdan keyingi tanaffus kirmaydi): 5 + 5 + 15 = 25 minut.",
+      "Jami vaqt: 180 + 25 = 205 minut = 3 h 25 min."
+    ],
+    tip: "4 ta dars orasida faqat 3 ta tanaffus bo'ladi!",
+    viz: { type: 'timeline', segments: [
+      { label: '1-dars 45m', w: 45, color: '#4f46e5' },
+      { label: '5m', w: 5, color: '#f59e0b' },
+      { label: '2-dars 45m', w: 45, color: '#4f46e5' },
+      { label: '5m', w: 5, color: '#f59e0b' },
+      { label: '3-dars 45m', w: 45, color: '#4f46e5' },
+      { label: '15m', w: 15, color: '#e11d48' },
+      { label: '4-dars 45m', w: 45, color: '#059669' }
+    ], summary: "Jami: 4×45 + (5+5+15) = 205 min = 3 h 25 min" }
+  },
+  {
+    id: 9, cat: 'arith',
+    q: "Hozir soat 18:25. Adibaning ertaga soat 08:15 da boshlanadigan sport musobaqasi bor. Sport musobaqasining boshlanishiga qancha vaqt qoldi?",
+    opts: ["9 soat 50 daqiqa", "10 soat 10 daqiqa", "10 soat 40 daqiqa", "13 soat 50 daqiqa", "14 soat 15 daqiqa"], ans: 3,
+    steps: [
+      "Bugun yarim tungacha (24:00) qolgan vaqt: 24:00 − 18:25 = 5 soat 35 daqiqa.",
+      "Ertaga 00:00 dan 08:15 gacha: 8 soat 15 daqiqa.",
+      "Qo'shamiz: (5 + 8) soat + (35 + 15) daqiqa = 13 soat 50 daqiqa."
+    ],
+    tip: "Ikki kunga o'tuvchi vaqt masalalarida doimo 24:00 ni «ko'prik» sifatida ishlating.",
+    viz: { type: 'timeline', segments: [
+      { label: '18:25 → 24:00 (5h 35m)', w: 335, color: '#4f46e5' },
+      { label: '00:00 → 08:15 (8h 15m)', w: 495, color: '#0ea5e9' }
+    ], summary: "5 h 35 min + 8 h 15 min = 13 h 50 min" }
+  },
+  {
+    id: 10, cat: 'arith',
+    q: "Quyidagi tengliklardan qaysi biri to'g'ri bajarilgan?",
+    opts: [
+      "12 h 25 s − 3 h 35 s = 8 h 50 s",
+      "24 d 25 min + 2 d 52 min = 27 d 17 min",
+      "7 h 23 min 15 s + 105 s = 7 h 25 min",
+      "15 min 36 s + 305 s = 18 min 41 s"
+    ], ans: 2,
+    steps: [
+      "A) 12 h 25 s − 3 h 35 s = 8 h 59 min 50 s (noto'g'ri, 59 min tushib qolgan).",
+      "B) 25 min + 52 min = 77 min = 1 h 17 min (1 kun emas! Demak noto'g'ri).",
+      "C) 105 s = 1 min 45 s; 23 min 15 s + 1 min 45 s = 25 min → 7 h 25 min (TO'G'RI!).",
+      "D) 305 s = 5 min 5 s; 15 min 36 s + 5 min 5 s = 20 min 41 s (noto'g'ri)."
+    ],
+    tip: "Har bir variantni tekshirishda soniyalarni minutga (÷60), minutlarni soatga (÷60) aylantiring.",
+    viz: { type: 'arith', rows: [
+      { k: "A) 12h 25s − 3h 35s", v: "8h 59m 50s ≠ 8h 50s", bad: true },
+      { k: "B) 24d 25m + 2d 52m", v: "26d 1h 17m ≠ 27d 17m", bad: true },
+      { k: "C) 7h 23m 15s + 105s", v: "7h 23m + 2m = 7h 25m ✓", done: true },
+      { k: "D) 15m 36s + 305s", v: "20m 41s ≠ 18m 41s", bad: true }
+    ] }
+  },
+  {
+    id: 11, cat: 'analog',
+    q: "Fred ertalab soat 8 dan boshlab 24 soat davomida hushyor turib, soatning soat va minut strelkalari ustma-ust tushadigan holatlarni kuzatmoqchi bo'ldi. 24 soatlik vaqt davomida soat va minut strelkalari necha marta uchrashadi?",
+    opts: ["22", "23", "24", "25"], ans: 0,
+    steps: [
+      "Soat millari 12 soatda 11 marta ustma-ust tushadi (12:00 ham 11:00–01:00 oralig'idagi bitta uchrashuvdir).",
+      "08:00 dan 20:00 gacha bo'lgan 12 soatda 11 ta uchrashuv bo'ladi (08:43:38 dan 19:38:11 gacha).",
+      "20:00 dan keyingi kun 08:00 gacha yana 11 ta uchrashuv bo'ladi (20:43:38 dan 07:38:11 gacha).",
+      "Jami 24 soatda: 11 + 11 = 22 marta! Pastdagi tugmalar bilan barchasini bittalab ko'ring."
+    ],
+    tip: "Uchrashuvlar har 12/11 soatda (65 daqiqa 27 soniyada) takrorlanadi. 24 ÷ (12/11) = 22 marta!",
+    viz: { type: 'analog', overlapBadge: true, showSeconds: true, states: buildQ11States() }
+  },
+  {
+    id: 12, cat: 'analog',
+    q: "Soat 01:10 dan soat 06:40 gacha soatning soat va minut strelkalari ustma-ust tushadigan holatlari nechta?",
+    opts: ["3", "4", "5", "6"], ans: 2,
+    steps: [
+      "01:00 dan keyingi birinchi uchrashuv 01:05:27 da bo'lib o'tgan — u 01:10 dan oldin, shuning uchun kirmaydi!",
+      "01:10 dan keyingi uchrashuvlar: 02:10:55, 03:16:22, 04:21:49.",
+      "So'ng: 05:27:16 va 06:32:44 (06:40 dan oldin). Jami: 5 marta!"
+    ],
+    tip: "Chegaradagi uchrashuv vaqtlarini (01:05:27 va 06:32:44) albatta aniq tekshiring.",
+    viz: { type: 'analog', overlapBadge: true, showSeconds: true, states: buildQ12States() }
+  },
+  {
+    id: 13, cat: 'analog',
+    q: "Qaysi vaqt oralig'ida soat va minut mili ustma-ust tushadi?",
+    opts: ["13:03–13:04", "13:04–13:05", "13:05–13:06", "13:06–13:07"], ans: 2,
+    steps: [
+      "12:00 da millar ustma-ust bo'lgan. Keyingi uchrashuv 65 5/11 daqiqadan keyin bo'ladi.",
+      "65 5/11 daqiqa = 1 soat 5 daqiqa 27 soniya.",
+      "Demak uchrashuv 13:05:27 da — ya'ni 13:05–13:06 oralig'ida sodir bo'ladi."
+    ],
+    tip: "Formula: soat × 60/11 minut. 1 × 60/11 = 5 5/11 min ≈ 5 min 27 s.",
+    viz: { type: 'analog', overlapBadge: true, showSeconds: true, states: [
+      { label: '13:00:00', min: 780, sec: 13 * 3600, desc: '13:00:00 — Soat mili 1 da, minut 12 da (30°)', step: 0 },
+      { label: '13:05:00', min: 785, sec: 13 * 3600 + 300, desc: '13:05:00 — Minut mili yetib keldi, lekin soat mili biroz oldinda!', step: 1 },
+      { label: '13:05:27', min: 785.45, sec: 13 * 3600 + 327, desc: '13:05:27 — Aynan ustma-ust tushdi! (13:05–13:06) ✓', step: 2 }
+    ] }
+  },
+  {
+    id: 14, cat: 'angle',
+    q: "Quyidagi vaqtlardan qaysi birida soat va minut mili orasidagi burchak 90° ga teng bo'ladi?",
+    opts: ["13:30", "15:30", "21:10", "03:00"], ans: 3,
+    steps: [
+      "13:30 da burchak = |30×1,5 − 6×30| = |45 − 180| = 135°.",
+      "15:30 da burchak = |30×3,5 − 180| = 75°.",
+      "21:10 da burchak = 360 − |275 − 60| = 145°.",
+      "03:00 da soat mili 3 da, minut mili 12 da → burchak = 3 × 30° = 90°!"
+    ],
+    tip: "Formula: |30·H − 5,5·M|. Agar 180° dan katta chiqsa, 360° dan ayiring.",
+    viz: { type: 'angle', states: [
+      { label: '13:30 (135°)', h: 1, m: 30, desc: '13:30 — burchak 135°', step: 0 },
+      { label: '15:30 (75°)', h: 3, m: 30, desc: '15:30 — burchak 75°', step: 1 },
+      { label: '21:10 (145°)', h: 9, m: 10, desc: '21:10 — burchak 145°', step: 2 },
+      { label: '03:00 (90°) ✓', h: 3, m: 0, desc: '03:00 — Aynan 90° (perpendikulyar)!', step: 3 }
+    ] }
+  },
+  {
+    id: 15, cat: 'angle',
+    q: "Bir sutkada soat va minut mili necha marta o'zaro perpendikulyar (90°) holatda bo'ladi?",
+    opts: ["24", "42", "44", "48"], ans: 2,
+    steps: [
+      "Odatda har soatda 2 marta 90° bo'ladi (24 × 2 = 48).",
+      "Ammo 03:00, 09:00, 15:00 va 21:00 lar qo'shni soatlar uchun umumiy bitta holatdir (−4 ta).",
+      "Demak 12 soatda 22 marta, 1 sutkada (24 soatda) 44 marta! Pastki tugmalar orqali barchasini ko'ring."
+    ],
+    tip: "Ustma-ust tushish: 22 marta; qarama-qarshi (180°): 22 marta; 90°: 44 marta (2×22).",
+    viz: { type: 'angle', showSeconds: true, states: buildQ15States() }
+  },
+  {
+    id: 16, cat: 'angle',
+    q: "Soat 04:00 da soat va minut mili orasidagi burchak necha gradus bo'ladi?",
+    opts: ["120°", "135°", "105°", "100°"], ans: 0,
+    steps: [
+      "Soatning to'liq doirasi 360°, 12 ta bo'limning har biri 360° ÷ 12 = 30°.",
+      "04:00 da millar orasida 4 ta bo'lim bor.",
+      "4 × 30° = 120°."
+    ],
+    tip: "Har bir soat belgisi orasi 30°, har bir minut belgisi orasi 6°.",
+    viz: { type: 'angle', states: [
+      { label: '00:00 (0°)', h: 0, m: 0, desc: '00:00 — 0°', step: 0 },
+      { label: '02:00 (60°)', h: 2, m: 0, desc: '2 bo\'lim = 60°', step: 1 },
+      { label: '04:00 (120°) ✓', h: 4, m: 0, desc: '4 × 30° = 120° ✓', step: 2 }
+    ] }
+  },
+  {
+    id: 17, cat: 'angle',
+    q: "Soat 02:30 da soat va minut mili orasidagi burchakni toping.",
+    opts: ["120°", "135°", "105°", "100°"], ans: 2,
+    steps: [
+      "Minut mili 6 da: 30 × 6° = 180°.",
+      "Soat mili 2 bilan 3 ning qoq o'rtasida: 2 × 30° + 30 × 0,5° = 75°.",
+      "Farq: |180° − 75°| = 105°."
+    ],
+    tip: "Minut mili yurganda soat mili ham har daqiqada 0,5° ga siljiydi!",
+    viz: { type: 'angle', states: [
+      { label: '02:00 (60°)', h: 2, m: 0, desc: '02:00 — soat mili 60°, minut 0°', step: 0 },
+      { label: '02:15 (22,5°)', h: 2, m: 15, desc: '02:15 — soat mili 67,5°, minut 90°', step: 1 },
+      { label: '02:30 (105°) ✓', h: 2, m: 30, desc: '02:30 — |180° − 75°| = 105° ✓', step: 2 }
+    ] }
+  },
+  {
+    id: 18, cat: 'angle',
+    q: "Soat 10:30 da soat va minut mili orasidagi burchakni toping.",
+    opts: ["120°", "135°", "105°", "100°"], ans: 1,
+    steps: [
+      "Minut mili 6 da: 180°.",
+      "Soat mili 10 bilan 11 ning o'rtasida: 10 × 30° + 15° = 315°.",
+      "Burchak: 315° − 180° = 135°."
+    ],
+    tip: "Tez formula: |30×10 − 5,5×30| = |300 − 165| = 135°.",
+    viz: { type: 'angle', states: [
+      { label: '10:00 (60°)', h: 10, m: 0, desc: '10:00 — 60°', step: 0 },
+      { label: '10:15 (142,5°)', h: 10, m: 15, desc: '10:15 — soat 307,5°, minut 90°', step: 1 },
+      { label: '10:30 (135°) ✓', h: 10, m: 30, desc: '10:30 — 315° − 180° = 135° ✓', step: 2 }
+    ] }
+  },
+  {
+    id: 19, cat: 'angle',
+    q: "Hozir soat millari 9 ni ko'rsatmoqda. 1 soatdan so'ng soat va minut millari orasidagi burchak necha gradusni tashkil qiladi?",
+    opts: ["60°", "90°", "30°", "120°"], ans: 0,
+    steps: [
+      "Hozir soat 09:00 (burchak 90°).",
+      "1 soatdan keyin soat 10:00 bo'ladi.",
+      "10 va 12 orasida 2 ta bo'lim bor: 2 × 30° = 60°."
+    ],
+    tip: "Kichik burchak olinadi: 300° emas, 360° − 300° = 60°.",
+    viz: { type: 'angle', states: [
+      { label: '09:00 (90°)', h: 9, m: 0, desc: 'Hozir: 09:00 → 90°', step: 0 },
+      { label: '09:30 (105°)', h: 9, m: 30, desc: 'Yarim soat o\'tdi: 09:30', step: 1 },
+      { label: '10:00 (60°) ✓', h: 10, m: 0, desc: '1 soatdan so\'ng: 10:00 → 60° ✓', step: 2 }
+    ] }
+  },
+  {
+    id: 20, cat: 'arith',
+    q: "Muslimaga 5 soatlik ish berildi. U har safar 90 daqiqa uzluksiz ishlaydi va 10 daqiqa dam oladi. Keyin boshqa dam olmaydi. Agar u 08:15 da ishini boshlagan bo'lsa, ishni qachon tugatadi?",
+    opts: ["13:15", "13:25", "13:45", "14:45"], ans: 2,
+    steps: [
+      "5 soat = 300 daqiqa sof ish.",
+      "300 = 90 + 90 + 90 + 30. Demak 3 ta 90 daqiqalik bo'lakdan keyin 10 daqiqadan jami 30 daqiqa dam oladi.",
+      "Umumiy vaqt: 300 + 30 = 330 daqiqa = 5 soat 30 daqiqa.",
+      "Tugash vaqti: 08:15 + 5:30 = 13:45."
+    ],
+    tip: "Oxirgi 30 daqiqa ishlagandan keyin dam olish qo'shilmaydi!",
+    viz: { type: 'timeline', segments: [
+      { label: '90m (08:15)', w: 90, color: '#4f46e5' },
+      { label: '10m', w: 10, color: '#f59e0b' },
+      { label: '90m', w: 90, color: '#4f46e5' },
+      { label: '10m', w: 10, color: '#f59e0b' },
+      { label: '90m', w: 90, color: '#4f46e5' },
+      { label: '10m', w: 10, color: '#f59e0b' },
+      { label: '30m → 13:45', w: 30, color: '#059669' }
+    ], summary: "300 min ish + 30 min dam = 330 min → 13:45" }
+  },
+  {
+    id: 21, cat: 'arith',
+    q: "Shifoxona har kuni ertalab soat 08:00 dan kechki soat 17:00 gacha ishlaydi. Har bir bemor uchun 20 daqiqalik qabul vaqti ajratiladi. Har bir tish shifokori tushlik uchun 60 daqiqalik tanaffus oladi va boshqa tanaffus olmaydi. Shifoxonada uch nafar tish shifokori ishlaydi. Bir kunda shifoxona ko'pi bilan nechta bemorga xizmat ko'rsatishi mumkin?",
+    opts: ["63 nafar", "72 nafar", "81 nafar", "90 nafar"], ans: 1,
+    steps: [
+      "Ish vaqti: 17:00 − 08:00 = 9 soat = 540 daqiqa.",
+      "Tushlikni ayiramiz: 540 − 60 = 480 daqiqa (8 soat sof ish).",
+      "1 shifokor: 480 ÷ 20 = 24 bemor. 3 shifokor: 24 × 3 = 72 bemor."
+    ],
+    tip: "1 soatda 60 ÷ 20 = 3 bemor → 8 soat × 3 bemor × 3 shifokor = 72.",
+    viz: { type: 'arith', rows: [
+      { k: "08:00 → 17:00", v: "9 soat = 540 min" },
+      { k: "Tushliksiz sof ish", v: "540 − 60 = 480 min (8 h)" },
+      { k: "1 shifokor qabuli", v: "480 ÷ 20 = 24 bemor" },
+      { k: "3 shifokor jami", v: "24 × 3 = 72 nafar ✓", done: true }
+    ] }
+  },
+  {
+    id: 22, cat: 'arith',
+    q: "Akademik litsey har kuni soat 7:30 da ochiladi va soat 16:45 da yopiladi. Har bir darsga 45 daqiqa vaqt ajratilgan va bir o'qituvchi tomonidan o'tiladi. Kun davomida 1 soat tushlik uchun tanaffus beriladi va boshqa tanaffus berilmaydi. Akademik litseyda ikki nafar o'qituvchi ishlaydi. Bir kunda akademik litseyda ko'pi bilan nechta dars o'tilishi mumkin?",
+    opts: ["22 ta", "28 ta", "20 ta", "16 ta"], ans: 0,
+    steps: [
+      "Umumiy vaqt: 16:45 − 07:30 = 9 soat 15 daqiqa = 555 daqiqa.",
+      "Tushlikni ayiramiz: 555 − 60 = 495 daqiqa.",
+      "1 o'qituvchi: 495 ÷ 45 = 11 dars. 2 o'qituvchi: 11 × 2 = 22 ta dars."
+    ],
+    tip: "495 = 450 + 45 → 10 + 1 = 11 ta dars.",
+    viz: { type: 'arith', rows: [
+      { k: "07:30 → 16:45", v: "9 h 15 min = 555 min" },
+      { k: "Tushlikdan tashqari", v: "555 − 60 = 495 min" },
+      { k: "1 o'qituvchi", v: "495 ÷ 45 = 11 ta dars" },
+      { k: "2 o'qituvchi jami", v: "11 × 2 = 22 ta ✓", done: true }
+    ] }
+  },
+  {
+    id: 23, cat: 'arith',
+    q: "Klinika soat 9:00 dan 17:00 gacha ishlaydi. Har bir bemor tashrifiga 15 daqiqa vaqt ajratiladi va har bir shifokorda 30 daqiqalik tushlik vaqti ajratilgan. Agar klinikada 4 ta shifokor ishlaydigan bo'lsa, bir kunda nechta bemor qabul qilinishi mumkin?",
+    opts: ["30", "32", "112", "120"], ans: 3,
+    steps: [
+      "Umumiy vaqt: 17:00 − 09:00 = 8 soat = 480 daqiqa.",
+      "Tushlikni ayiramiz: 480 − 30 = 450 daqiqa.",
+      "1 shifokor: 450 ÷ 15 = 30 bemor. 4 shifokor: 30 × 4 = 120 bemor."
+    ],
+    tip: "1 soatda 4 bemor. 7,5 soat × 4 = 30 bemor/shifokor.",
+    viz: { type: 'arith', rows: [
+      { k: "09:00 → 17:00", v: "8 soat = 480 min" },
+      { k: "Tushliksiz sof ish", v: "480 − 30 = 450 min" },
+      { k: "1 shifokor qabuli", v: "450 ÷ 15 = 30 bemor" },
+      { k: "4 shifokor jami", v: "30 × 4 = 120 bemor ✓", done: true }
+    ] }
+  },
+  {
+    id: 24, cat: 'analog',
+    q: "Yotoqxonamdagi soatni ukam 180° ga aylantirib ilib qo'yibdi. Bu soat 2 h 15 minutdan keyin qanday ko'rinadi? (Namuna: haqiqiy vaqt 01:00 bo'lib, teskari holatda ko'rinadi — soatni sichqoncha bilan aylantirib tekshiring!)",
+    opts: ["A (09:45 ko'rinishi)", "B (03:15 to'g'ri)", "C (08:30 ko'rinishi)", "D (07:15 ko'rinishi)"], ans: 0,
+    steps: [
+      "Soatni sichqoncha (yoki barmoq) bilan ushlab 180° ga aylantiring: tepasidagi qizil «12» belgisi yuqoriga chiqadi!",
+      "Haqiqiy vaqt: 01:00 (teskari ilinganda soat mili 7 da, minut mili 6 da ko'rinadi).",
+      "2 soat 15 daqiqa qo'shamiz: 01:00 + 2:15 = 03:15.",
+      "Endi 03:15 ni yana 180° teskari aylantiramiz: soat mili 9 dan sal o'tadi, minut mili 9 da (≈ 09:45 ko'rinishi) — A variant!"
+    ],
+    tip: "180° ga aylantirilgan soatda har bir raqam qarama-qarshi raqamga tushadi: 12↔6, 3↔9, 1↔7, 2↔8!",
+    viz: {
+      type: 'rotatableClock',
+      startMin: 60,
+      endMin: 195,
+      initialRot: 180,
+      states: [
+        { label: '180° (01:00)', min: 60, rot: 180, desc: 'Teskari ilingan holat (180°). Haqiqiy vaqt: 01:00', step: 0 },
+        { label: '0° to\'g\'ri', min: 60, rot: 0, desc: 'To\'g\'ri o\'ngladik (0°)! Aniq ko\'rinadi: 01:00', step: 1 },
+        { label: '+2h 15m (03:15)', min: 195, rot: 0, desc: '2 soat 15 min o\'tdi → haqiqiy vaqt: 03:15', step: 2 },
+        { label: '180° natija (A)', min: 195, rot: 180, desc: 'Yana 180° teskari → minut mili 9 da, soat mili 9 dan o\'tgan (A) ✓', step: 3 }
+      ]
+    }
+  },
+  {
+    id: 25, cat: 'arith',
+    q: "Avtobus qatnov jadvalining 5 ta qismi yirtilgan. Shifoxona → Supermarket → Maktab → Universitet oralig'i doimiy qonuniyatda: (b) va (e) vaqtlar orasidagi farq qancha?",
+    opts: ["4 h 25 min", "2 h 45 min", "4 h 10 min", "4 h 45 min"], ans: 2,
+    steps: [
+      "Qonuniyatni topamiz: Shifoxona → Supermarket (+30 min), Supermarket → Maktab (+45 min), Maktab → Universitet (+65 min).",
+      "1:30 pm reys: Supermarket 2:00 pm → (b) Maktab = 2:00 + 45 min = 2:45 pm.",
+      "4:35 pm reys: (a) = 5:05 pm → (c) = 5:50 pm → (e) Universitet = 5:50 + 65 min = 6:55 pm.",
+      "Farq: 6:55 pm − 2:45 pm = 4 h 10 min."
+    ],
+    tip: "Jadval bo'ylab har bir ustundagi farqlar bir xil ekanligini tekshiring.",
+    viz: { type: 'table', headers: ['Bekat', '1-reys', '2-reys', '3-reys', '4-reys'],
+      rows: [
+        ['Shifoxona', '8:25 am', '11:45 am', '1:30 pm', '4:35 pm'],
+        ['Supermarket (+30m)', '8:55 am', '12:15 pm', '2:00 pm', '(a) 5:05 pm'],
+        ['Maktab (+45m)', '9:40 am', '1:00 pm', '(b) 2:45 pm', '(c) 5:50 pm'],
+        ['Universitet (+65m)', '10:45 am', '2:05 pm', '(d) 3:50 pm', '(e) 6:55 pm']
+      ],
+      highlights: [[2,3,'viz-cell-hi'], [3,4,'viz-cell-ok']],
+      summary: "(e) 6:55 pm − (b) 2:45 pm = 4 h 10 min ✓"
+    }
+  },
+  {
+    id: 26, cat: 'analog',
+    q: "Bir soatning soniyalari tezligi odatdagi soatga nisbatan 20% ga tez. Ushbu soat odatdagi soat 4:00 bo'lganda ishga tushirildi. Odatdagi soat 10:00 bo'lganda bu soat qaysi vaqtni ko'rsatadi?",
+    opts: ["10:12", "10:30", "11:00", "11:12", "11:15"], ans: 3,
+    steps: [
+      "Odatdagi soatda o'tgan vaqt: 10:00 − 04:00 = 6 soat.",
+      "20% tez soat 6 soatda 6 × 20% = 1,2 soat ortiqcha yuradi.",
+      "1,2 soat = 1 soat 12 daqiqa.",
+      "Tez soat ko'rsatkichi: 10:00 + 1:12 = 11:12."
+    ],
+    tip: "Tezlik +20% bo'lsa, har 1 soatda +12 daqiqa oldinga ketadi (6 × 12 = 72 min = 1 h 12 min).",
+    viz: { type: 'dualClock',
+      states: [
+        { label: '04:00', m1: 240, m2: 240, desc: 'Boshlanish: ikkala soat 04:00', step: 0 },
+        { label: '06:00', m1: 360, m2: 384, desc: '2 soat o\'tdi: tez soat +24 min (06:24)', step: 1 },
+        { label: '08:00', m1: 480, m2: 528, desc: '4 soat o\'tdi: tez soat +48 min (08:48)', step: 2 },
+        { label: '10:00 → 11:12', m1: 600, m2: 672, desc: '6 soat o\'tdi: tez soat +72 min → 11:12 ✓', step: 3 }
+      ]
+    }
+  },
+  {
+    id: 27, cat: 'digital',
+    q: "Hozir raqamli soat 10:56 ni ko'rsatmoqda. Raqamli soat aynan yuqoridagi raqamlar (1, 0, 5, 6) dan tashkil topgan keyingi vaqtni ko'rsatgunicha qancha vaqt o'tadi?",
+    opts: ["9 min", "128 min", "209 min", "244 min", "250 min"], ans: 4,
+    steps: [
+      "10 soat ichida 5 va 6 dan boshqa to'g'ri daqiqa yo'q (65 bo'lmaydi).",
+      "Keyingi mumkin bo'lgan soat: 15:xx (11, 12, 13, 14 da bu raqamlar yo'q).",
+      "Qolgan 0 va 6 dan eng kichik daqiqa: 06 → 15:06.",
+      "Farq: 15:06 − 10:56 = 4 h 10 min = 250 minut."
+    ],
+    tip: "Raqamlar joylashuvida eng kichik keyingi soat va eng kichik daqiqani tanlang.",
+    viz: { type: 'digital', states: [
+      { label: '10:56', time: '10:56', desc: 'Hozirgi vaqt: 10:56 {1, 0, 5, 6}', step: 0 },
+      { label: '11:00..14:59', time: '14:59', desc: '11–14 soatlar {1,0,5,6} dan tuzilmaydi', step: 1 },
+      { label: '15:06 (+250m)', time: '15:06', desc: 'Keyingi vaqt: 15:06 → 4 h 10 min = 250 min ✓', step: 2 }
+    ] }
+  },
+  {
+    id: 28, cat: 'digital',
+    q: "Hozir raqamli soat 13:56 ni ko'rsatmoqda. Raqamli soat aynan yuqoridagi raqamlar (1, 3, 5, 6) dan tashkil topgan keyingi vaqtni ko'rsatgunicha qancha vaqt o'tadi?",
+    opts: ["9 min", "100 min", "109 min", "144 min", "150 min"], ans: 1,
+    steps: [
+      "13:xx da boshqa to'g'ri daqiqa yo'q (65 noto'g'ri).",
+      "Keyingi mos soat: 15:xx. Qolgan raqamlar: {3, 6}.",
+      "Eng kichik to'g'ri daqiqa: 36 → 15:36.",
+      "Farq: 15:36 − 13:56 = 1 h 40 min = 100 minut."
+    ],
+    tip: "13:56 dan 14:00 gacha 4 min, 14:00 dan 15:36 gacha 96 min → 4 + 96 = 100 min.",
+    viz: { type: 'digital', states: [
+      { label: '13:56', time: '13:56', desc: 'Hozir: 13:56 {1, 3, 5, 6}', step: 0 },
+      { label: '15:00 (+64m)', time: '15:00', desc: 'Keyingi mos soat: 15:xx', step: 1 },
+      { label: '15:36 (+100m)', time: '15:36', desc: 'Natija: 15:36 → 100 min ✓', step: 2 }
+    ] }
+  },
+  {
+    id: 29, cat: 'digital',
+    q: "Elektron soat hozir 03:27 ni ko'rsatmoqda. Ushbu soat faqat 0, 2, 3 va 7 raqamlaridan (barchasidan) tuzilgan keyingi eng yaqin vaqtni ko'rsatgunicha necha minut o'tadi?",
+    opts: ["263 min", "245 min", "240 min", "238 min", "236 min"], ans: 4,
+    steps: [
+      "03:xx da 2 va 7 dan boshqa to'g'ri daqiqa yo'q (72 noto'g'ri).",
+      "Keyingi mos soat: 07:xx. Qolgan raqamlar: {2, 3}.",
+      "Eng kichik daqiqa: 23 → 07:23.",
+      "Farq: 07:23 − 03:27 = 3 h 56 min = 180 + 56 = 236 minut."
+    ],
+    tip: "07:27 − 03:27 = 240 min, minus 4 min = 236 min!",
+    viz: { type: 'digital', states: [
+      { label: '03:27', time: '03:27', desc: 'Boshlanish: 03:27 {0, 2, 3, 7}', step: 0 },
+      { label: '07:00', time: '07:00', desc: 'Keyingi soat: 07:xx', step: 1 },
+      { label: '07:23 (+236m)', time: '07:23', desc: 'Natija: 07:23 → 3 h 56 min = 236 min ✓', step: 2 }
+    ] }
+  },
+  {
+    id: 30, cat: 'digital',
+    q: "Mening soatim 03:45 bo'lganda to'rtta har xil raqamni ko'rsatdi. Keyingi safar ekranda to'rtta mutlaqo boshqacha raqam ko'rsatilguncha qancha vaqt o'tadi (hech biri 0, 3, 4, 5 bo'lmasligi kerak)?",
+    opts: ["3 soat 12 daqiqa", "9 soat 22 daqiqa", "12 soat 22 daqiqa", "12 soat 42 daqiqa"], ans: 3,
+    steps: [
+      "Ruxsat etilgan raqamlar: {1, 2, 6, 7, 8, 9}. (0, 3, 4, 5 taqiqlangan!)",
+      "0 dan boshlanuvchi soat bo'lmaydi. 12:xx bo'lsa, daqiqa o'nligi 1–5 dan olinishi kerak, lekin 1 va 2 band yoki 3,4,5 taqiqlangan!",
+      "Demak soat: 16:xx (eng kichik). Qolgan eng kichik daqiqa: 27 → 16:27!",
+      "Farq: 16:27 − 03:45 = 12 soat 42 daqiqa."
+    ],
+    tip: "Daqiqaning birinchi raqami 0..5 bo'lishi shart. 0,3,4,5 taqiqlangach faqat 1 va 2 qoladi!",
+    viz: { type: 'digital', states: [
+      { label: '03:45', time: '03:45', desc: 'Taqiqlangan raqamlar: {0, 3, 4, 5}', step: 0 },
+      { label: '12:?? (xato)', time: '12:67', desc: '12 da o\'nlikka 1/2/0/3/4/5 qo\'yib bo\'lmaydi!', step: 1 },
+      { label: '16:27 ✓', time: '16:27', desc: 'Eng yaqin to\'g\'ri vaqt: 16:27 (+12h 42m) ✓', step: 2 }
+    ] }
+  },
+  {
+    id: 31, cat: 'digital',
+    q: "Poyezd Termizga 18:24 da yetib keldi. Mahmud elektron tablodagi raqamlar yig'indisi 15 ga teng ekaniga ahamiyat berdi. U vokzaldan uyiga yetib borganida raqamlar yig'indisi eng katta qiymatga erishgan edi. U qancha vaqtda uyga yetib borgan bo'lishi mumkin?",
+    opts: ["35 min", "1 h 35 min", "3 h 58 min", "4 h 25 min", "13 h 35 min"], ans: 1,
+    steps: [
+      "24 soatlik elektron soatda eng katta raqamlar yig'indisi: 19:59 (1 + 9 + 5 + 9 = 24).",
+      "Tekshirish: 23:59 → 2 + 3 + 5 + 9 = 19 (24 dan kichik!); 09:59 → 23.",
+      "18:24 dan 19:59 gacha: 19:59 − 18:24 = 1 h 35 min."
+    ],
+    tip: "23:59 dan ko'ra 19:59 da raqamlar yig'indisi katta: 1+9+5+9 = 24!",
+    viz: { type: 'digital', states: [
+      { label: '18:24 (15)', time: '18:24', desc: '1+8+2+4 = 15 (vokzal)', step: 0 },
+      { label: '18:59 (23)', time: '18:59', desc: '1+8+5+9 = 23 (hali maksimum emas)', step: 1 },
+      { label: '19:59 (24) ✓', time: '19:59', desc: '1+9+5+9 = 24 MAKSIMUM! (+1 h 35 min) ✓', step: 2 }
+    ] }
+  },
+  {
+    id: 32, cat: 'digital',
+    q: "24 soatlik raqamli soatda 12:21 da vaqt bir xil oldinga va orqaga o'qiladi (palindrom). Keyingi shunday fursatga qadar qancha vaqt bor?",
+    opts: ["21 min", "49 min", "1 h 10 min", "1 h 59 min"], ans: 2,
+    steps: [
+      "12:21 palindrom. 12 soatda boshqa palindrom yo'q.",
+      "Keyingi soat 13:xx → teskarisi 31: 13:31!",
+      "Farq: 13:31 − 12:21 = 1 h 10 min."
+    ],
+    tip: "10:01, 11:11, 12:21, 13:31, 14:41, 15:51 — orasi doimo 70 min (1 h 10 min)!",
+    viz: { type: 'digital', states: [
+      { label: '12:21', time: '12:21', desc: '12:21 ↔ 12:21 (palindrom)', step: 0 },
+      { label: '13:00', time: '13:00', desc: '13:xx soatga o\'tamiz', step: 1 },
+      { label: '13:31 (+1h10m)', time: '13:31', desc: '13:31 ↔ 13:31 (+1 h 10 min) ✓', step: 2 }
+    ] }
+  },
+  {
+    id: 33, cat: 'digital',
+    q: "Soat 15:51 da vaqt bir xil oldinga va orqaga o'qiladi. Keyingi shunday fursatga qadar qancha vaqt bor?",
+    opts: ["4 h 11 min", "3 h 49 min", "3 h 10 min", "2 h 59 min"], ans: 0,
+    steps: [
+      "16:61, 17:71, 18:81, 19:91 — barchasi noto'g'ri daqiqa!",
+      "Keyingi to'g'ri palindrom: 20:02.",
+      "Farq: 20:02 − 15:51 = 4 h 11 min."
+    ],
+    tip: "16, 17, 18, 19 soatlari palindrom bera olmaydi, chunki 61, 71, 81, 91 daqiqa yo'q.",
+    viz: { type: 'digital', states: [
+      { label: '15:51', time: '15:51', desc: 'Palindrom: 15:51', step: 0 },
+      { label: '16:61 (yo\'q)', time: '16:61', desc: '16:61..19:91 mumkin emas!', step: 1 },
+      { label: '20:02 (+4h11m)', time: '20:02', desc: 'Keyingi palindrom: 20:02 (+4 h 11 min) ✓', step: 2 }
+    ] }
+  },
+  {
+    id: 34, cat: 'digital',
+    q: "24 soatlik raqamli soatda (00:00–23:59) nolni o'z ichiga olmagan vaqtlarda daqiqalardagi raqamlar ko'paytmasi soatdagi songa teng bo'lgan nechta turli juftlik raqamlar mavjud? (masalan, 12:34 va 12:43 bitta hisoblanadi)",
+    opts: ["6", "7", "9", "10"], ans: 2,
+    steps: [
+      "Nolsiz soatlar: 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 22, 23.",
+      "12 = {2,6} va {3,4} (2 ta); 14 = {2,7} (1 ta); 15 = {3,5} (1 ta).",
+      "16 = {2,8} va {4,4} (2 ta); 18 = {2,9} va {3,6} (2 ta); 21 = {3,7} (1 ta).",
+      "Tub sonlar (11,13,17,19,23) va 22 bo'lmaydi. Jami: 2+1+1+2+2+1 = 9 ta juftlik!"
+    ],
+    tip: "Raqamlardan kamida bittasi 1..5 oralig'ida bo'lishi kerak (masalan, 26 → 12:26).",
+    viz: { type: 'digital', states: [
+      { label: '12:26', time: '12:26', desc: '1/9: 2×6 = 12', step: 1 },
+      { label: '12:34', time: '12:34', desc: '2/9: 3×4 = 12 (12:43 bitta)', step: 1 },
+      { label: '14:27', time: '14:27', desc: '3/9: 2×7 = 14', step: 1 },
+      { label: '15:35', time: '15:35', desc: '4/9: 3×5 = 15 (15:53 bitta)', step: 1 },
+      { label: '16:28', time: '16:28', desc: '5/9: 2×8 = 16', step: 2 },
+      { label: '16:44', time: '16:44', desc: '6/9: 4×4 = 16', step: 2 },
+      { label: '18:29', time: '18:29', desc: '7/9: 2×9 = 18', step: 2 },
+      { label: '18:36', time: '18:36', desc: '8/9: 3×6 = 18', step: 2 },
+      { label: '21:37', time: '21:37', desc: '9/9: 3×7 = 21 → Jami 9 ta! ✓', step: 3 }
+    ] }
+  },
+  {
+    id: 35, cat: 'digital',
+    q: "Elektron soatning aksi oynadan ko'ringanda ham bir xil vaqtni ko'rsatmoqda. Bu qaysi vaqt bo'lishi mumkin?",
+    opts: ["08:08", "08:80", "20:05", "03:30"], ans: 2,
+    steps: [
+      "Ko'zguda 0↔0, 1↔1, 2↔5, 5↔2, 8↔8 o'zaro almashadi va tartib teskari o'qiladi.",
+      "08:08 → oynada 80:80 (xato). 08:80 → noto'g'ri vaqt. 03:30 → 3 teskari bo'ladi.",
+      "20:05 ni teskari o'qib almashtiramiz: 2↔5, 0↔0 → 20:05! Aynan o'zi!"
+    ],
+    tip: "20:05 soat ko'zguda ham 20:05 bo'lib ko'rinadi.",
+    viz: { type: 'digital', mirror: true, states: [
+      { label: '08:08', time: '08:08', desc: '08:08 aksi → 80:80 (xato)', step: 1 },
+      { label: '03:30', time: '03:30', desc: '03:30 aksi → raqam buziladi', step: 1 },
+      { label: '20:05 ✓', time: '20:05', desc: '20:05 aksi → 20:05 (AYNAN BIR XIL!) ✓', step: 2 }
+    ] }
+  },
+  {
+    id: 36, cat: 'digital',
+    q: "Elektron soatning aksi oynadan ko'ringanda ham bir xil vaqtni ko'rsatmoqda. Bu qaysi vaqt bo'lishi mumkin?",
+    opts: ["21:15", "20:20", "05:50", "10:10"], ans: 0,
+    steps: [
+      "20:20 → aksi 05:05 (boshqa vaqt).",
+      "05:50 → aksi 02:20 (boshqa vaqt). 10:10 → aksi 01:01 (boshqa vaqt).",
+      "21:15 → 5↔2, 1↔1 → oynada yana 21:15 bo'ladi!"
+    ],
+    tip: "Birinchi va oxirgi raqam (2 va 5), o'rtadagi raqamlar (1 va 1) simmetrik bo'lishi kerak.",
+    viz: { type: 'digital', mirror: true, states: [
+      { label: '20:20', time: '20:20', desc: '20:20 aksi → 05:05 (farqli)', step: 0 },
+      { label: '05:50', time: '05:50', desc: '05:50 aksi → 02:20 (farqli)', step: 1 },
+      { label: '10:10', time: '10:10', desc: '10:10 aksi → 01:01 (farqli)', step: 1 },
+      { label: '21:15 ✓', time: '21:15', desc: '21:15 aksi → 21:15 (AYNAN BIR XIL!) ✓', step: 2 }
+    ] }
+  },
+  {
+    id: 37, cat: 'digital',
+    q: "Koridordagi ko'zguda raqamli soat aksi ko'rinadi (masalan 12:15 da 21:51 ko'rinadi). Ushbu vaqtdan keyingi shunday holatda haqiqiy vaqt ham, oynadagi aksi ham real vaqtni bildirsa, oynada qaysi vaqt ko'rsatiladi?",
+    opts: ["05:51", "12:20", "15:51", "21:52"], ans: 0,
+    steps: [
+      "12:15 dan keyin daqiqalar 16..19 da ko'zgu yaroqli vaqt bermaydi (18→81 xato).",
+      "Keyingi yaroqli haqiqiy vaqt: 12:20 (20 ning aksi → 05 bo'ladi!).",
+      "12:20 ni oynadan o'qiymiz: 0→0, 2→5, 2→5, 1→1 → 05:51!",
+      "Savol «oynada qaysi vaqt ko'rsatiladi?» deb so'ragani uchun javob: 05:51."
+    ],
+    tip: "Savol diqqat: haqiqiy vaqt 12:20, lekin oynadagi aksi 05:51!",
+    viz: { type: 'digital', mirror: true, states: [
+      { label: '12:15', time: '12:15', desc: 'Namuna: 12:15 → oynada 21:51', step: 0 },
+      { label: '12:18 (xato)', time: '12:18', desc: '12:18 → oynada 81:51 (yaroqsiz)', step: 0 },
+      { label: '12:20 → 05:51', time: '12:20', desc: 'Haqiqiy: 12:20 → OYNADA: 05:51 ✓', step: 2 }
+    ] }
+  },
+  {
+    id: 38, cat: 'digital',
+    q: "Yettti segmentli displeyda har bir raqamning 1 ta elementi buzilgan. Soat hozir 06:25 ni ko'rsatmoqda. 19 minut o'tib soat quyidagi variantlardan qaysi birini ko'rsatadi? (A: 06:42, B: 06:44, C: 06:52, D: 06:54)",
+    opts: ["1 (A: 06:42)", "2 (B: 06:44)", "3 (C: 06:52)", "4 (D: 06:54)"], ans: 1,
+    steps: [
+      "Hozirgi vaqt: 06:25.",
+      "19 daqiqa qo'shamiz: 06:25 + 19 min = 06:44.",
+      "Variantlarni tekshiramiz: A = 06:42, B = 06:44, C = 06:52, D = 06:54.",
+      "Segmentlarni bosib ko'rib, buzilgan chiziqlar ta'sirini sinab ko'ring! To'g'ri javob: 2 (B)."
+    ],
+    tip: "Raqamli displey ustidagi chiziqchalarga bosib, har bir buzilgan segmentni o'chirib/yoqib sinashingiz mumkin!",
+    viz: { type: 'segLab', timeNow: '06:25', timeNext: '06:44', broken: [['a'], ['f'], ['e'], ['f']] }
+  },
+  {
+    id: 39, cat: 'arith',
+    q: "Zokirjonning uyidagi soat 12:30 edi. U 4 km/h tezlik bilan 2 km uzoqlikdagi ishxonasiga bordi. Ishxonadagi soat 12:50 ni ko'rsatayotgan edi. Qaysi soat oldinda va qancha vaqt?",
+    opts: ["Uydagi 10 min", "Ishdagi 10 min", "Uydagi 5 min", "Ishdagi 5 min"], ans: 0,
+    steps: [
+      "Yo'lga ketgan vaqt: t = s ÷ v = 2 ÷ 4 = 0,5 soat = 30 daqiqa.",
+      "Uydagi soat bo'yicha yetib borgan vaqti: 12:30 + 30 min = 13:00.",
+      "Ishxonadagi soat 12:50 ni ko'rsatdi → 13:00 − 12:50 = 10 min. Uydagi soat 10 min oldinda!"
+    ],
+    tip: "Yo'l vaqtini qo'shib, ikkala soatni bitta paytda solishtiring.",
+    viz: { type: 'arith', rows: [
+      { k: "Uydan chiqish", v: "12:30 (uy soati)" },
+      { k: "Yo'l vaqti", v: "2 km ÷ 4 km/h = 30 min" },
+      { k: "Uy soatiga ko'ra yetish", v: "13:00" },
+      { k: "Ishxona soati", v: "12:50 → Uy soati 10 min oldinda ✓", done: true }
+    ] }
+  },
+  {
+    id: 40, cat: 'arith',
+    q: "Laylo 1 soat ichida intervyuga borishi kerak. Poyezd 10 min kechikdi, taksi 15 min tirbandlikda qoldi, yurishga 5 min ko'proq sarfladi. Suhbat xonasidagi soat Layloning soatidan 30 daqiqa orqada edi. Suhbat xonasidagi soatga ko'ra, Laylo qachon kelgan?",
+    opts: ["10 daqiqa oldin", "10 daqiqa kech", "30 daqiqa kech", "60 daqiqa kech", "O'z vaqtida yetib keldi"], ans: 4,
+    steps: [
+      "Jami kechikish (Layloning qo'l soati bo'yicha): 10 + 15 + 5 = +30 daqiqa.",
+      "Suhbat xonasidagi soat uning qo'l soatidan −30 daqiqa orqada.",
+      "Farq: +30 − 30 = 0 daqiqa → u xona soatiga ko'ra o'z vaqtida yetib kelgan!"
+    ],
+    tip: "«10 daqiqa oldindagi soatidan 30 daqiqa orqada» — ikkalasi ham o'zaro 30 daqiqa farqni bildiradi.",
+    viz: { type: 'timeline', segments: [
+      { label: 'Poyezd +10m', w: 10, color: '#e11d48' },
+      { label: 'Taksi +15m', w: 15, color: '#f59e0b' },
+      { label: 'Yo\'l +5m', w: 5, color: '#4f46e5' },
+      { label: 'Xona soati −30m → 0!', w: 30, color: '#059669' }
+    ], summary: "+10 + 15 + 5 = +30 min kechikish; xona soati −30 min → 0 (O'z vaqtida!)" }
+  },
+  {
+    id: 41, cat: 'tz',
+    q: "Jiddadan mahalliy vaqt 23:45 da uchgan samolyot Toshkentga mahalliy vaqt soat 06:30 da yetib keldi. Agar samolyot 4 soat 45 minut parvoz qilgan bo'lsa, Toshkent va Jidda shahrining mahalliy vaqtlari o'rtasidagi farqni toping.",
+    opts: [
+      "Jidda vaqti Toshkentdan 2 soat oldinda",
+      "Jidda vaqti Toshkentdan 2 soat orqada",
+      "Toshkent vaqti Jiddadan 1 h 50 min oldinda",
+      "Toshkent vaqti Jiddadan 1 h 50 min orqada"
+    ], ans: 1,
+    steps: [
+      "Jidda vaqti bilan yetib kelish: 23:45 + 4 h 45 min = 04:30.",
+      "Toshkent mahalliy vaqti: 06:30.",
+      "06:30 − 04:30 = 2 soat. Demak Jidda vaqti Toshkentdan 2 soat orqada!"
+    ],
+    tip: "Doimo uchish shahri vaqti bilan parvozni qo'shib, qo'nish shahri vaqtiga solishtiring.",
+    viz: { type: 'flight', from: 'Jidda', to: 'Toshkent', dep: '23:45', arrFrom: '04:30', arrTo: '06:30', dur: '4 h 45 min', diff: 'Jidda −2 soat' }
+  },
+  {
+    id: 42, cat: 'tz',
+    q: "Kayli Las-Vegasdan juma kuni mahalliy vaqt 13:00 da Nyu-Yorkka 6 soatlik parvoz, so'ng Sidneyga 20 soatlik parvoz qildi. Las-Vegasdagi vaqt Sidneydagi vaqtdan 17 soat orqada. Kayli kelganida Sidneyda soat necha bo'lgan?",
+    opts: ["Yakshanba 08:00", "Dushanba 11:00", "Juma 22:00", "Shanba 15:00"], ans: 0,
+    steps: [
+      "Jami parvoz vaqti: 6 + 20 = 26 soat.",
+      "Las-Vegas vaqti bilan yetish: Juma 13:00 + 26 h = Shanba 15:00.",
+      "Sidney 17 soat oldinda: Shanba 15:00 + 17 h = Yakshanba 08:00!"
+    ],
+    tip: "Oraliq shahar (Nyu-York) vaqtini hisoblash shart emas — jami 26 soatni qo'shib, oxirida +17 soat qo'shing.",
+    viz: { type: 'flight', from: 'Las-Vegas', to: 'Sidney', dep: 'Juma 13:00', arrFrom: 'Shanba 15:00', arrTo: 'Yakshanba 08:00', dur: '26 soat (6+20)', diff: 'Sidney +17 soat' }
+  },
+  {
+    id: 43, cat: 'tz',
+    q: "Irenning bobosi 25 soatlik sayohatdan so'ng, juma kuni soat 22:00 da Afinadan Sidneyga yetib keldi. Parvoz Afina vaqti bilan payshanba kuni soat 12:00 da boshlandi. Afina va Sidney o'rtasidagi vaqt farqi qanday?",
+    opts: [
+      "Afina Sidney vaqtidan 9 soat oldinda",
+      "Afina Sidney vaqtidan 9 soat orqada",
+      "Afina Sidney vaqtidan 15 soat orqada",
+      "Afina Sidney vaqtidan 15 soat oldinda",
+      "Afina Sidney vaqtidan 12 soat orqada"
+    ], ans: 1,
+    steps: [
+      "Afina vaqti bilan qo'nish: Payshanba 12:00 + 25 h = Juma 13:00.",
+      "Sidney mahalliy vaqti: Juma 22:00.",
+      "22:00 − 13:00 = 9 soat. Afina vaqti Sidneydan 9 soat orqada!"
+    ],
+    tip: "25 soat = 1 sutka + 1 soat.",
+    viz: { type: 'flight', from: 'Afina', to: 'Sidney', dep: 'Paysh 12:00', arrFrom: 'Juma 13:00', arrTo: 'Juma 22:00', dur: '25 soat', diff: 'Afina −9 soat' }
+  },
+  {
+    id: 44, cat: 'calendar',
+    q: "Agar kechadan oldingi kundan to'rt kun keyin shanba bo'lsa, ertaga qaysi kun bo'ladi?",
+    opts: ["shanba", "chorshanba", "yakshanba", "payshanba", "juma"], ans: 4,
+    steps: [
+      "Bugunni 0 deb olsak: kechadan oldingi kun = −2.",
+      "Undan 4 kun keyin: −2 + 4 = +2 (indingi kun) = Shanba.",
+      "Demak +1 (ertaga) = Juma!"
+    ],
+    tip: "Hafta kunlarini sonlar chizig'ida belgilang: −2 (kechadan oldin), −1 (kecha), 0 (bugun), +1 (ertaga), +2 (indin).",
+    viz: { type: 'weekLine', items: [
+      { d: '−2', name: 'Chorsh', role: 'Kechadan oldin', cls: '' },
+      { d: '−1', name: 'Paysh', role: 'Kecha', cls: '' },
+      { d: '0', name: 'Paysh→', role: 'Bugun (Paysh)?', cls: '' }
+    ], customWeek: [
+      { offset: '−2', label: 'Chorsh', sub: 'Kechadan oldin' },
+      { offset: '−1', label: 'Paysh', sub: 'Kecha?' }
+    ],
+    arithRows: [
+      { k: "−2 (kechadan oldin)", v: "Seshanba" },
+      { k: "−1 (kecha)", v: "Chorshanba" },
+      { k: "0 (bugun)", v: "Payshanba" },
+      { k: "+1 (ertaga)", v: "JUMA ✓", done: true },
+      { k: "+2 (shart: shanba)", v: "Shanba", active: true }
+    ] }
+  },
+  {
+    id: 45, cat: 'calendar',
+    q: "Davlat bayrami har doim ma'lum oyning uchinchi chorshanbasida nishonlanadi. Kelgusi oyda bayram oyning qaysi kunida bo'lishi mumkin emas?",
+    opts: ["16-kun", "22-kun", "18-kun", "19-kun", "21-kun"], ans: 1,
+    steps: [
+      "1-chorshanba: 1 dan 7 gacha.",
+      "2-chorshanba: 8 dan 14 gacha.",
+      "3-chorshanba: 15 dan 21 gacha! Demak 22-kun bo'la olmaydi (22 allaqachon 4-hafta!)."
+    ],
+    tip: "Oyning n-chi kuni doimo (7(n−1)+1) dan (7n) gacha bo'ladi.",
+    viz: { type: 'calendar', days: 31, startOffset: 0, title: "3-chorshanba oralig'i: 15–21",
+      highlights: [15,16,17,18,19,20,21], badDays: [22] }
+  },
+  {
+    id: 46, cat: 'calendar',
+    q: "Muqimiy teatrida mazkur oyning 12-sanasi (chorshanba)dan 29-sanasi (shanba)gacha spektakl namoyishi rejalashtirilgan. Har kuni kechki payt, chorshanba va shanba kunlari tushlik paytida ham namoyish qilinadi. Jami necha marta namoyish qilinadi?",
+    opts: ["21", "22", "23", "24"], ans: 3,
+    steps: [
+      "Jami kunlar (12 va 29 ham kiradi): 29 − 12 + 1 = 18 kun → 18 ta kechki spektakl.",
+      "Chorshanba kunlari: 12, 19, 26 (3 ta tushlik).",
+      "Shanba kunlari: 15, 22, 29 (3 ta tushlik).",
+      "Jami: 18 + 3 + 3 = 24 marta!"
+    ],
+    tip: "Oraliqdagi kunlar sonini topishda +1 qo'shishni unutmang: 29 − 12 + 1 = 18.",
+    viz: { type: 'calendar', days: 30, startOffset: 0, title: "12-chorshanba — 29-shanba (24 ta namoyish)",
+      range: [12, 29], doubleDays: [12, 15, 19, 22, 26, 29] }
+  },
+  {
+    id: 47, cat: 'calendar',
+    q: "Jadval bo'yicha Dushanba, Seshanba, Chorshanba va Payshanba kunlari 1 soatdan matematika bor (Juma yo'q). Dekabr oyida (31 kun) matematika darsi eng ko'pi bilan qancha akademik soat bo'ladi?",
+    opts: ["19", "18", "17", "16"], ans: 0,
+    steps: [
+      "Dekabrda 31 kun = 4 to'liq hafta (28 kun) + 3 ta qo'shimcha kun.",
+      "4 to'liq haftada: 4 × 4 = 16 soat matematika.",
+      "3 ta ketma-ket qo'shimcha kun Du-Se-Cho yoki Se-Cho-Pa bo'lsa +3 soat qo'shiladi.",
+      "Eng ko'pi: 16 + 3 = 19 soat!"
+    ],
+    tip: "31 kunlik oyda istalgan 3 ta ketma-ket hafta kuni 5 marta keladi.",
+    viz: { type: 'calendar', days: 31, startOffset: 0, title: "Dekabr 1 = Dushanba → Maksimal 19 soat",
+      mathDays: [1,2,3,4, 8,9,10,11, 15,16,17,18, 22,23,24,25, 29,30,31] }
+  },
+  {
+    id: 48, cat: 'calendar',
+    q: "Teleserial 2024-yil 2-aprelda efirga uzatila boshlandi. U har kuni 20 daqiqa davomida ko'rsatildi va 2025-yil 1-aprelda tugadi. Barcha seriyalarning umumiy vaqti qancha?",
+    opts: ["100 h", "110 h", "121 h 20 min", "121 h 40 min"], ans: 3,
+    steps: [
+      "2024-yil kabisa yili, lekin 29-fevral 2-apreldan OLDIN o'tib ketgan!",
+      "Demak 2024-yil 2-apreldan 2025-yil 1-aprelgacha roppa-rosa 365 kun.",
+      "365 × 20 daqiqa = 7300 daqiqa.",
+      "7300 ÷ 60 = 121 soat qoldiq 40 daqiqa → 121 h 40 min."
+    ],
+    tip: "365 ÷ 3 = 121 soat va 2/3 soat = 40 daqiqa!",
+    viz: { type: 'arith', rows: [
+      { k: "Oraliq", v: "02.04.2024 → 01.04.2025" },
+      { k: "29-fevral bormi?", v: "YO'Q! → 365 kun" },
+      { k: "Umumiy minutlar", v: "365 × 20 = 7300 min" },
+      { k: "Soat va minutda", v: "121 h 40 min ✓", done: true }
+    ] }
+  },
+  {
+    id: 49, cat: 'arith',
+    q: "Do'kondor o'z do'konini har kuni soat 11:20 da ochadi va 21:30 da yopadi. Agar har seshanba kuni do'kon yopiq bo'lsa, do'kon haftada necha soat ishlaydi?",
+    opts: ["71 h 20 min", "68 h 40 min", "63 h", "61 h"], ans: 3,
+    steps: [
+      "Bir kunda: 21:30 − 11:20 = 10 h 10 min.",
+      "Seshanba yopiq → haftada 6 kun ishlaydi.",
+      "6 × (10 h 10 min) = 60 h 60 min = 61 h!"
+    ],
+    tip: "60 minut = 1 soat bo'lgani uchun 60 h 60 min = 61 h.",
+    viz: { type: 'arith', rows: [
+      { k: "1 kunlik ish", v: "21:30 − 11:20 = 10 h 10 min" },
+      { k: "Haftada ish kunlari", v: "7 − 1 (Seshanba) = 6 kun" },
+      { k: "Jami", v: "6 × 10 h 10 min = 60 h 60 min = 61 h ✓", done: true }
+    ] }
+  },
+  {
+    id: 50, cat: 'calendar',
+    q: "Vasya ketma-ket ikki oyda kunlar sonini hisoblab chiqdi. U qanday sonni hosil qila olmaydi?",
+    opts: ["62", "60", "58", "59"], ans: 2,
+    steps: [
+      "31 + 31 = 62 (Iyul+Avgust, Dekabr+Yanvar).",
+      "31 + 29 = 60 (kabisa yili: Yan+Fev yoki Fev+Mar).",
+      "31 + 28 = 59 (oddiy yil: Yan+Fev yoki Fev+Mar). 58 esa MUMKIN EMAS!"
+    ],
+    tip: "Ikki ketma-ket oy kamida 59 kun bo'ladi, chunki fevralning ikki qo'shnisi ham 31 kunlik.",
+    viz: { type: 'arith', rows: [
+      { k: "Iyul + Avgust", v: "31 + 31 = 62" },
+      { k: "Mart + Aprel", v: "31 + 30 = 61" },
+      { k: "Yanvar + Fevral (kabisa)", v: "31 + 29 = 60" },
+      { k: "Yanvar + Fevral (oddiy)", v: "31 + 28 = 59" },
+      { k: "58 kun", v: "MUMKIN EMAS! ✓", bad: true }
+    ] }
+  },
+  {
+    id: 51, cat: 'calendar',
+    q: "Nodira 9-noyabr kuni loyiha ustida ishlay boshladi va uni 25-dekabrda tugatdi. U ushbu loyihada necha kun ishladi?",
+    opts: ["45", "48", "47", "46"], ans: 2,
+    steps: [
+      "Noyabr oyi 30 kundan iborat.",
+      "Noyabrda ishlagan kunlar: 30 − 9 + 1 = 22 kun.",
+      "Dekabrda: 25 kun. Jami: 22 + 25 = 47 kun!"
+    ],
+    tip: "«9-noyabrda boshladi» degani 9-kun ham ishlanganini bildiradi.",
+    viz: { type: 'arith', rows: [
+      { k: "Noyabr (30 kun)", v: "30 − 9 + 1 = 22 kun" },
+      { k: "Dekabr", v: "25 kun" },
+      { k: "Jami", v: "22 + 25 = 47 kun ✓", done: true }
+    ] }
+  },
+  {
+    id: 52, cat: 'calendar',
+    q: "Sanjar har hafta seshanba (10 km) va juma kuni (12 km va 18 km navbat bilan) yuguradi. 31 kunlik bir oy davomida u yugura oladigan eng katta umumiy masofa qancha?",
+    opts: ["110 km", "112 km", "118 km", "128 km"], ans: 2,
+    steps: [
+      "31 kunda bir vaqtning o'zida 5 ta seshanba va 5 ta juma bo'la olmaydi (orasi 3–4 kun).",
+      "1-holat: 5 ta seshanba + 4 ta juma → 5×10 + (18+12+18+12) = 110 km.",
+      "2-holat: 4 ta seshanba + 5 ta juma (18 dan boshlab!) → 4×10 + (18+12+18+12+18) = 40 + 78 = 118 km!"
+    ],
+    tip: "Eng katta masofa uchun ko'p yuguradigan kunni (juma) 5 martaga keltiring va 18 km dan boshlang.",
+    viz: { type: 'calendar', days: 31, startOffset: 4, title: "1-kun = Juma → 5 Juma (78 km) + 4 Sesh (40 km) = 118 km",
+      altDays: [5,12,19,26], mathDays: [1,8,15,22,29] }
+  },
+  {
+    id: 53, cat: 'calendar',
+    q: "Agar avgust oyining birinchi kuni yakshanba bo'lsa, unda bu oyning oxirgi kuni qaysi kun bo'ladi?",
+    opts: ["Dushanba", "Chorshanba", "Seshanba", "Yakshanba"], ans: 2,
+    steps: [
+      "Avgust oyi 31 kunlik.",
+      "1, 8, 15, 22, 29-avgust — yakshanba.",
+      "30-avgust — dushanba, 31-avgust — SESHANBA!"
+    ],
+    tip: "29-sana har doim 1-sana bilan bir xil hafta kunida keladi!",
+    viz: { type: 'calendar', days: 31, startOffset: 6, title: "Avgust 1 = Yakshanba → 31 = Seshanba",
+      highlights: [1,8,15,22,29], altDays: [31] }
+  },
+  {
+    id: 54, cat: 'calendar',
+    q: "Korxonada majlis o'tkazildi. Majlis o'tkazilgan kun yilning 199-kuniga to'g'ri kelgani aniqlandi. Majlis qaysi oyda o'tkazilgan?",
+    opts: ["May", "Iyun", "Iyul", "Avgust"], ans: 2,
+    steps: [
+      "Oylarni qo'shib boramiz (oddiy yil): Yan 31 + Fev 28 = 59 + Mar 31 = 90.",
+      "+ Apr 30 = 120 + May 31 = 151 + Iyun 30 = 181.",
+      "182 dan 212 gacha Iyul oyi! Demak 199-kun — IYUL (18-iyul, kabisa bo'lsa 17-iyul)."
+    ],
+    tip: "Yarim yil (Yan–Iyun) ≈ 181 kun (kabisa 182). 199 undan keyin — Iyul!",
+    viz: { type: 'arith', rows: [
+      { k: "Yan + Fev + Mar", v: "31 + 28 + 31 = 90 kun" },
+      { k: "+ Apr + May", v: "90 + 30 + 31 = 151 kun" },
+      { k: "+ Iyun", v: "151 + 30 = 181 kun" },
+      { k: "Iyul (182–212)", v: "199-kun → IYUL ✓", done: true }
+    ] }
+  },
+  {
+    id: 55, cat: 'calendar',
+    q: "Ba'zi oylarda 4 ta juma bor, ba'zi oylarda undan ko'proq bo'ladi. 5 ta juma keladigan oylar bir yilda ko'pi bilan nechta bo'lishi mumkin?",
+    opts: ["3", "5", "4", "6", "7"], ans: 1,
+    steps: [
+      "Bir yilda 365 (yoki 366) kun = 52 hafta + 1 (yoki 2) kun.",
+      "Demak bir yilda juma kunlari eng ko'pi bilan 53 marta kelishi mumkin.",
+      "Har bir 12 oyda kamida 4 tadan juma bor (12 × 4 = 48). Qolgan ortiqcha jumalar: 53 − 48 = 5 ta!"
+    ],
+    tip: "Hech bir hafta kuni bir yilda 53 martadan ko'p kelolmaydi → javob eng ko'pi 5 ta oy!",
+    viz: { type: 'arith', rows: [
+      { k: "1 yilda jami jumalar (maks)", v: "52 + 1 = 53 ta" },
+      { k: "Har oyda kafolatlangan", v: "12 × 4 = 48 ta" },
+      { k: "Ortiqcha (5-juma) oylar", v: "53 − 48 = 5 ta oy ✓", done: true }
+    ] }
+  },
+  {
+    id: 56, cat: 'calendar',
+    q: "2016-yilning 20-yanvaridan 20-martigacha necha kun bor? (20-yanvar hisoblanmaydi.)",
+    opts: ["59", "60", "61", "62", "63"], ans: 1,
+    steps: [
+      "2016-yil 4 ga bo'linadi → kabisa yili (fevral = 29 kun)!",
+      "Yanvarda (20-sana kirmaydi): 31 − 20 = 11 kun.",
+      "Fevral: 29 kun. Mart: 20 kun. Jami: 11 + 29 + 20 = 60 kun!"
+    ],
+    tip: "Yilni doimo 4 ga bo'linishini tekshiring — 2016 kabisa yili!",
+    viz: { type: 'timeline', segments: [
+      { label: 'Yanvar (11k)', w: 11, color: '#0ea5e9' },
+      { label: 'Fevral kabisa (29k)', w: 29, color: '#e11d48' },
+      { label: 'Mart (20k)', w: 20, color: '#059669' }
+    ], summary: "11 + 29 + 20 = 60 kun (2016 — kabisa yili!)" }
+  },
+  {
+    id: 57, cat: 'calendar',
+    q: "\"Kabisa yili\" 366 kundan iborat (fevral 29 kun). 100 ga bo'linadigan yil kabisa bo'lishi uchun 400 ga ham bo'linishi kerak. Bir kishi 18-asrda tug'ilgan va 1-tug'ilgan kunini 8 yildan keyin nishonladi. U qaysi sanada tug'ilgan?",
+    opts: ["1796-yil 29-fevral", "1896-yil 29-fevral", "1800-yil 29-fevral", "1796-yil 28-fevral"], ans: 0,
+    steps: [
+      "18-asr bu 1701–1800 yillar oralig'i (1896 — 19-asr!).",
+      "1800-yil 100 ga bo'linadi, ammo 400 ga bo'linmaydi → KABISA YILI EMAS (29-fevral yo'q!).",
+      "Shuning uchun 1796-yil 29-fevralda tug'ilgan odam 1-tug'ilgan kunini 1804-yilda (8 yildan keyin) nishonlagan!"
+    ],
+    tip: "1700, 1800, 1900 kabisa emas! Faqat 1600, 2000, 2400 kabisa!",
+    viz: { type: 'arith', rows: [
+      { k: "1796-yil (4 ga bo'linadi)", v: "KABISA (29-fevral tug'ilgan) ✓", done: true },
+      { k: "1800-yil (100 ga bor, 400 ga yo'q)", v: "Oddiy yil (29-fevral YO'Q!)", bad: true },
+      { k: "1804-yil (4 ga bo'linadi)", v: "KABISA (1-tug'ilgan kun, +8 yil) ✓", done: true }
+    ] }
+  },
+  {
+    id: 58, cat: 'arith',
+    q: "Kozim 07:00 da uyg'onadi, 19:00 da uxlaydi. P dori ovqatlanishda 3 marta (nonushta 08:00, tushlik ?, kechki ovqat 18:00), orasi kamida 3 soat. Q dori 1 marta, P bilan orasi kamida 3 soat. Qaysi vaqtda u tushlik qila OLMAYDI?",
+    opts: ["Tush soat 12 da", "Soat 13 da", "Soat 14 da", "Soat 15 da"], ans: 1,
+    steps: [
+      "Q dori ikki P orasiga joylashishi uchun ikki P orasida kamida 3 + 3 = 6 soat bo'lishi shart!",
+      "12:00 da: [12..18] = 6 soat → Q ni 15:00 da ichsa bo'ladi ✓.",
+      "13:00 da: [08..13] = 5 soat va [13..18] = 5 soat → Q ga JOY YO'Q! ✗",
+      "14:00 da ([8..14]=6h → Q=11:00) va 15:00 da ([8..15]=7h → Q=11:00–12:00) mumkin ✓."
+    ],
+    tip: "Pastdagi tugmalarni bosib, har bir tushlik soati uchun Q doriga joy bor-yo'qligini jonli ko'ring!",
+    viz: { type: 'lunch58' }
+  },
+  {
+    id: 59, cat: 'arith',
+    q: "Oshxona soatim do'stimnikiga ketayotganimda 10:06 edi. Do'stimnikiga borganimda uning soati 10:28 edi. Ketayotganimda uning soati 11:15 edi. Uyga kelganimda mening soatim 11:55 edi. Soatimni necha daqiqaga orqaga qaytarishim kerak edi?",
+    opts: ["9 daqiqa", "20 daqiqa", "22 daqiqa", "31 daqiqa"], ans: 0,
+    steps: [
+      "Oshxona soati bo'yicha jami o'tgan vaqt: 11:55 − 10:06 = 109 daqiqa.",
+      "Do'stimnikida o'tirgan vaqt: 11:15 − 10:28 = 47 daqiqa.",
+      "Ikki tomonlama yo'lga ketgan vaqt: 109 − 47 = 62 daqiqa → bir tomonga 31 daqiqa!",
+      "Haqiqiy qaytgan vaqt: 11:15 + 31 min = 11:46. Oshxona soati: 11:55 → 9 daqiqa orqaga!"
+    ],
+    tip: "Boshlanish/oxir vaqtlarini bir soatdan ayirib, yo'lga ketgan sof vaqtni topish eng oson usul.",
+    viz: { type: 'arith', rows: [
+      { k: "Jami ketgan vaqt (oshxona soati)", v: "11:55 − 10:06 = 109 min" },
+      { k: "Do'stimnikida (to'g'ri soat)", v: "11:15 − 10:28 = 47 min" },
+      { k: "Bir tomonlama yo'l", v: "(109 − 47) ÷ 2 = 31 min" },
+      { k: "Haqiqiy qaytish vaqti", v: "11:15 + 31 min = 11:46" },
+      { k: "Xato (qaytarish kerak)", v: "11:55 − 11:46 = 9 daqiqa ✓", done: true }
+    ] }
+  }
+];
+
+/* =====================================================================
+   APPLICATION STATE & UNIVERSAL ANIMATION CONTROLLER
+   ===================================================================== */
+let currentIdx = 0;
+let userAnswers = {};      // { problemId: selectedOptionIndex }
+let revealedSteps = 0;
+let activeFilter = 'all';
+
+let animStates = [];       // array of { label, desc, step, ... }
+let animStateIdx = 0;
+let animPlaying = false;
+let animLoop = false;
+let animSpeed = 1;
+let animRafId = null;
+let animLastTs = 0;
+let animAccum = 0;
+let animProgress = 0;      // 0..100
+let activeVisualCleanup = null;
+let activeStepApplyFn = null; // callback(idx, st) provided by current visualizer
+
+function getCurrentProblem() {
+  return PROBLEMS[currentIdx];
+}
+
+function stopAnim() {
+  animPlaying = false;
+  if (animRafId !== null) {
+    cancelAnimationFrame(animRafId);
+    animRafId = null;
+  }
+  animLastTs = 0;
+  updateAnimDockUI();
+}
+
+function buildDefaultStatesForProblem(p) {
+  const n = p.steps.length;
+  if (p.viz && Array.isArray(p.viz.states) && p.viz.states.length > 0) {
+    return p.viz.states;
+  }
+  const out = [];
+  for (let i = 0; i < n; i++) {
+    out.push({ label: (i + 1) + '-qadam', desc: p.steps[i], step: i });
+  }
+  return out;
+}
+
+function updateAnimDockUI() {
+  const total = animStates.length;
+  const maxIdx = Math.max(0, total - 1);
+  const pct = total <= 1 ? 100 : Math.round((animStateIdx / maxIdx) * 100);
+  animProgress = pct;
+
+  const playBtn = document.getElementById('animPlayBtn');
+  if (playBtn) {
+    if (animPlaying) playBtn.textContent = "⏸ To'xtatish";
+    else if (animStateIdx >= maxIdx && total > 1) playBtn.textContent = '↻ Qayta';
+    else if (animStateIdx > 0) playBtn.textContent = '▶ Davom et';
+    else playBtn.textContent = '▶ Boshlash';
+  }
+
+  const prevB = document.getElementById('animPrevBtn');
+  const firstB = document.getElementById('animFirstBtn');
+  const nextB = document.getElementById('animNextBtn');
+  const lastB = document.getElementById('animLastBtn');
+  if (prevB) prevB.disabled = animStateIdx <= 0;
+  if (firstB) firstB.disabled = animStateIdx <= 0;
+  if (nextB) nextB.disabled = animStateIdx >= maxIdx;
+  if (lastB) lastB.disabled = animStateIdx >= maxIdx;
+
+  const loopBtn = document.getElementById('animLoopBtn');
+  if (loopBtn) loopBtn.classList.toggle('loop-on', animLoop);
+
+  const scrub = document.getElementById('animScrubber');
+  const pctLbl = document.getElementById('animPctLabel');
+  if (scrub) scrub.value = String(pct);
+  if (pctLbl) pctLbl.textContent = pct + '%';
+
+  const badge = document.getElementById('stateBadge');
+  if (badge) {
+    const stObj = animStates[animStateIdx];
+    const lbl = (stObj && stObj.label) ? stObj.label : (pct + '%');
+    badge.textContent = (total ? (animStateIdx + 1) : 0) + '/' + total + ' • ' + lbl;
+  }
+
+  // Sync quick state strip pills
+  const strip = document.getElementById('stateStrip');
+  if (strip) {
+    const pills = strip.querySelectorAll('.state-pill');
+    for (let i = 0; i < pills.length; i++) {
+      pills[i].classList.toggle('active', i === animStateIdx);
+    }
+    const activeEl = pills[animStateIdx];
+    if (activeEl) {
+      const targetLeft = Math.max(0, activeEl.offsetLeft - strip.clientWidth / 2 + activeEl.offsetWidth / 2);
+      try {
+        if (typeof strip.scrollTo === 'function') {
+          strip.scrollTo({ left: targetLeft, behavior: animPlaying ? 'auto' : 'smooth' });
+        } else {
+          strip.scrollLeft = targetLeft;
+        }
+      } catch (err) {
+        strip.scrollLeft = targetLeft;
+      }
+    }
+  }
+}
+
+function renderStateStrip() {
+  const strip = document.getElementById('stateStrip');
+  if (!strip) return;
+  if (animStates.length <= 1) {
+    strip.classList.remove('show');
+    strip.innerHTML = '';
+    return;
+  }
+  strip.classList.add('show');
+  let html = '';
+  for (let i = 0; i < animStates.length; i++) {
+    const lbl = animStates[i].label || ('#' + (i + 1));
+    html += '<button class="state-pill' + (i === animStateIdx ? ' active' : '') + '" data-stidx="' + i + '">' + lbl + '</button>';
+  }
+  strip.innerHTML = html;
+  const pills = strip.querySelectorAll('.state-pill');
+  for (let i = 0; i < pills.length; i++) {
+    pills[i].addEventListener('click', function () {
+      const idx = parseInt(this.getAttribute('data-stidx'), 10);
+      goToAnimState(idx, true);
+    });
+  }
+}
+
+function syncStepsToState(stObj) {
+  const p = getCurrentProblem();
+  if (!stObj || typeof stObj.step !== 'number') return;
+  const want = Math.min(p.steps.length, Math.max(1, stObj.step + 1));
+  if (want > revealedSteps) revealedSteps = want;
+  highlightStepsDOM(stObj.step);
+}
+
+function highlightStepsDOM(activeIdx) {
+  const cards = document.querySelectorAll('#stepsList .step-card');
+  const p = getCurrentProblem();
+  for (let i = 0; i < cards.length; i++) {
+    cards[i].classList.toggle('hidden-step', i >= revealedSteps);
+    cards[i].classList.toggle('active-step', i === activeIdx);
+  }
+  const sc = document.getElementById('stepCounter');
+  if (sc) sc.textContent = revealedSteps + '/' + p.steps.length;
+}
+
+function goToAnimState(idx, fromUser) {
+  if (fromUser) stopAnim();
+  const maxIdx = Math.max(0, animStates.length - 1);
+  animStateIdx = Math.max(0, Math.min(maxIdx, idx));
+  const st = animStates[animStateIdx];
+  if (typeof activeStepApplyFn === 'function' && st) {
+    activeStepApplyFn(animStateIdx, st);
+  }
+  syncStepsToState(st);
+  updateAnimDockUI();
+}
+
+function startAnimLoop() {
+  if (animStates.length <= 1) return;
+  if (animStateIdx >= animStates.length - 1) {
+    animStateIdx = 0;
+    goToAnimState(0, false);
+  }
+  animPlaying = true;
+  animAccum = 0;
+  animLastTs = performance.now();
+  updateAnimDockUI();
+
+  // Base step delay scales nicely so 22/44-state problems play briskly
+  const baseMs = animStates.length > 15 ? 780 : 1250;
+
+  function tick(ts) {
+    if (!animPlaying) return;
+    const dt = Math.min(120, Math.max(0, ts - animLastTs));
+    animLastTs = ts;
+    animAccum += dt * animSpeed;
+    if (animAccum >= baseMs) {
+      animAccum = 0;
+      if (animStateIdx < animStates.length - 1) {
+        animStateIdx++;
+        const st = animStates[animStateIdx];
+        if (typeof activeStepApplyFn === 'function' && st) {
+          activeStepApplyFn(animStateIdx, st);
+        }
+        syncStepsToState(st);
+        updateAnimDockUI();
+      } else if (animLoop) {
+        animStateIdx = 0;
+        const st = animStates[0];
+        if (typeof activeStepApplyFn === 'function' && st) {
+          activeStepApplyFn(0, st);
+        }
+        syncStepsToState(st);
+        updateAnimDockUI();
+      } else {
+        stopAnim();
+        return;
+      }
+    }
+    animRafId = requestAnimationFrame(tick);
+  }
+  animRafId = requestAnimationFrame(tick);
+}
+
+function toggleAnimPlay() {
+  if (animPlaying) stopAnim();
+  else startAnimLoop();
+}
+
+/* =====================================================================
+   PURE INLINE SVG BUILDERS FOR ALL 6 VISUALIZER ENGINES
+   ===================================================================== */
+const OZB_LETTERS = ["O'", 'Z', 'B', 'E', 'K', 'I', 'S', 'T', 'O', 'N', 'D', 'A'];
+
+function buildAnalogSVG(opts) {
+  opts = opts || {};
+  const size = opts.size || 270;
+  const ozb = Boolean(opts.ozbClock);
+  const showSec = Boolean(opts.showSeconds);
+  const angleMode = Boolean(opts.angleMode);
+  const topMark = Boolean(opts.topMark);
+  const minVal = typeof opts.min === 'number' ? opts.min : 0;
+
+  const hAngle = ((minVal % 720) / 720) * 360;
+  const mAngle = ((minVal % 60) / 60) * 360;
+  const sAngle = typeof opts.sec === 'number' ? ((opts.sec % 60) / 60) * 360 : 0;
+
+  let ticks = '';
+  for (let i = 0; i < 60; i++) {
+    const a = (i * 6) * Math.PI / 180;
+    const isHour = i % 5 === 0;
+    const r1 = isHour ? 82 : 87;
+    const r2 = 91;
+    const x1 = 100 + r1 * Math.sin(a);
+    const y1 = 100 - r1 * Math.cos(a);
+    const x2 = 100 + r2 * Math.sin(a);
+    const y2 = 100 - r2 * Math.cos(a);
+    ticks += '<line x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) +
+      '" stroke="var(--text-muted)" stroke-width="' + (isHour ? '2.4' : '1') + '" stroke-linecap="round" opacity="' + (isHour ? '0.9' : '0.45') + '"/>';
+  }
+
+  let labels = '';
+  for (let i = 0; i < 12; i++) {
+    const a = (i * 30) * Math.PI / 180;
+    const r = ozb ? 69 : 68;
+    const lx = 100 + r * Math.sin(a);
+    const ly = 100 - r * Math.cos(a);
+    const txt = ozb ? OZB_LETTERS[i] : (i === 0 ? '12' : String(i));
+    labels += '<text class="clk-num" data-x="' + lx.toFixed(1) + '" data-y="' + ly.toFixed(1) + '" x="' + lx.toFixed(1) + '" y="' + ly.toFixed(1) +
+      '" text-anchor="middle" dominant-baseline="central" font-size="' + (ozb ? '13' : '14') +
+      '" font-weight="800" fill="' + (ozb ? '#db2777' : 'var(--text)') + '">' + txt + '</text>';
+  }
+
+  let wedge = '';
+  if (angleMode) {
+    wedge = '<path class="angle-wedge" d="' + computeWedgePath(hAngle, mAngle, 46) + '" fill="rgba(79,70,229,0.22)" stroke="#4f46e5" stroke-width="1.6"/>';
+  }
+
+  let redDot = '';
+  if (topMark) {
+    redDot = '<circle cx="100" cy="8" r="4.5" fill="#e11d48" stroke="#fff" stroke-width="1.5"/>';
+  }
+
+  const secHand = showSec
+    ? '<line class="hand-sec" x1="100" y1="108" x2="100" y2="26" stroke="#e11d48" stroke-width="1.8" stroke-linecap="round" transform="rotate(' + sAngle.toFixed(2) + ' 100 100)"/>'
+    : '';
+
+  return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 200 200">' +
+    '<g class="clock-rot-group" style="transform-origin:100px 100px;transition:transform 0.35s cubic-bezier(.22,.85,.35,1);">' +
+      '<circle cx="100" cy="100" r="95" fill="' + (ozb ? '#fce7f3' : 'var(--clock-face)') + '" stroke="var(--clock-rim)" stroke-width="5"/>' +
+      redDot + wedge + ticks + labels +
+      '<line class="hand-hour" x1="100" y1="100" x2="100" y2="52" stroke="var(--text)" stroke-width="6" stroke-linecap="round" transform="rotate(' + hAngle.toFixed(2) + ' 100 100)"/>' +
+      '<line class="hand-min" x1="100" y1="100" x2="100" y2="28" stroke="#4f46e5" stroke-width="4" stroke-linecap="round" transform="rotate(' + mAngle.toFixed(2) + ' 100 100)"/>' +
+      secHand +
+      '<circle cx="100" cy="100" r="5" fill="#4f46e5" stroke="var(--surface)" stroke-width="2"/>' +
+    '</g></svg>';
+}
+
+function computeWedgePath(a1Deg, a2Deg, r) {
+  let d1 = ((a1Deg % 360) + 360) % 360;
+  let d2 = ((a2Deg % 360) + 360) % 360;
+  let diff = (d2 - d1 + 360) % 360;
+  let start = d1, end = d2;
+  if (diff > 180) {
+    start = d2;
+    end = d1;
+    diff = 360 - diff;
+  }
+  if (diff < 0.2) return '';
+  const sr = start * Math.PI / 180;
+  const er = end * Math.PI / 180;
+  const x1 = 100 + r * Math.sin(sr);
+  const y1 = 100 - r * Math.cos(sr);
+  const x2 = 100 + r * Math.sin(er);
+  const y2 = 100 - r * Math.cos(er);
+  return 'M 100 100 L ' + x1.toFixed(2) + ' ' + y1.toFixed(2) + ' A ' + r + ' ' + r + ' 0 0 1 ' + x2.toFixed(2) + ' ' + y2.toFixed(2) + ' Z';
+}
+
+function calcClockAngle(h, m) {
+  const hm = ((h % 12) + m / 60) * 30;
+  const mm = (m % 60) * 6;
+  const raw = Math.abs(hm - mm);
+  return raw > 180 ? 360 - raw : raw;
+}
+
+function drawLedDisplaySVG(str, opts) {
+  opts = opts || {};
+  const mirror = Boolean(opts.mirror);
+  const brokenMap = opts.brokenMap || null;
+  const clickable = Boolean(opts.clickable);
+  const width = opts.width || 270;
+  const tint = opts.tint || 'var(--led-on)';
+
+  const chars = padRight5(str).split('');
+  const totalW = 216;
+  const height = Math.round((width * 72) / totalW);
+
+  const segCoords = {
+    a: [6, 4, 24, 5],
+    b: [29, 8, 5, 22],
+    c: [29, 34, 5, 22],
+    d: [6, 55, 24, 5],
+    e: [2, 34, 5, 22],
+    f: [2, 8, 5, 22],
+    g: [6, 29, 24, 5]
+  };
+
+  let inner = '';
+  const xs = [10, 50, 94, 120, 160];
+  let digitIdx = 0;
+
+  for (let i = 0; i < 5; i++) {
+    const ch = chars[i];
+    if (ch === ':') {
+      inner += '<circle cx="106" cy="24" r="3.6" fill="' + tint + '"/>' +
+               '<circle cx="106" cy="44" r="3.6" fill="' + tint + '"/>';
+      continue;
+    }
+    const onList = SEG_DEF[ch] || [];
+    const deadList = (brokenMap && brokenMap[digitIdx]) ? brokenMap[digitIdx] : [];
+    const xOff = xs[i];
+    const segKeys = ['a','b','c','d','e','f','g'];
+    for (let s = 0; s < segKeys.length; s++) {
+      const k = segKeys[s];
+      const rc = segCoords[k];
+      const isLit = onList.indexOf(k) !== -1 && deadList.indexOf(k) === -1;
+      const fill = isLit ? tint : 'var(--led-off)';
+      const cls = clickable ? 'seg clickable' : 'seg';
+      inner += '<rect class="' + cls + '" data-d="' + digitIdx + '" data-s="' + k + '" x="' + (xOff + rc[0]) +
+        '" y="' + (6 + rc[1]) + '" width="' + rc[2] + '" height="' + rc[3] + '" rx="2.5" fill="' + fill + '"' +
+        (isLit ? ' style="filter:drop-shadow(0 0 3px ' + tint + ');"' : '') + '/>';
+    }
+    digitIdx++;
+  }
+
+  const mirrorStyle = mirror ? 'transform:scaleX(-1);transform-origin:center;' : '';
+  return '<svg width="' + width + '" height="' + height + '" viewBox="0 0 ' + totalW + ' 72" style="background:var(--led-bg);border-radius:14px;border:2px solid var(--border);box-shadow:var(--shadow);">' +
+    '<g style="' + mirrorStyle + '">' + inner + '</g></svg>';
+}
+
+/* =====================================================================
+   RENDER VISUALIZER FOR CURRENT PROBLEM (ALL 6 ENGINES)
+   ===================================================================== */
+function renderVisual(p) {
+  if (typeof activeVisualCleanup === 'function') {
+    try { activeVisualCleanup(); } catch (err) {}
+    activeVisualCleanup = null;
+  }
+  activeStepApplyFn = null;
+
+  const body = document.getElementById('visualBody');
+  const catBadge = document.getElementById('catBadge');
+  const cm = CAT_META[p.cat] || { icon: '⏱', name: 'Masala' };
+  if (catBadge) catBadge.textContent = cm.icon + ' ' + cm.name;
+
+  animStates = buildDefaultStatesForProblem(p);
+  animStateIdx = 0;
+
+  const v = p.viz || { type: 'arith', rows: [] };
+
+  /* ------------ ENGINE 1: ANALOG CLOCK ------------ */
+  if (v.type === 'analog') {
+    const first = animStates[0];
+    body.innerHTML =
+      buildAnalogSVG({ size: 280, ozbClock: v.ozbClock, showSeconds: v.showSeconds, min: first.min, sec: first.sec }) +
+      '<div class="visual-caption" id="vizCap">' + (first.desc || '') + '</div>';
+    const svg = body.querySelector('svg');
+    const hHand = svg.querySelector('.hand-hour');
+    const mHand = svg.querySelector('.hand-min');
+    const sHand = svg.querySelector('.hand-sec');
+    const cap = body.querySelector('#vizCap');
+
+    activeStepApplyFn = function (idx, st) {
+      const m = st.min;
+      const ha = ((m % 720) / 720) * 360;
+      const ma = ((m % 60) / 60) * 360;
+      hHand.setAttribute('transform', 'rotate(' + ha.toFixed(2) + ' 100 100)');
+      mHand.setAttribute('transform', 'rotate(' + ma.toFixed(2) + ' 100 100)');
+      if (sHand && typeof st.sec === 'number') {
+        const sa = ((st.sec % 60) / 60) * 360;
+        sHand.setAttribute('transform', 'rotate(' + sa.toFixed(2) + ' 100 100)');
+      }
+      cap.textContent = st.desc || '';
+    };
+  }
+
+  /* ------------ ENGINE 1B: ROTATABLE CLOCK (Q24) ------------ */
+  else if (v.type === 'rotatableClock') {
+    let rotDeg = typeof v.initialRot === 'number' ? v.initialRot : 180;
+    let curMin = typeof v.startMin === 'number' ? v.startMin : 60;
+    let rotateLabels = true;
+
+    body.innerHTML =
+      '<div class="rotatable-clock-wrap" id="rotStage" title="Sichqoncha yoki barmoq bilan ushlab aylantiring (2× bosing = +180°)">' +
+        buildAnalogSVG({ size: 256, min: curMin, topMark: true }) +
+        '<span class="rot-handle-badge">↻ Ushlab aylantiring</span>' +
+      '</div>' +
+      '<div class="rot-readout-grid">' +
+        '<span class="rot-stat">Burchak: <strong id="rotDegLbl">' + rotDeg + '°</strong></span>' +
+        '<span class="rot-stat">Haqiqiy vaqt: <strong id="rotRealLbl">' + fmtHM(curMin) + '</strong></span>' +
+        '<span class="rot-stat">Ko\'rinishi: <strong id="rotAppLbl">~07:30</strong></span>' +
+      '</div>' +
+      '<div class="rot-slider-wrap">' +
+        '<span>0°</span>' +
+        '<input type="range" id="rotSlider" min="0" max="360" step="1" value="' + rotDeg + '"/>' +
+        '<span>360°</span>' +
+      '</div>' +
+      '<div class="visual-sub-controls" id="rotCtrl">' +
+        '<button class="chip-btn" data-preset="0">0°</button>' +
+        '<button class="chip-btn" data-preset="90">90°</button>' +
+        '<button class="chip-btn active" data-preset="180">180°</button>' +
+        '<button class="chip-btn" data-preset="270">270°</button>' +
+        '<button class="chip-btn" id="rotPlus180">↻ +180°</button>' +
+        '<button class="chip-btn" id="rotLabelMode">Raqamlar: Fizik</button>' +
+      '</div>' +
+      '<div class="visual-caption" id="vizCap">' + animStates[0].desc + '</div>';
+
+    const stageEl = body.querySelector('#rotStage');
+    const svgEl = stageEl.querySelector('svg');
+    const rotGroup = svgEl.querySelector('.clock-rot-group');
+    const hHand = svgEl.querySelector('.hand-hour');
+    const mHand = svgEl.querySelector('.hand-min');
+    const degLbl = body.querySelector('#rotDegLbl');
+    const realLbl = body.querySelector('#rotRealLbl');
+    const appLbl = body.querySelector('#rotAppLbl');
+    const slider = body.querySelector('#rotSlider');
+    const ctrl = body.querySelector('#rotCtrl');
+    const labelModeBtn = body.querySelector('#rotLabelMode');
+    const cap = body.querySelector('#vizCap');
+
+    function syncLabelOrientation() {
+      const nums = svgEl.querySelectorAll('.clk-num');
+      for (let i = 0; i < nums.length; i++) {
+        const el = nums[i];
+        const dx = el.getAttribute('data-x');
+        const dy = el.getAttribute('data-y');
+        el.setAttribute('transform', 'rotate(' + (rotateLabels ? 0 : -rotDeg) + ' ' + dx + ' ' + dy + ')');
+      }
+    }
+
+    function updateReadout() {
+      const norm = ((Math.round(rotDeg) % 360) + 360) % 360;
+      degLbl.textContent = norm + '°';
+      slider.value = String(norm);
+      realLbl.textContent = fmtHM(curMin);
+      const shiftHours = (norm / 360) * 12;
+      const appH = ((((curMin / 60) + shiftHours) % 12) + 12) % 12;
+      const appM = ((((curMin % 60) + (norm / 360) * 60) % 60) + 60) % 60;
+      appLbl.textContent = '~' + pad2(Math.floor(appH) || 12) + ':' + pad2(Math.floor(appM));
+      const presets = ctrl.querySelectorAll('[data-preset]');
+      for (let i = 0; i < presets.length; i++) {
+        presets[i].classList.toggle('active', parseInt(presets[i].getAttribute('data-preset'), 10) === norm);
+      }
+    }
+
+    function applyRotation(deg, smooth) {
+      rotDeg = deg;
+      rotGroup.style.transition = smooth ? 'transform 0.35s cubic-bezier(.22,.85,.35,1)' : 'none';
+      rotGroup.style.transform = 'rotate(' + rotDeg.toFixed(1) + 'deg)';
+      syncLabelOrientation();
+      updateReadout();
+    }
+
+    function applyHands(min) {
+      curMin = min;
+      hHand.setAttribute('transform', 'rotate(' + (((min % 720) / 720) * 360).toFixed(2) + ' 100 100)');
+      mHand.setAttribute('transform', 'rotate(' + (((min % 60) / 60) * 360).toFixed(2) + ' 100 100)');
+      updateReadout();
+    }
+
+    function snapAngle(rawDeg, freeMode) {
+      if (freeMode) return { deg: rawDeg, snapped: null };
+      const mod = ((rawDeg % 360) + 360) % 360;
+      const targets = [0, 90, 180, 270, 360];
+      for (let i = 0; i < targets.length; i++) {
+        if (Math.abs(mod - targets[i]) <= 6) {
+          const base = rawDeg - mod;
+          return { deg: base + targets[i], snapped: targets[i] % 360 };
+        }
+      }
+      return { deg: rawDeg, snapped: null };
+    }
+
+    // Apply initial 180° state
+    applyRotation(rotDeg, false);
+
+    // Drag mechanics (Pointer + Mouse/Touch fallback)
+    let isDragging = false;
+    let activePointerId = null;
+    let centerX = 0, centerY = 0;
+    let startPointerDeg = 0, startRotDeg = 0;
+    let lastSnapAngle = null;
+
+    function getClientXY(e) {
+      if (e.touches && e.touches.length > 0) return { x: e.touches[0].clientX, y: e.touches[0].clientY };
+      if (e.changedTouches && e.changedTouches.length > 0) return { x: e.changedTouches[0].clientX, y: e.changedTouches[0].clientY };
+      return { x: e.clientX, y: e.clientY };
+    }
+
+    function onDragStart(e) {
+      if (e.type === 'mousedown' && e.button !== 0) return;
+      if (e.type === 'pointerdown' && e.pointerType === 'mouse' && e.button !== 0) return;
+      if (e.cancelable) e.preventDefault();
+      stopAnim();
+      const pt = getClientXY(e);
+      const rect = svgEl.getBoundingClientRect();
+      centerX = rect.left + rect.width / 2;
+      centerY = rect.top + rect.height / 2;
+      startPointerDeg = Math.atan2(pt.y - centerY, pt.x - centerX) * (180 / Math.PI);
+      startRotDeg = rotDeg;
+      isDragging = true;
+      activePointerId = (typeof e.pointerId === 'number') ? e.pointerId : null;
+      lastSnapAngle = null;
+      stageEl.classList.add('dragging');
+      if (activePointerId !== null && typeof stageEl.setPointerCapture === 'function') {
+        try { stageEl.setPointerCapture(activePointerId); } catch (err) {}
+      }
+    }
+
+    function onDragMove(e) {
+      if (!isDragging) return;
+      if (activePointerId !== null && typeof e.pointerId === 'number' && e.pointerId !== activePointerId) return;
+      if (e.cancelable) e.preventDefault();
+      const pt = getClientXY(e);
+      const curPointerDeg = Math.atan2(pt.y - centerY, pt.x - centerX) * (180 / Math.PI);
+      const rawDeg = startRotDeg + (curPointerDeg - startPointerDeg);
+      const res = snapAngle(rawDeg, Boolean(e.shiftKey));
+      if (res.snapped !== null && res.snapped !== lastSnapAngle) sfxTick();
+      lastSnapAngle = res.snapped;
+      applyRotation(res.deg, false);
+    }
+
+    function onDragEnd(e) {
+      if (!isDragging) return;
+      if (activePointerId !== null && e && typeof e.pointerId === 'number' && e.pointerId !== activePointerId) return;
+      if (activePointerId !== null && typeof stageEl.releasePointerCapture === 'function') {
+        try { stageEl.releasePointerCapture(activePointerId); } catch (err) {}
+      }
+      isDragging = false;
+      activePointerId = null;
+      stageEl.classList.remove('dragging');
+      rotGroup.style.transition = 'transform 0.35s cubic-bezier(.22,.85,.35,1)';
+    }
+
+    stageEl.addEventListener('dragstart', function (e) { e.preventDefault(); });
+    stageEl.addEventListener('dblclick', function () {
+      applyRotation(Math.round(rotDeg) + 180, true);
+      sfxTick();
+    });
+
+    if (typeof window.PointerEvent === 'function') {
+      stageEl.addEventListener('pointerdown', onDragStart);
+      window.addEventListener('pointermove', onDragMove);
+      window.addEventListener('pointerup', onDragEnd);
+      window.addEventListener('pointercancel', onDragEnd);
+      activeVisualCleanup = function () {
+        window.removeEventListener('pointermove', onDragMove);
+        window.removeEventListener('pointerup', onDragEnd);
+        window.removeEventListener('pointercancel', onDragEnd);
+      };
+    } else {
+      stageEl.addEventListener('mousedown', onDragStart);
+      stageEl.addEventListener('touchstart', onDragStart, { passive: false });
+      window.addEventListener('mousemove', onDragMove);
+      window.addEventListener('touchmove', onDragMove, { passive: false });
+      window.addEventListener('mouseup', onDragEnd);
+      window.addEventListener('touchend', onDragEnd);
+      window.addEventListener('touchcancel', onDragEnd);
+      activeVisualCleanup = function () {
+        window.removeEventListener('mousemove', onDragMove);
+        window.removeEventListener('touchmove', onDragMove);
+        window.removeEventListener('mouseup', onDragEnd);
+        window.removeEventListener('touchend', onDragEnd);
+        window.removeEventListener('touchcancel', onDragEnd);
+      };
+    }
+
+    slider.addEventListener('input', function () {
+      stopAnim();
+      applyRotation(parseFloat(this.value) || 0, false);
+    });
+    const presetBtns = ctrl.querySelectorAll('[data-preset]');
+    for (let i = 0; i < presetBtns.length; i++) {
+      presetBtns[i].addEventListener('click', function () {
+        stopAnim();
+        applyRotation(parseInt(this.getAttribute('data-preset'), 10), true);
+        sfxTick();
+      });
+    }
+    body.querySelector('#rotPlus180').addEventListener('click', function () {
+      stopAnim();
+      applyRotation(Math.round(rotDeg) + 180, true);
+      sfxTick();
+    });
+    labelModeBtn.addEventListener('click', function () {
+      rotateLabels = !rotateLabels;
+      labelModeBtn.textContent = 'Raqamlar: ' + (rotateLabels ? 'Fizik' : 'Tik');
+      syncLabelOrientation();
+      sfxTick();
+    });
+
+    activeStepApplyFn = function (idx, st) {
+      if (typeof st.min === 'number') applyHands(st.min);
+      if (typeof st.rot === 'number') applyRotation(st.rot, true);
+      cap.textContent = st.desc || '';
+    };
+  }
+
+  /* ------------ ENGINE 1C: DUAL CLOCK (Q26) ------------ */
+  else if (v.type === 'dualClock') {
+    const first = animStates[0];
+    body.innerHTML =
+      '<div class="mini-clocks-row">' +
+        '<div class="mini-opt-card">' +
+          '<div style="color:var(--sky);">Oddiy soat (100%)</div>' +
+          '<div id="dc1">' + buildAnalogSVG({ size: 205, min: first.m1 }) + '</div>' +
+          '<div id="dc1Lbl" style="font-size:15px;">' + fmtHM(first.m1) + '</div>' +
+        '</div>' +
+        '<div class="mini-opt-card correct">' +
+          '<div>Tez soat (+20%)</div>' +
+          '<div id="dc2">' + buildAnalogSVG({ size: 205, min: first.m2 }) + '</div>' +
+          '<div id="dc2Lbl" style="font-size:15px;">' + fmtHM(first.m2) + '</div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="visual-caption" id="vizCap">' + first.desc + '</div>';
+
+    const s1 = body.querySelector('#dc1 svg');
+    const s2 = body.querySelector('#dc2 svg');
+    const l1 = body.querySelector('#dc1Lbl');
+    const l2 = body.querySelector('#dc2Lbl');
+    const cap = body.querySelector('#vizCap');
+
+    activeStepApplyFn = function (idx, st) {
+      s1.querySelector('.hand-hour').setAttribute('transform', 'rotate(' + (((st.m1 % 720) / 720) * 360).toFixed(1) + ' 100 100)');
+      s1.querySelector('.hand-min').setAttribute('transform', 'rotate(' + (((st.m1 % 60) / 60) * 360).toFixed(1) + ' 100 100)');
+      s2.querySelector('.hand-hour').setAttribute('transform', 'rotate(' + (((st.m2 % 720) / 720) * 360).toFixed(1) + ' 100 100)');
+      s2.querySelector('.hand-min').setAttribute('transform', 'rotate(' + (((st.m2 % 60) / 60) * 360).toFixed(1) + ' 100 100)');
+      l1.textContent = fmtHM(st.m1);
+      l2.textContent = fmtHM(st.m2);
+      cap.textContent = st.desc || '';
+    };
+  }
+
+  /* ------------ ENGINE 2: ANGLE GEOMETRY CLOCK ------------ */
+  else if (v.type === 'angle') {
+    const first = animStates[0];
+    const initMin = typeof first.min === 'number' ? first.min : ((first.h || 0) * 60 + (first.m || 0));
+    const initAng = calcClockAngle(Math.floor(initMin / 60), initMin % 60);
+
+    body.innerHTML =
+      buildAnalogSVG({ size: 280, angleMode: true, showSeconds: v.showSeconds, min: initMin, sec: first.sec }) +
+      '<div class="rot-readout-grid">' +
+        '<span class="rot-stat">Vaqt: <strong id="angTimeLbl">' + (v.showSeconds ? fmtHMS(first.sec || 0) : fmtHM(initMin)) + '</strong></span>' +
+        '<span class="rot-stat" style="color:var(--primary);">Burchak: <strong id="angDegLbl">' + initAng.toFixed(initAng % 1 ? 1 : 0) + '°</strong></span>' +
+      '</div>' +
+      '<div class="visual-caption" id="vizCap">' + (first.desc || '') + '</div>';
+
+    const svg = body.querySelector('svg');
+    const hHand = svg.querySelector('.hand-hour');
+    const mHand = svg.querySelector('.hand-min');
+    const sHand = svg.querySelector('.hand-sec');
+    const wedge = svg.querySelector('.angle-wedge');
+    const tLbl = body.querySelector('#angTimeLbl');
+    const dLbl = body.querySelector('#angDegLbl');
+    const cap = body.querySelector('#vizCap');
+
+    activeStepApplyFn = function (idx, st) {
+      const totalM = typeof st.min === 'number' ? st.min : ((st.h || 0) * 60 + (st.m || 0));
+      const ha = ((totalM % 720) / 720) * 360;
+      const ma = ((totalM % 60) / 60) * 360;
+      hHand.setAttribute('transform', 'rotate(' + ha.toFixed(2) + ' 100 100)');
+      mHand.setAttribute('transform', 'rotate(' + ma.toFixed(2) + ' 100 100)');
+      if (sHand && typeof st.sec === 'number') {
+        sHand.setAttribute('transform', 'rotate(' + (((st.sec % 60) / 60) * 360).toFixed(2) + ' 100 100)');
+      }
+      if (wedge) wedge.setAttribute('d', computeWedgePath(ha, ma, 46));
+      const raw = Math.abs((ha % 360) - (ma % 360));
+      const ang = raw > 180 ? 360 - raw : raw;
+      tLbl.textContent = v.showSeconds ? fmtHMS(st.sec || totalM * 60) : fmtHM(totalM);
+      dLbl.textContent = (Math.abs(ang - Math.round(ang)) < 0.08 ? Math.round(ang) : ang.toFixed(1)) + '°';
+      cap.textContent = st.desc || '';
+    };
+  }
+
+  /* ------------ ENGINE 3: ARITHMETIC / TIMELINE / TABLE / Q58 ------------ */
+  else if (v.type === 'arith' || (v.type === 'weekLine' && v.arithRows)) {
+    const rows = v.rows || v.arithRows;
+    let html = '<div class="arith-board">';
+    for (let i = 0; i < rows.length; i++) {
+      const r = rows[i];
+      const cls = r.done ? ' done' : (r.bad ? ' bad' : (r.active ? ' active' : ''));
+      html += '<div class="arith-row' + cls + '" data-ri="' + i + '"><span>' + r.k + '</span><strong>' + r.v + '</strong></div>';
+    }
+    html += '</div><div class="visual-caption" id="vizCap">' + (p.steps[0] || '') + '</div>';
+    body.innerHTML = html;
+    const cap = body.querySelector('#vizCap');
+    const rowEls = body.querySelectorAll('.arith-row');
+
+    activeStepApplyFn = function (idx, st) {
+      for (let i = 0; i < rowEls.length; i++) {
+        rowEls[i].style.opacity = i <= Math.min(rowEls.length - 1, idx + 1) ? '1' : '0.35';
+      }
+      cap.textContent = st.desc || '';
+    };
+  }
+
+  else if (v.type === 'timeline') {
+    const segs = v.segments || [];
+    let bar = '<div class="timeline-track"><div class="tl-bar">';
+    for (let i = 0; i < segs.length; i++) {
+      bar += '<div class="tl-seg" data-si="' + i + '" style="flex:' + segs[i].w + ';background:' + segs[i].color + ';" title="' + segs[i].label + '">' + segs[i].label + '</div>';
+    }
+    bar += '</div><div style="text-align:center;font-weight:800;font-size:13.5px;color:var(--primary);">' + (v.summary || '') + '</div></div>' +
+      '<div class="visual-caption" id="vizCap">' + (p.steps[0] || '') + '</div>';
+    body.innerHTML = bar;
+    const segEls = body.querySelectorAll('.tl-seg');
+    const cap = body.querySelector('#vizCap');
+
+    activeStepApplyFn = function (idx, st) {
+      const ratio = animStates.length <= 1 ? 1 : (idx + 1) / animStates.length;
+      const limit = Math.max(1, Math.ceil(segEls.length * ratio));
+      for (let i = 0; i < segEls.length; i++) {
+        segEls[i].classList.toggle('dim', i >= limit);
+      }
+      cap.textContent = st.desc || '';
+    };
+  }
+
+  else if (v.type === 'table') {
+    let html = '<div class="viz-table-wrap"><table class="viz-table"><thead><tr>';
+    for (let c = 0; c < v.headers.length; c++) html += '<th>' + v.headers[c] + '</th>';
+    html += '</tr></thead><tbody>';
+    for (let r = 0; r < v.rows.length; r++) {
+      html += '<tr>';
+      for (let c = 0; c < v.rows[r].length; c++) {
+        let cls = '';
+        if (v.highlights) {
+          for (let h = 0; h < v.highlights.length; h++) {
+            if (v.highlights[h][0] === r && v.highlights[h][1] === c) cls = v.highlights[h][2];
+          }
+        }
+        html += '<td class="' + cls + '">' + v.rows[r][c] + '</td>';
+      }
+      html += '</tr>';
+    }
+    html += '</tbody></table></div><div class="visual-caption" id="vizCap">' + (v.summary || '') + '</div>';
+    body.innerHTML = html;
+    const cap = body.querySelector('#vizCap');
+    activeStepApplyFn = function (idx, st) {
+      cap.textContent = st.desc || v.summary || '';
+    };
+  }
+
+  else if (v.type === 'lunch58') {
+    let selectedLunch = 13;
+    function renderLunch() {
+      const hours = [12, 13, 14, 15];
+      let btns = '<div class="visual-sub-controls">';
+      for (let i = 0; i < hours.length; i++) {
+        const lh = hours[i];
+        const ok = (lh - 8 >= 6) || (18 - lh >= 6);
+        btns += '<button class="chip-btn' + (selectedLunch === lh ? ' active' : '') + (selectedLunch === lh ? '' : (ok ? ' good' : ' bad')) +
+          '" data-lh="' + lh + '">Tushlik ' + lh + ':00 ' + (ok ? '✓' : '✗') + '</button>';
+      }
+      btns += '</div>';
+
+      // Build 07:00–19:00 hour blocks (12 hours)
+      let cells = '<div style="display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:3px;width:100%;max-width:560px;">';
+      let safeHours = [];
+      for (let h = 7; h <= 19; h++) {
+        const isP = (h === 8 || h === selectedLunch || h === 18);
+        const canQ = !isP && Math.abs(h - 8) >= 3 && Math.abs(h - selectedLunch) >= 3 && Math.abs(h - 18) >= 3 && h >= 7 && h <= 19;
+        if (canQ) safeHours.push(h + ':00');
+        let bg = 'var(--surface-2)', fg = 'var(--text-muted)', tag = '';
+        if (isP) { bg = '#4f46e5'; fg = '#fff'; tag = 'P'; }
+        else if (canQ) { bg = '#059669'; fg = '#fff'; tag = 'Q!'; }
+        cells += '<div style="padding:7px 2px;border-radius:8px;border:1px solid var(--border);background:' + bg + ';color:' + fg +
+          ';text-align:center;font-size:10.5px;font-weight:800;"><div>' + h + '</div><div style="min-height:13px;">' + tag + '</div></div>';
+      }
+      cells += '</div>';
+
+      const msg = safeHours.length > 0
+        ? 'Tushlik ' + selectedLunch + ':00 → Q dorini ' + safeHours.join(' yoki ') + ' da ichish MUMKIN ✓'
+        : 'Tushlik ' + selectedLunch + ':00 → Oraliqlar [8..' + selectedLunch + '] = ' + (selectedLunch - 8) + 'h va [' + selectedLunch + '..18] = ' + (18 - selectedLunch) + 'h (< 6h). Q doriga JOY YO\'Q! ✗';
+
+      body.innerHTML = btns + cells + '<div class="visual-caption" id="vizCap">' + msg + '</div>';
+      const bEls = body.querySelectorAll('[data-lh]');
+      for (let i = 0; i < bEls.length; i++) {
+        bEls[i].addEventListener('click', function () {
+          selectedLunch = parseInt(this.getAttribute('data-lh'), 10);
+          sfxTick();
+          renderLunch();
+        });
+      }
+    }
+    renderLunch();
+    activeStepApplyFn = function (idx) {
+      const map = [12, 13, 14, 15];
+      selectedLunch = map[Math.min(map.length - 1, idx)];
+      renderLunch();
+    };
+  }
+
+  /* ------------ ENGINE 4: DIGITAL 7-SEGMENT LED / MIRROR ------------ */
+  else if (v.type === 'digital') {
+    const first = animStates[0];
+    const hasMirror = Boolean(v.mirror);
+    const mirStr = mirrorTimeStr(first.time);
+    body.innerHTML =
+      '<div style="display:flex;flex-direction:column;align-items:center;gap:12px;">' +
+        '<div><div style="text-align:center;font-size:12px;font-weight:800;color:var(--text-muted);margin-bottom:5px;">Haqiqiy raqamli soat</div>' +
+          '<div id="ledMain">' + drawLedDisplaySVG(first.time, { width: 290 }) + '</div></div>' +
+        (hasMirror
+          ? '<div><div style="text-align:center;font-size:12px;font-weight:800;color:var(--sky);margin-bottom:5px;">🪞 Ko\'zgudagi aksi: <span id="mirTxt">' + mirStr + '</span></div>' +
+              '<div id="ledMir">' + drawLedDisplaySVG(first.time, { width: 290, mirror: true, tint: '#38bdf8' }) + '</div></div>'
+          : '') +
+      '</div>' +
+      '<div class="visual-caption" id="vizCap">' + (first.desc || '') + '</div>';
+
+    const ledMain = body.querySelector('#ledMain');
+    const ledMir = body.querySelector('#ledMir');
+    const mirTxt = body.querySelector('#mirTxt');
+    const cap = body.querySelector('#vizCap');
+
+    activeStepApplyFn = function (idx, st) {
+      ledMain.innerHTML = drawLedDisplaySVG(st.time, { width: 290 });
+      if (ledMir) ledMir.innerHTML = drawLedDisplaySVG(st.time, { width: 290, mirror: true, tint: '#38bdf8' });
+      if (mirTxt) mirTxt.textContent = mirrorTimeStr(st.time);
+      cap.textContent = st.desc || '';
+    };
+  }
+
+  else if (v.type === 'segLab') {
+    let showTime = v.timeNow || '06:25';
+    const brokenMap = [
+      (v.broken[0] || []).slice(),
+      (v.broken[1] || []).slice(),
+      (v.broken[2] || []).slice(),
+      (v.broken[3] || []).slice()
+    ];
+
+    function renderLab() {
+      body.innerHTML =
+        '<div style="text-align:center;font-size:12px;font-weight:800;color:var(--text-muted);">Chiziqlarni bosib buzilgan segmentlarni sinab ko\'ring:</div>' +
+        '<div>' + drawLedDisplaySVG(showTime, { width: 310, brokenMap: brokenMap, clickable: true }) + '</div>' +
+        '<div class="visual-sub-controls">' +
+          '<button class="chip-btn' + (showTime === '06:25' ? ' active' : '') + '" id="slNow">06:25 (Hozir)</button>' +
+          '<button class="chip-btn' + (showTime === '06:44' ? ' active' : '') + '" id="slNext">06:44 (+19 min) ✓</button>' +
+          '<button class="chip-btn" id="slA">A: 06:42</button>' +
+          '<button class="chip-btn" id="slC">C: 06:52</button>' +
+          '<button class="chip-btn" id="slD">D: 06:54</button>' +
+        '</div>' +
+        '<div class="visual-caption" id="vizCap">Ko\'rsatilayotgan vaqt: <strong>' + showTime + '</strong> (06:25 + 19 min = 06:44 → B / 2)</div>';
+
+      body.querySelector('#slNow').addEventListener('click', function () { showTime = '06:25'; renderLab(); sfxTick(); });
+      body.querySelector('#slNext').addEventListener('click', function () { showTime = '06:44'; renderLab(); sfxTick(); });
+      body.querySelector('#slA').addEventListener('click', function () { showTime = '06:42'; renderLab(); sfxTick(); });
+      body.querySelector('#slC').addEventListener('click', function () { showTime = '06:52'; renderLab(); sfxTick(); });
+      body.querySelector('#slD').addEventListener('click', function () { showTime = '06:54'; renderLab(); sfxTick(); });
+
+      const segEls = body.querySelectorAll('.seg.clickable');
+      for (let i = 0; i < segEls.length; i++) {
+        segEls[i].addEventListener('click', function () {
+          const d = parseInt(this.getAttribute('data-d'), 10);
+          const s = this.getAttribute('data-s');
+          const pos = brokenMap[d].indexOf(s);
+          if (pos === -1) brokenMap[d].push(s);
+          else brokenMap[d].splice(pos, 1);
+          sfxTick();
+          renderLab();
+        });
+      }
+    }
+    renderLab();
+    activeStepApplyFn = function (idx) {
+      showTime = idx >= 1 ? '06:44' : '06:25';
+      renderLab();
+    };
+  }
+
+  /* ------------ ENGINE 5: TIME-ZONE FLIGHT ARC ------------ */
+  else if (v.type === 'flight') {
+    body.innerHTML =
+      '<svg width="100%" viewBox="0 0 420 190" style="max-width:460px;background:var(--surface-2);border:1px solid var(--border);border-radius:16px;">' +
+        '<path d="M 60 130 Q 210 20 360 130" fill="none" stroke="var(--primary)" stroke-width="3" stroke-dasharray="7 6"/>' +
+        '<g id="planeGrp" transform="translate(60,130)">' +
+          '<circle r="16" fill="var(--primary)" opacity="0.16"/>' +
+          '<text text-anchor="middle" dominant-baseline="central" font-size="22">✈️</text>' +
+        '</g>' +
+        '<circle cx="60" cy="130" r="8" fill="#0ea5e9"/>' +
+        '<text x="60" y="152" text-anchor="middle" font-size="13" font-weight="800" fill="var(--text)">' + v.from + '</text>' +
+        '<text x="60" y="170" text-anchor="middle" font-size="11" font-weight="700" fill="var(--text-muted)">' + v.dep + '</text>' +
+        '<circle cx="360" cy="130" r="8" fill="#059669"/>' +
+        '<text x="360" y="152" text-anchor="middle" font-size="13" font-weight="800" fill="var(--text)">' + v.to + '</text>' +
+        '<text x="360" y="170" text-anchor="middle" font-size="11" font-weight="700" fill="#059669">' + v.arrTo + '</text>' +
+        '<text x="210" y="34" text-anchor="middle" font-size="12" font-weight="800" fill="var(--primary)">Parvoz: ' + v.dur + '</text>' +
+        '<rect x="145" y="112" width="130" height="28" rx="14" fill="var(--amber-soft)" stroke="var(--amber)"/>' +
+        '<text x="210" y="130" text-anchor="middle" font-size="12" font-weight="800" fill="var(--amber)">' + v.diff + '</text>' +
+      '</svg>' +
+      '<div class="rot-readout-grid">' +
+        '<span class="rot-stat">' + v.from + ' vaqti bilan qo\'nish: <strong>' + v.arrFrom + '</strong></span>' +
+        '<span class="rot-stat">' + v.to + ' mahalliy vaqti: <strong>' + v.arrTo + '</strong></span>' +
+      '</div>' +
+      '<div class="visual-caption" id="vizCap">' + (p.steps[0] || '') + '</div>';
+
+    const plane = body.querySelector('#planeGrp');
+    const cap = body.querySelector('#vizCap');
+
+    activeStepApplyFn = function (idx, st) {
+      const t = animStates.length <= 1 ? 1 : idx / (animStates.length - 1);
+      // Quadratic bezier point from (60,130), ctrl (210,20), to (360,130)
+      const x = (1 - t) * (1 - t) * 60 + 2 * (1 - t) * t * 210 + t * t * 360;
+      const y = (1 - t) * (1 - t) * 130 + 2 * (1 - t) * t * 20 + t * t * 130;
+      plane.setAttribute('transform', 'translate(' + x.toFixed(1) + ',' + y.toFixed(1) + ')');
+      cap.textContent = st.desc || '';
+    };
+  }
+
+  /* ------------ ENGINE 6: INTERACTIVE CALENDAR GRID ------------ */
+  else if (v.type === 'calendar') {
+    const hdrs = ['Du', 'Se', 'Cho', 'Pa', 'Ju', 'Sha', 'Ya'];
+    let html = '<div style="font-size:13px;font-weight:800;color:var(--primary);text-align:center;">' + (v.title || '') + '</div>';
+    html += '<div class="cal-grid">';
+    for (let i = 0; i < 7; i++) html += '<div class="cal-hdr">' + hdrs[i] + '</div>';
+    const startOff = v.startOffset || 0;
+    for (let e = 0; e < startOff; e++) html += '<div class="cal-day empty"></div>';
+
+    for (let d = 1; d <= v.days; d++) {
+      let cls = '';
+      let sub = '';
+      if (v.badDays && v.badDays.indexOf(d) !== -1) { cls = 'bad'; sub = '✗'; }
+      else if (v.doubleDays && v.doubleDays.indexOf(d) !== -1) { cls = 'hi'; sub = '2×'; }
+      else if (v.range && d >= v.range[0] && d <= v.range[1]) { cls = 'alt'; sub = '1×'; }
+      else if (v.highlights && v.highlights.indexOf(d) !== -1) { cls = 'hi'; }
+      else if (v.mathDays && v.mathDays.indexOf(d) !== -1) { cls = 'hi'; sub = p.id === 52 ? 'J' : 'M'; }
+      else if (v.altDays && v.altDays.indexOf(d) !== -1) { cls = 'alt'; sub = p.id === 52 ? 'S' : '★'; }
+      html += '<div class="cal-day ' + cls + '" data-day="' + d + '"><span>' + d + '</span>' + (sub ? '<small>' + sub + '</small>' : '') + '</div>';
+    }
+    html += '</div><div class="visual-caption" id="vizCap">' + (p.steps[0] || '') + '</div>';
+    body.innerHTML = html;
+    const cap = body.querySelector('#vizCap');
+    activeStepApplyFn = function (idx, st) {
+      cap.textContent = st.desc || '';
+    };
+  }
+
+  renderStateStrip();
+  if (typeof activeStepApplyFn === 'function' && animStates[0]) {
+    activeStepApplyFn(0, animStates[0]);
+  }
+}
+
+/* =====================================================================
+   PROBLEM LOADER, STEPS, OPTIONS & MODAL DRAWER
+   ===================================================================== */
+function renderSteps(p) {
+  const list = document.getElementById('stepsList');
+  let html = '';
+  for (let i = 0; i < p.steps.length; i++) {
+    html += '<div class="step-card' + (i >= revealedSteps ? ' hidden-step' : '') + (i === 0 ? ' active-step' : '') +
+      '" data-stepidx="' + i + '">' +
+        '<span class="step-num">' + (i + 1) + '</span>' +
+        '<span>' + p.steps[i] + '</span>' +
+      '</div>';
+  }
+  list.innerHTML = html;
+  const sc = document.getElementById('stepCounter');
+  if (sc) sc.textContent = revealedSteps + '/' + p.steps.length;
+
+  const cards = list.querySelectorAll('.step-card');
+  for (let i = 0; i < cards.length; i++) {
+    cards[i].addEventListener('click', function () {
+      const idx = parseInt(this.getAttribute('data-stepidx'), 10);
+      if (idx + 1 > revealedSteps) revealedSteps = idx + 1;
+      highlightStepsDOM(idx);
+      // Sync visualizer to first state matching this step
+      for (let s = 0; s < animStates.length; s++) {
+        if (animStates[s].step === idx) {
+          goToAnimState(s, true);
+          return;
+        }
+      }
+    });
+  }
+}
+
+function renderOptions(p) {
+  const grid = document.getElementById('optionsGrid');
+  const letters = ['A', 'B', 'C', 'D', 'E'];
+  const picked = userAnswers[p.id];
+  let html = '';
+  for (let i = 0; i < p.opts.length; i++) {
+    let cls = '';
+    if (typeof picked === 'number') {
+      if (i === p.ans) cls = ' correct';
+      else if (i === picked && picked !== p.ans) cls = ' wrong';
+    }
+    html += '<button class="opt-btn' + cls + '" data-opt="' + i + '">' +
+      '<span class="opt-letter">' + letters[i] + '</span>' +
+      '<span>' + p.opts[i] + '</span>' +
+    '</button>';
+  }
+  grid.innerHTML = html;
+
+  const statusPill = document.getElementById('statusPill');
+  if (typeof picked === 'number') {
+    if (picked === p.ans) {
+      statusPill.textContent = '✅ To\'g\'ri topdingiz!';
+      statusPill.className = 'status-pill solved';
+    } else {
+      statusPill.textContent = '❌ Noto\'g\'ri — to\'g\'ri javob: ' + letters[p.ans];
+      statusPill.className = 'status-pill wrong';
+    }
+  } else {
+    statusPill.textContent = '⏳ Yechilmagan';
+    statusPill.className = 'status-pill';
+  }
+
+  const btns = grid.querySelectorAll('.opt-btn');
+  for (let i = 0; i < btns.length; i++) {
+    btns[i].addEventListener('click', function () {
+      const idx = parseInt(this.getAttribute('data-opt'), 10);
+      userAnswers[p.id] = idx;
+      if (idx === p.ans) {
+        sfxCorrect();
+        revealedSteps = p.steps.length;
+      } else {
+        sfxWrong();
+      }
+      renderOptions(p);
+      highlightStepsDOM(Math.max(0, revealedSteps - 1));
+    });
+  }
+}
+
+function loadProblem(index) {
+  stopAnim();
+  currentIdx = Math.max(0, Math.min(PROBLEMS.length - 1, index));
+  const p = PROBLEMS[currentIdx];
+  revealedSteps = 1;
+
+  document.getElementById('problemNum').textContent = 'Masala #' + p.id;
+  document.getElementById('jumpInput').value = String(p.id);
+  document.getElementById('problemText').textContent = p.q;
+  document.getElementById('tipBox').innerHTML = '<strong>💡 Imtihon siri:</strong> ' + p.tip;
+
+  renderOptions(p);
+
+  clearAppError();
+  try {
+    renderSteps(p);
+    renderVisual(p);
+    updateAnimDockUI();
+  } catch (err) {
+    console.error('Masala yuklashda xatolik:', err);
+    showAppError(err && err.message ? err.message : String(err));
+  }
+
+  document.getElementById('prevBtn').disabled = currentIdx === 0;
+  document.getElementById('nextBtn').disabled = currentIdx === PROBLEMS.length - 1;
+}
+
+function renderModalGrid() {
+  const grid = document.getElementById('modalGrid');
+  let html = '';
+  for (let i = 0; i < PROBLEMS.length; i++) {
+    const p = PROBLEMS[i];
+    if (activeFilter !== 'all' && p.cat !== activeFilter) continue;
+    const isCur = i === currentIdx;
+    const isSolved = userAnswers[p.id] === p.ans;
+    const cm = CAT_META[p.cat] || { icon: '' };
+    html += '<button class="q-tile' + (isCur ? ' current' : '') + (isSolved ? ' solved' : '') + '" data-qidx="' + i + '">' +
+      '<span>' + p.id + '</span><span style="font-size:10px;">' + cm.icon + '</span></button>';
+  }
+  grid.innerHTML = html;
+  const tiles = grid.querySelectorAll('.q-tile');
+  for (let i = 0; i < tiles.length; i++) {
+    tiles[i].addEventListener('click', function () {
+      const idx = parseInt(this.getAttribute('data-qidx'), 10);
+      loadProblem(idx);
+      closeModal();
+    });
+  }
+}
+
+function openModal() {
+  renderModalGrid();
+  document.getElementById('modalBackdrop').classList.add('open');
+}
+function closeModal() {
+  document.getElementById('modalBackdrop').classList.remove('open');
+}
+
+/* =====================================================================
+   WIRE ALL EVENT LISTENERS & SAFE INITIALIZATION
+   ===================================================================== */
+function bindEvents() {
+  // Top navigation
+  document.getElementById('prevBtn').addEventListener('click', function () { loadProblem(currentIdx - 1); });
+  document.getElementById('nextBtn').addEventListener('click', function () { loadProblem(currentIdx + 1); });
+  document.getElementById('jumpInput').addEventListener('change', function () {
+    const n = parseInt(this.value, 10);
+    if (!isNaN(n) && n >= 1 && n <= PROBLEMS.length) loadProblem(n - 1);
+    else this.value = String(PROBLEMS[currentIdx].id);
+  });
+  document.getElementById('gridBtn').addEventListener('click', openModal);
+  document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+  document.getElementById('modalBackdrop').addEventListener('click', function (e) {
+    if (e.target === this) closeModal();
+  });
+
+  // Category filter buttons
+  const filterBtns = document.querySelectorAll('#filterRow .chip-btn');
+  for (let i = 0; i < filterBtns.length; i++) {
+    filterBtns[i].addEventListener('click', function () {
+      for (let j = 0; j < filterBtns.length; j++) filterBtns[j].classList.remove('active');
+      this.classList.add('active');
+      activeFilter = this.getAttribute('data-filter');
+      renderModalGrid();
+    });
+  }
+
+  // Sound, Theme, Fullscreen
+  document.getElementById('soundBtn').addEventListener('click', function () {
+    soundEnabled = !soundEnabled;
+    this.textContent = soundEnabled ? '🔊 Ovoz' : '🔇 Jim';
+    if (soundEnabled) sfxTick();
+  });
+  document.getElementById('themeBtn').addEventListener('click', function () {
+    const isDark = document.documentElement.classList.toggle('dark');
+    this.textContent = isDark ? '☀️ Kun' : '🌙 Tun';
+  });
+  document.getElementById('fullBtn').addEventListener('click', function () {
+    try {
+      if (!document.fullscreenElement) {
+        if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen();
+      } else if (document.exitFullscreen) {
+        document.exitFullscreen();
+      }
+    } catch (err) {}
+  });
+
+  // Step controls
+  document.getElementById('nextStepBtn').addEventListener('click', function () {
+    const p = getCurrentProblem();
+    if (revealedSteps < p.steps.length) {
+      revealedSteps++;
+      highlightStepsDOM(revealedSteps - 1);
+      sfxTick();
+    }
+  });
+  document.getElementById('allStepsBtn').addEventListener('click', function () {
+    const p = getCurrentProblem();
+    revealedSteps = p.steps.length;
+    highlightStepsDOM(p.steps.length - 1);
+    sfxTick();
+  });
+
+  // Universal animation controls
+  document.getElementById('animPlayBtn').addEventListener('click', toggleAnimPlay);
+  document.getElementById('animFirstBtn').addEventListener('click', function () { goToAnimState(0, true); sfxTick(); });
+  document.getElementById('animPrevBtn').addEventListener('click', function () { goToAnimState(animStateIdx - 1, true); sfxTick(); });
+  document.getElementById('animNextBtn').addEventListener('click', function () { goToAnimState(animStateIdx + 1, true); sfxTick(); });
+  document.getElementById('animLastBtn').addEventListener('click', function () { goToAnimState(animStates.length - 1, true); sfxTick(); });
+  document.getElementById('animLoopBtn').addEventListener('click', function () {
+    animLoop = !animLoop;
+    updateAnimDockUI();
+    sfxTick();
+  });
+
+  const speedPills = document.querySelectorAll('.speed-pill');
+  for (let i = 0; i < speedPills.length; i++) {
+    speedPills[i].addEventListener('click', function () {
+      for (let j = 0; j < speedPills.length; j++) speedPills[j].classList.remove('active');
+      this.classList.add('active');
+      animSpeed = parseFloat(this.getAttribute('data-speed')) || 1;
+      sfxTick();
+    });
+  }
+
+  document.getElementById('animScrubber').addEventListener('input', function () {
+    const pct = parseFloat(this.value) || 0;
+    const maxIdx = Math.max(0, animStates.length - 1);
+    const idx = Math.round((pct / 100) * maxIdx);
+    goToAnimState(idx, true);
+  });
+
+  // Keyboard shortcuts
+  document.addEventListener('keydown', function (e) {
+    const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+    if (tag === 'input' || tag === 'textarea') return;
+    if (e.key === 'Escape') { closeModal(); return; }
+    if (e.key === ' ') { e.preventDefault(); toggleAnimPlay(); }
+    else if (e.key === '[') { goToAnimState(animStateIdx - 1, true); }
+    else if (e.key === ']') { goToAnimState(animStateIdx + 1, true); }
+    else if (e.key === 'Home') { goToAnimState(0, true); }
+    else if (e.key === 'End') { goToAnimState(animStates.length - 1, true); }
+    else if (e.key === 'l' || e.key === 'L') { animLoop = !animLoop; updateAnimDockUI(); }
+    else if (e.key === 'r' || e.key === 'R') { goToAnimState(0, true); }
+    else if (e.key === 'ArrowLeft') {
+      if (e.shiftKey) loadProblem(currentIdx - 1);
+      else goToAnimState(animStateIdx - 1, true);
+    }
+    else if (e.key === 'ArrowRight') {
+      if (e.shiftKey) loadProblem(currentIdx + 1);
+      else goToAnimState(animStateIdx + 1, true);
+    }
+    else if (e.key === '1' || e.key === '2' || e.key === '3') {
+      const spd = e.key === '1' ? '0.5' : (e.key === '2' ? '1' : '2');
+      const btn = document.querySelector('.speed-pill[data-speed="' + spd + '"]');
+      if (btn) btn.click();
+    }
+  });
+}
+
+// Global error guard
+window.addEventListener('error', function (e) {
+  if (e && e.message) showAppError(e.message);
+});
+
+let appInitialized = false;
+function initApp() {
+  if (appInitialized) return;
+  appInitialized = true;
+  try {
+    bindEvents();
+    loadProblem(0);
+  } catch (err) {
+    console.error('Ishga tushirishda xatolik:', err);
+    showAppError(err && err.message ? err.message : String(err));
+  }
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initApp);
+  window.addEventListener('load', initApp);
+} else {
+  initApp();
+}
+</script>
+</body>
+</html>
