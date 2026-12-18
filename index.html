@@ -533,6 +533,418 @@
     .seg.clickable { cursor: pointer; }
     .seg.clickable:hover { opacity: 0.8; }
 
+    .seglab-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      width: 100%;
+      max-width: 480px;
+    }
+    .seglab-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      padding: 8px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: var(--surface-2);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .seglab-card:hover { border-color: var(--primary); transform: translateY(-1px); }
+    .seglab-card.selected {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+    .seglab-card.is-valid { background: var(--emerald-soft); border-color: var(--emerald); }
+    .seglab-card.is-invalid { background: var(--rose-soft); border-color: rgba(225, 29, 72, 0.45); }
+    .seglab-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 0 2px;
+    }
+    .seglab-badge {
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 800;
+    }
+    .seglab-badge.ok { background: var(--emerald); color: #fff; }
+    .seglab-badge.bad { background: var(--rose); color: #fff; }
+    .seglab-legend {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    .seglab-pill {
+      padding: 3px 9px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+    }
+    .seglab-pill.dup {
+      border-color: var(--rose);
+      background: var(--rose-soft);
+      color: var(--rose);
+    }
+    .seglab-pill.uniq {
+      border-color: var(--emerald);
+      background: var(--emerald-soft);
+      color: var(--emerald);
+    }
+    .seglab-pill.warn {
+      border-color: var(--amber);
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+    .seglab-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      width: 100%;
+    }
+    .seglab-ref-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 6px 8px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+    .seglab-warn-box {
+      width: 100%;
+      max-width: 480px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--amber);
+      background: var(--amber-soft);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.4;
+      text-align: center;
+    }
+
+    /* ======================== ENHANCED FLIGHT TIME-ZONE ENGINE ======================== */
+    .flight-lab {
+      width: 100%;
+      max-width: 560px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      margin: auto 0;
+    }
+    .flight-sky-wrap {
+      width: 100%;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      background: #0f172a;
+      line-height: 0;
+    }
+    .flight-clocks-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+    }
+    .flight-city-card {
+      background: var(--surface-2);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 8px 8px 7px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      transition: border-color 0.25s, box-shadow 0.25s, background 0.25s;
+      min-width: 0;
+    }
+    .flight-city-card.is-compare {
+      border-color: var(--emerald);
+      box-shadow: 0 0 0 3px var(--emerald-soft);
+    }
+    .flight-city-card.is-from.is-compare {
+      border-color: var(--sky);
+      box-shadow: 0 0 0 3px var(--sky-soft);
+    }
+    .flight-city-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      width: 100%;
+      font-size: 12px;
+      font-weight: 800;
+      flex-wrap: wrap;
+    }
+    .flight-city-name {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .flight-badges {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+    .flight-day-tag, .flight-tod-tag {
+      padding: 2px 6px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .flight-day-tag {
+      background: var(--surface-3);
+      color: var(--text);
+      transition: background 0.25s, color 0.25s, transform 0.25s;
+    }
+    .flight-day-tag.next-day {
+      background: var(--amber);
+      color: #fff;
+    }
+    .flight-day-tag.flash {
+      animation: midnightPulse 0.65s ease;
+    }
+    @keyframes midnightPulse {
+      0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(217, 119, 6, 0.7); }
+      45% { transform: scale(1.16); box-shadow: 0 0 0 7px rgba(217, 119, 6, 0); }
+      100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(217, 119, 6, 0); }
+    }
+    .flight-tod-tag {
+      background: rgba(15, 23, 42, 0.12);
+      color: var(--text-muted);
+    }
+    .flight-tod-tag.night { background: #1e293b; color: #e2e8f0; }
+    .flight-tod-tag.dawn { background: #fef3c7; color: #b45309; }
+    .flight-tod-tag.day { background: #e0f2fe; color: #0369a1; }
+    .flight-tod-tag.dusk { background: #ffe4e6; color: #be123c; }
+    .flight-digital {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+      color: var(--text);
+    }
+    .flight-delta {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+    .flight-clock-box {
+      line-height: 0;
+      transition: opacity 0.25s ease;
+    }
+    .flight-clock-box.mystery { opacity: 0.18; filter: grayscale(1); }
+    .flight-diff-bridge {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 6px 8px;
+      border-radius: 12px;
+      background: var(--amber-soft);
+      border: 1.5px solid var(--amber);
+      text-align: center;
+      min-width: 82px;
+      transition: transform 0.25s, background 0.25s, border-color 0.25s;
+    }
+    .flight-diff-bridge.is-compare {
+      background: var(--emerald-soft);
+      border-color: var(--emerald);
+      transform: scale(1.06);
+    }
+    .flight-diff-bridge.is-hidden {
+      background: var(--surface-3);
+      border-color: var(--border);
+    }
+    .flight-diff-pill {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--amber);
+      white-space: nowrap;
+      line-height: 1.2;
+    }
+    .flight-diff-bridge.is-compare .flight-diff-pill { color: var(--emerald); }
+    .flight-diff-bridge.is-hidden .flight-diff-pill { color: var(--text-muted); }
+    .flight-diff-sub {
+      font-size: 9.5px;
+      font-weight: 800;
+      color: var(--text-muted);
+      line-height: 1.15;
+    }
+
+    /* Dual synchronized parallel offset timelines */
+    .flight-tl-wrap {
+      width: 100%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 10px 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .flight-tl-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--text-muted);
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .flight-tl-row {
+      display: grid;
+      grid-template-columns: 74px minmax(0, 1fr);
+      align-items: center;
+      gap: 8px;
+    }
+    .flight-tl-city {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .flight-tl-track {
+      position: relative;
+      height: 22px;
+      border-radius: 8px;
+      background: var(--surface-3);
+      overflow: visible;
+    }
+    .flight-tl-span {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      border-radius: 8px;
+      background: rgba(14, 165, 233, 0.16);
+      border: 1px dashed rgba(14, 165, 233, 0.55);
+      overflow: hidden;
+    }
+    .flight-tl-span.to-span {
+      background: rgba(5, 150, 105, 0.16);
+      border-color: rgba(5, 150, 105, 0.55);
+    }
+    .flight-tl-fill {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      background: linear-gradient(90deg, #0284c7, #4f46e5);
+      border-radius: 7px;
+      width: 0%;
+    }
+    .flight-tl-fill.to-fill {
+      background: linear-gradient(90deg, #059669, #10b981);
+    }
+    .flight-tl-span-lbl {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 5px;
+      font-size: 9.5px;
+      font-weight: 800;
+      color: var(--text);
+      pointer-events: none;
+      font-variant-numeric: tabular-nums;
+      text-shadow: 0 1px 2px rgba(255,255,255,0.65);
+      white-space: nowrap;
+    }
+    html.dark .flight-tl-span-lbl { text-shadow: 0 1px 2px rgba(0,0,0,0.8); }
+    .flight-tl-pin {
+      position: absolute;
+      top: -3px;
+      bottom: -3px;
+      width: 3px;
+      border-radius: 3px;
+      background: #0f172a;
+      transform: translateX(-50%);
+      box-shadow: 0 0 0 2px rgba(255,255,255,0.85);
+      z-index: 3;
+      pointer-events: none;
+    }
+    html.dark .flight-tl-pin { background: #ffffff; box-shadow: 0 0 0 2px rgba(15,23,42,0.85); }
+    .flight-tl-mid-dot {
+      position: absolute;
+      top: 50%;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--amber);
+      border: 1.5px solid #fff;
+      transform: translate(-50%, -50%);
+      z-index: 2;
+    }
+    .flight-tl-gap-bar {
+      position: relative;
+      height: 18px;
+      width: 100%;
+    }
+    .flight-tl-link {
+      position: absolute;
+      top: 2px;
+      height: 14px;
+      border-radius: 999px;
+      background: var(--amber-soft);
+      border: 1.5px solid var(--amber);
+      color: var(--amber);
+      font-size: 9.5px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      overflow: hidden;
+      padding: 0 4px;
+      transition: background 0.2s, border-color 0.2s, color 0.2s;
+    }
+    .flight-tl-link.is-compare {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #fff;
+    }
+
+    @media (max-width: 520px) {
+      .flight-clocks-grid { gap: 4px; }
+      .flight-city-card { padding: 6px 4px; }
+      .flight-digital { font-size: 17px; }
+      .flight-diff-bridge { min-width: 62px; padding: 5px 4px; }
+      .flight-diff-pill { font-size: 10.5px; }
+      .flight-tl-row { grid-template-columns: 58px minmax(0, 1fr); gap: 5px; }
+      .flight-tl-span-lbl { font-size: 8.5px; }
+    }
+
     /* ======================== TABLES / TIMELINES / CALENDARS ======================== */
     .viz-table-wrap {
       width: 100%;
@@ -1955,16 +2367,32 @@ const PROBLEMS = [
   },
   {
     id: 38, cat: 'digital',
-    q: "Yettti segmentli displeyda har bir raqamning 1 ta elementi buzilgan. Soat hozir 06:25 ni ko'rsatmoqda. 19 minut o'tib soat quyidagi variantlardan qaysi birini ko'rsatadi? (A: 06:42, B: 06:44, C: 06:52, D: 06:54)",
-    opts: ["1 (A: 06:42)", "2 (B: 06:44)", "3 (C: 06:52)", "4 (D: 06:54)"], ans: 1,
+    q: "Raqamli soatning har to'rtta displeyida yettita elementdan bittasi ishlashdan to'xtadi. To'rtta displeyning har birida ishlamayotgan element BOSHQA holatda (takrorlanmaydi). Soat rasmdagi holatni ko'rsatmoqda. 19 minut o'tib soat quyidagilardan qaysi birini ko'rsatdi?",
+    opts: ["1 (A)", "2 (B)", "3 (C)", "4 (D)"], ans: 2,
     steps: [
-      "Hozirgi vaqt: 06:25.",
-      "19 daqiqa qo'shamiz: 06:25 + 19 min = 06:44.",
-      "Variantlarni tekshiramiz: A = 06:42, B = 06:44, C = 06:52, D = 06:54.",
-      "Segmentlarni bosib ko'rib, buzilgan chiziqlar ta'sirini sinab ko'ring! To'g'ri javob: 2 (B)."
+      "Elementlar: a (yuqori), b (yuqori-o'ng), c (quyi-o'ng), d (quyi), e (quyi-chap), f (yuqori-chap), g (o'rta). Rasmdagi boshlang'ich holat: 1-disp {a,b,c,d,f}, 2-disp {a,c,d,e,g}, 3-disp {a,b,d,g}, 4-disp {a,c,d,g}.",
+      "1-displey ({a,b,c,d,f}): faqat 0 bo'ladi → 'e' (quyi-chap) buzilgan. (0 ning tepa 'a' va quyi 'd' chiziqlari yoniq!)",
+      "2-displey ({a,c,d,e,g}): faqat 6 bo'ladi → 'f' (yuqori-chap) buzilgan.",
+      "4-displey ({a,c,d,g}): 3 ('b' yo'q) yoki 5 ('f' yo'q). 'f' 2-displeyda band bo'lgani uchun 4-raqam = 3, buzilgan element = 'b' (yuqori-o'ng).",
+      "3-displey ({a,b,d,g}): 2 ('e' yo'q) yoki 3 ('c' yo'q). 'e' 1-displeyda band! Demak 3-raqam = 3, buzilgan element = 'c' (quyi-o'ng). Boshlang'ich vaqt: 06:33 [e, f, c, b]!",
+      "19 minut qo'shamiz: 06:33 + 19 = 06:52. [e, f, c, b] holatida: 0 ('e' yo'q), 6 ('f' yo'q), 5 ('c' yo'q, 'f' yoniq), 2 ('b' yo'q) → rasmdagi C (3) variantiga 100% mos keladi! ✓"
     ],
-    tip: "Raqamli displey ustidagi chiziqchalarga bosib, har bir buzilgan segmentni o'chirib/yoqib sinashingiz mumkin!",
-    viz: { type: 'segLab', timeNow: '06:25', timeNext: '06:44', broken: [['a'], ['f'], ['e'], ['f']] }
+    tip: "Boshlang'ich soatning o'zidan barcha 4 ta buzilish yagona aniqlanadi: [e, f, c, b] → 06:33. Qolganlari: A va B da 1-displeyda 'a' buzilgan (boshida 'e' edi), B va D da esa 'f' takrorlangan!",
+    viz: {
+      type: 'segLab',
+      timeNow: '06:33',
+      timeNext: '06:52',
+      broken: [['e'], ['f'], ['c'], ['b']],
+      states: [
+        { label: 'Hozir (06:33)', mode: 'now', hi: -1, step: 0, desc: "Boshlang'ich soat: 06:33 — buzilgan elementlar [e, f, c, b]" },
+        { label: '1-disp (0: e)', mode: 'now', hi: 0, step: 1, desc: "1-displey {a,b,c,d,f}: faqat 0 → 'e' (quyi-chap) buzilgan!" },
+        { label: '2-disp (6: f)', mode: 'now', hi: 1, step: 2, desc: "2-displey {a,c,d,e,g}: faqat 6 → 'f' (yuqori-chap) buzilgan!" },
+        { label: '4-disp (3: b)', mode: 'now', hi: 3, step: 3, desc: "4-displey {a,c,d,g}: 'f' band → 3 ('b' — yuqori-o'ng buzilgan)!" },
+        { label: '3-disp (3: c)', mode: 'now', hi: 2, step: 4, desc: "3-displey {a,b,d,g}: 'e' band → 3 ('c' — quyi-o'ng buzilgan)!" },
+        { label: 'A, B, D xato', mode: 'A', hi: 0, step: 5, desc: "A va B da 1-displey 'a' (boshida 'e' edi), B va D da 'f' takrorlangan ✗" },
+        { label: '+19m = C ✓', mode: 'C', hi: -1, step: 5, desc: "06:33 + 19 = 06:52 [e, f, c, b] → C (3) variantiga 100% mos! ✓" }
+      ]
+    }
   },
   {
     id: 39, cat: 'arith',
@@ -2010,12 +2438,39 @@ const PROBLEMS = [
       "Toshkent vaqti Jiddadan 1 h 50 min orqada"
     ], ans: 1,
     steps: [
-      "Jidda vaqti bilan yetib kelish: 23:45 + 4 h 45 min = 04:30.",
-      "Toshkent mahalliy vaqti: 06:30.",
-      "06:30 − 04:30 = 2 soat. Demak Jidda vaqti Toshkentdan 2 soat orqada!"
+      "Uchish payti: Jiddada 23:45 (1-kun). Parvoz davomiyligi: 4 soat 45 minut (285 min).",
+      "Parvoz davomida ikkala davlat soati ham teng oshib boradi: +15 min o'tib Jiddada 00:00 (2-kun boshlanadi), Toshkentda 02:00. Jami +4 h 45 min o'tgach Jidda soati 04:30 ga yetadi.",
+      "Qo'nish paytida Toshkent mahalliy soati 06:30 ni ko'rsatmoqda (demak uchish paytida 01:45 edi).",
+      "Farq: 06:30 − 04:30 = 2 soat! Jidda vaqti Toshkentdan 2 soat orqada (Toshkent +2 soat oldinda)."
     ],
-    tip: "Doimo uchish shahri vaqti bilan parvozni qo'shib, qo'nish shahri vaqtiga solishtiring.",
-    viz: { type: 'flight', from: 'Jidda', to: 'Toshkent', dep: '23:45', arrFrom: '04:30', arrTo: '06:30', dur: '4 h 45 min', diff: 'Jidda −2 soat' }
+    tip: "Doimo uchish shahri vaqti bilan parvozni qo'shib, qo'nish shahri vaqtiga solishtiring: 23:45 + 4:45 = 04:30; 06:30 − 04:30 = 2 soat.",
+    viz: {
+      type: 'flight',
+      from: 'Jidda',
+      to: 'Toshkent',
+      fromFlag: '🇸🇦',
+      toFlag: '🇺🇿',
+      depMinFrom: 23 * 60 + 45,
+      durMin: 4 * 60 + 45,
+      offsetMin: 120,
+      dayNames: ['1-kun', '2-kun'],
+      dep: '23:45',
+      arrFrom: '04:30',
+      arrTo: '06:30',
+      dur: '4 h 45 min',
+      diff: 'Jidda −2 soat',
+      flightAnimMs: 9000,
+      states: [
+        { label: 'Uchish (0:00)', t: 0, step: 0, desc: 'Uchish: Jiddada 23:45 (1-kun) ↔ Toshkentda 01:45 (2-kun). Farq doimo 2 soat!' },
+        { label: '+0:15 (00:00)', t: 15 / 285, step: 1, desc: '15 min o\'tdi: Jiddada yarim tun 00:00 (2-kun boshlandi!) ↔ Toshkentda 02:00' },
+        { label: '+1:00', t: 60 / 285, step: 1, desc: '1 soat uchdi: Jiddada 00:45 ↔ Toshkentda 02:45 (farq: 2 soat)' },
+        { label: '+2:00', t: 120 / 285, step: 1, desc: '2 soat uchdi: Jiddada 01:45 ↔ Toshkentda 03:45 (farq: 2 soat)' },
+        { label: '+3:00', t: 180 / 285, step: 1, desc: '3 soat uchdi: Jiddada 02:45 ↔ Toshkentda 04:45 (tong yaqinlashmoqda)' },
+        { label: '+4:00', t: 240 / 285, step: 1, desc: '4 soat uchdi: Jiddada 03:45 ↔ Toshkentda 05:45 (Toshkentda tong!)' },
+        { label: 'Qo\'nish (4:45)', t: 1, step: 2, desc: 'Qo\'nish (4 h 45 min o\'tdi): Jidda vaqti 04:30 ↔ Toshkent mahalliy vaqti 06:30' },
+        { label: 'Farq: 2 soat ✓', t: 1, step: 3, compare: true, desc: '06:30 − 04:30 = 2 soat! Jidda vaqti Toshkentdan 2 soat orqada (−2 soat) ✓' }
+      ]
+    }
   },
   {
     id: 42, cat: 'tz',
@@ -2027,7 +2482,31 @@ const PROBLEMS = [
       "Sidney 17 soat oldinda: Shanba 15:00 + 17 h = Yakshanba 08:00!"
     ],
     tip: "Oraliq shahar (Nyu-York) vaqtini hisoblash shart emas — jami 26 soatni qo'shib, oxirida +17 soat qo'shing.",
-    viz: { type: 'flight', from: 'Las-Vegas', to: 'Sidney', dep: 'Juma 13:00', arrFrom: 'Shanba 15:00', arrTo: 'Yakshanba 08:00', dur: '26 soat (6+20)', diff: 'Sidney +17 soat' }
+    viz: {
+      type: 'flight',
+      from: 'Las-Vegas',
+      to: 'Sidney',
+      fromFlag: '🇺🇸',
+      toFlag: '🇦🇺',
+      depMinFrom: 13 * 60,
+      durMin: 26 * 60,
+      offsetMin: 17 * 60,
+      dayNames: ['Juma', 'Shanba', 'Yakshanba'],
+      dep: 'Juma 13:00',
+      arrFrom: 'Shanba 15:00',
+      arrTo: 'Yakshanba 08:00',
+      dur: '26 soat (6+20)',
+      diff: 'Sidney +17 soat',
+      flightAnimMs: 10500,
+      states: [
+        { label: 'Uchish (0h)', t: 0, step: 0, desc: 'Uchish: Las-Vegas Juma 13:00 ↔ Sidney Shanba 06:00' },
+        { label: 'NY (+6h)', t: 6 / 26, step: 0, desc: '6 soat (Nyu-York almashuv): LV Juma 19:00 ↔ Sidney Shanba 12:00' },
+        { label: '+11h (LV 00:00)', t: 11 / 26, step: 1, desc: '11 soat: LV Shanba 00:00 ↔ Sidney Shanba 17:00' },
+        { label: '+18h (Sid 00:00)', t: 18 / 26, step: 1, desc: '18 soat: LV Shanba 07:00 ↔ Sidney Yakshanba 00:00' },
+        { label: 'Qo\'nish (+26h)', t: 1, step: 1, desc: 'Qo\'nish: Las-Vegas Shanba 15:00 ↔ Sidney Yakshanba 08:00' },
+        { label: '+17h ✓', t: 1, step: 2, compare: true, desc: 'Shanba 15:00 + 17 soat = Yakshanba 08:00! ✓' }
+      ]
+    }
   },
   {
     id: 43, cat: 'tz',
@@ -2045,7 +2524,31 @@ const PROBLEMS = [
       "22:00 − 13:00 = 9 soat. Afina vaqti Sidneydan 9 soat orqada!"
     ],
     tip: "25 soat = 1 sutka + 1 soat.",
-    viz: { type: 'flight', from: 'Afina', to: 'Sidney', dep: 'Paysh 12:00', arrFrom: 'Juma 13:00', arrTo: 'Juma 22:00', dur: '25 soat', diff: 'Afina −9 soat' }
+    viz: {
+      type: 'flight',
+      from: 'Afina',
+      to: 'Sidney',
+      fromFlag: '🇬🇷',
+      toFlag: '🇦🇺',
+      depMinFrom: 12 * 60,
+      durMin: 25 * 60,
+      offsetMin: 9 * 60,
+      dayNames: ['Payshanba', 'Juma', 'Shanba'],
+      dep: 'Paysh 12:00',
+      arrFrom: 'Juma 13:00',
+      arrTo: 'Juma 22:00',
+      dur: '25 soat',
+      diff: 'Afina −9 soat',
+      flightAnimMs: 10500,
+      states: [
+        { label: 'Uchish (0h)', t: 0, step: 0, desc: 'Uchish: Afina Payshanba 12:00 ↔ Sidney Payshanba 21:00' },
+        { label: '+3h (Sid 00:00)', t: 3 / 25, step: 0, desc: '3 soat o\'tdi: Afina Paysh 15:00 ↔ Sidney Juma 00:00' },
+        { label: '+12h (Af 00:00)', t: 12 / 25, step: 1, desc: '12 soat o\'tdi: Afina Juma 00:00 ↔ Sidney Juma 09:00' },
+        { label: '+24h (1 sutka)', t: 24 / 25, step: 1, desc: '24 soat (1 sutka): Afina Juma 12:00 ↔ Sidney Juma 21:00' },
+        { label: 'Qo\'nish (+25h)', t: 1, step: 1, desc: 'Qo\'nish: Afina Juma 13:00 ↔ Sidney Juma 22:00' },
+        { label: 'Farq: 9 soat ✓', t: 1, step: 2, compare: true, desc: '22:00 − 13:00 = 9 soat! Afina Sidneydan 9 soat orqada ✓' }
+      ]
+    }
   },
   {
     id: 44, cat: 'calendar',
@@ -2097,8 +2600,41 @@ const PROBLEMS = [
       "Jami: 18 + 3 + 3 = 24 marta!"
     ],
     tip: "Oraliqdagi kunlar sonini topishda +1 qo'shishni unutmang: 29 − 12 + 1 = 18.",
-    viz: { type: 'calendar', days: 30, startOffset: 0, title: "12-chorshanba — 29-shanba (24 ta namoyish)",
-      range: [12, 29], doubleDays: [12, 15, 19, 22, 26, 29] }
+    viz: {
+      type: 'calendar',
+      days: 30,
+      startOffset: 5,
+      hiCols: [2, 5],
+      title: "1-sana: Shanba • 12-chorshanba — 29-shanba (24 ta namoyish)",
+      range: [12, 29],
+      doubleDays: [12, 15, 19, 22, 26, 29],
+      states: [
+        {
+          label: '18 kun (12–29)',
+          focusDays: [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29],
+          step: 0,
+          desc: "1-sana Shanba bo'lganda 12-sana Chorshanbaga (Cho) to'g'ri keladi. Oraliqda: 29 − 12 + 1 = 18 kun."
+        },
+        {
+          label: 'Cho: +3',
+          focusDays: [12, 19, 26],
+          step: 1,
+          desc: "Chorshanba (Cho) ustunidagi sanalar: 12, 19, 26 → 3 ta tushlik namoyishi."
+        },
+        {
+          label: 'Sha: +3',
+          focusDays: [15, 22, 29],
+          step: 2,
+          desc: "Shanba (Sha) ustunidagi sanalar: 15, 22, 29 → 3 ta tushlik namoyishi."
+        },
+        {
+          label: 'Jami: 24 ✓',
+          focusDays: null,
+          step: 3,
+          desc: "Jami: 18 (kechki) + 3 (Cho) + 3 (Sha) = 24 marta namoyish! ✓"
+        }
+      ]
+    }
   },
   {
     id: 47, cat: 'calendar',
@@ -2324,11 +2860,23 @@ let animRafId = null;
 let animLastTs = 0;
 let animAccum = 0;
 let animProgress = 0;      // 0..100
+let animProgressFloat = 0; // 0..1 for continuous visualizers (flight engine)
+let lastStripActiveIdx = -1;
+let lastSyncedStepIdx = -1;
+let activeSmoothAnimRaf = null;
 let activeVisualCleanup = null;
 let activeStepApplyFn = null; // callback(idx, st) provided by current visualizer
+let activeContinuousApplyFn = null; // optional callback(t01, isCompare, fromUser)
 
 function getCurrentProblem() {
   return PROBLEMS[currentIdx];
+}
+
+function stopSmoothAnim() {
+  if (activeSmoothAnimRaf !== null) {
+    cancelAnimationFrame(activeSmoothAnimRaf);
+    activeSmoothAnimRaf = null;
+  }
 }
 
 function stopAnim() {
@@ -2337,33 +2885,83 @@ function stopAnim() {
     cancelAnimationFrame(animRafId);
     animRafId = null;
   }
+  stopSmoothAnim();
   animLastTs = 0;
   updateAnimDockUI();
 }
 
 function buildDefaultStatesForProblem(p) {
-  const n = p.steps.length;
-  if (p.viz && Array.isArray(p.viz.states) && p.viz.states.length > 0) {
-    return p.viz.states;
+  const v = p.viz || { type: 'arith', rows: [] };
+  if (Array.isArray(v.states) && v.states.length > 0) {
+    return v.states;
   }
-  const out = [];
-  for (let i = 0; i < n; i++) {
-    out.push({ label: (i + 1) + '-qadam', desc: p.steps[i], step: i });
+  const maxStep = Math.max(0, (p.steps ? p.steps.length : 1) - 1);
+
+  if (v.type === 'arith' && Array.isArray(v.rows) && v.rows.length > 0) {
+    return v.rows.map(function (r, i) {
+      return {
+        label: '#' + (i + 1),
+        desc: r.k + ': ' + r.v,
+        rowIdx: i,
+        step: Math.min(maxStep, Math.round((i / Math.max(1, v.rows.length - 1)) * maxStep))
+      };
+    });
   }
-  return out;
+  if (v.type === 'weekLine' && Array.isArray(v.arithRows) && v.arithRows.length > 0) {
+    return v.arithRows.map(function (r, i) {
+      return {
+        label: r.k.split(' ')[0],
+        desc: r.k + ' → ' + r.v,
+        rowIdx: i,
+        step: Math.min(maxStep, Math.round((i / Math.max(1, v.arithRows.length - 1)) * maxStep))
+      };
+    });
+  }
+  if (v.type === 'timeline' && Array.isArray(v.segments) && v.segments.length > 0) {
+    return v.segments.map(function (s, i) {
+      const isLast = i === v.segments.length - 1;
+      return {
+        label: s.label,
+        desc: isLast && v.summary ? v.summary : (s.label + ' qo\'shildi'),
+        segIdx: i,
+        step: Math.min(maxStep, Math.round((i / Math.max(1, v.segments.length - 1)) * maxStep))
+      };
+    });
+  }
+  if (v.type === 'lunch58') {
+    return [
+      { label: '12:00 ✓', lunch: 12, step: 1, desc: 'Tushlik 12:00 → [12:00–18:00] = 6 soat. Q dorini 15:00 da ichish mumkin! ✓' },
+      { label: '13:00 ✗', lunch: 13, step: 2, desc: 'Tushlik 13:00 → [08–13] = 5h va [13–18] = 5h. Q dori uchun joy YO\'Q! ✗' },
+      { label: '14:00 ✓', lunch: 14, step: 3, desc: 'Tushlik 14:00 → [08:00–14:00] = 6 soat. Q dorini 11:00 da ichish mumkin! ✓' },
+      { label: '15:00 ✓', lunch: 15, step: 3, desc: 'Tushlik 15:00 → [08:00–15:00] = 7 soat. Q dorini 11:00–12:00 oralig\'ida ichish mumkin! ✓' }
+    ];
+  }
+  if (v.type === 'table') {
+    return (p.steps || []).map(function (s, i) {
+      return { label: 'Qadam ' + (i + 1), desc: s, step: i };
+    });
+  }
+  return (p.steps || ['Holat']).map(function (s, i) {
+    return { label: 'Qadam ' + (i + 1), desc: s, step: i };
+  });
 }
 
-function updateAnimDockUI() {
+function updateAnimDockUI(skipStripScroll) {
   const total = animStates.length;
   const maxIdx = Math.max(0, total - 1);
-  const pct = total <= 1 ? 100 : Math.round((animStateIdx / maxIdx) * 100);
+  const isCont = typeof activeContinuousApplyFn === 'function';
+  const pct = isCont
+    ? Math.round(animProgressFloat * 100)
+    : (total <= 1 ? 100 : Math.round((animStateIdx / maxIdx) * 100));
   animProgress = pct;
 
   const playBtn = document.getElementById('animPlayBtn');
   if (playBtn) {
+    const isAtEnd = isCont ? (animProgressFloat >= 0.999) : (animStateIdx >= maxIdx && total > 1);
+    const hasStarted = isCont ? (animProgressFloat > 0.001) : (animStateIdx > 0);
     if (animPlaying) playBtn.textContent = "⏸ To'xtatish";
-    else if (animStateIdx >= maxIdx && total > 1) playBtn.textContent = '↻ Qayta';
-    else if (animStateIdx > 0) playBtn.textContent = '▶ Davom et';
+    else if (isAtEnd) playBtn.textContent = '↻ Qayta';
+    else if (hasStarted) playBtn.textContent = '▶ Davom et';
     else playBtn.textContent = '▶ Boshlash';
   }
 
@@ -2381,7 +2979,10 @@ function updateAnimDockUI() {
 
   const scrub = document.getElementById('animScrubber');
   const pctLbl = document.getElementById('animPctLabel');
-  if (scrub) scrub.value = String(pct);
+  if (scrub) {
+    scrub.step = isCont ? '0.2' : '1';
+    scrub.value = String(isCont ? (animProgressFloat * 100).toFixed(1) : pct);
+  }
   if (pctLbl) pctLbl.textContent = pct + '%';
 
   const badge = document.getElementById('stateBadge');
@@ -2398,17 +2999,20 @@ function updateAnimDockUI() {
     for (let i = 0; i < pills.length; i++) {
       pills[i].classList.toggle('active', i === animStateIdx);
     }
-    const activeEl = pills[animStateIdx];
-    if (activeEl) {
-      const targetLeft = Math.max(0, activeEl.offsetLeft - strip.clientWidth / 2 + activeEl.offsetWidth / 2);
-      try {
-        if (typeof strip.scrollTo === 'function') {
-          strip.scrollTo({ left: targetLeft, behavior: animPlaying ? 'auto' : 'smooth' });
-        } else {
+    if (!skipStripScroll || lastStripActiveIdx !== animStateIdx) {
+      lastStripActiveIdx = animStateIdx;
+      const activeEl = pills[animStateIdx];
+      if (activeEl) {
+        const targetLeft = Math.max(0, activeEl.offsetLeft - strip.clientWidth / 2 + activeEl.offsetWidth / 2);
+        try {
+          if (typeof strip.scrollTo === 'function') {
+            strip.scrollTo({ left: targetLeft, behavior: animPlaying ? 'auto' : 'smooth' });
+          } else {
+            strip.scrollLeft = targetLeft;
+          }
+        } catch (err) {
           strip.scrollLeft = targetLeft;
         }
-      } catch (err) {
-        strip.scrollLeft = targetLeft;
       }
     }
   }
@@ -2462,15 +3066,141 @@ function goToAnimState(idx, fromUser) {
   const maxIdx = Math.max(0, animStates.length - 1);
   animStateIdx = Math.max(0, Math.min(maxIdx, idx));
   const st = animStates[animStateIdx];
+
+  if (typeof activeContinuousApplyFn === 'function' && st && typeof st.t === 'number') {
+    stopSmoothAnim();
+    const targetT = st.t;
+    const startT = animProgressFloat;
+    const delta = targetT - startT;
+    const shouldSmooth = Boolean(fromUser && Math.abs(delta) > 0.004);
+    syncStepsToState(st);
+    if (shouldSmooth) {
+      const startTs = performance.now();
+      const dur = Math.min(620, Math.max(260, Math.abs(delta) * 1400));
+      function glide(ts) {
+        const p = Math.min(1, (ts - startTs) / dur);
+        const ease = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+        animProgressFloat = startT + delta * ease;
+        activeContinuousApplyFn(animProgressFloat, Boolean(st.compare && p >= 0.96), false, st.desc);
+        updateAnimDockUI(true);
+        if (p < 1) {
+          activeSmoothAnimRaf = requestAnimationFrame(glide);
+        } else {
+          activeSmoothAnimRaf = null;
+          animProgressFloat = targetT;
+          activeContinuousApplyFn(targetT, Boolean(st.compare), false, st.desc);
+          updateAnimDockUI(false);
+        }
+      }
+      activeSmoothAnimRaf = requestAnimationFrame(glide);
+      return;
+    } else {
+      animProgressFloat = targetT;
+      activeContinuousApplyFn(targetT, Boolean(st.compare), false, st.desc);
+      updateAnimDockUI(false);
+      return;
+    }
+  }
+
   if (typeof activeStepApplyFn === 'function' && st) {
     activeStepApplyFn(animStateIdx, st);
   }
   syncStepsToState(st);
-  updateAnimDockUI();
+  updateAnimDockUI(false);
+}
+
+function findStateIdxForFloat(t01) {
+  let best = 0;
+  for (let i = 0; i < animStates.length; i++) {
+    const st = animStates[i];
+    if (typeof st.t === 'number' && !st.compare && st.t <= t01 + 0.001) {
+      best = i;
+    }
+  }
+  return best;
 }
 
 function startAnimLoop() {
   if (animStates.length <= 1) return;
+
+  // Continuous 60fps flight animation mode
+  if (typeof activeContinuousApplyFn === 'function') {
+    stopSmoothAnim();
+    const pObj = getCurrentProblem();
+    const totalFlightMs = (pObj && pObj.viz && pObj.viz.flightAnimMs) ? pObj.viz.flightAnimMs : 9000;
+    const finalIdx = animStates.length - 1;
+    if (animProgressFloat >= 0.999) {
+      animProgressFloat = 0;
+      animStateIdx = 0;
+      activeContinuousApplyFn(0, false, false);
+      syncStepsToState(animStates[0]);
+    }
+    animPlaying = true;
+    animLastTs = performance.now();
+    lastSyncedStepIdx = -1;
+    let holdAccum = 0;
+    let holdingEnd = false;
+    updateAnimDockUI(false);
+
+    function tickCont(ts) {
+      if (!animPlaying) return;
+      const dt = Math.min(80, Math.max(0, ts - animLastTs));
+      animLastTs = ts;
+
+      if (holdingEnd) {
+        holdAccum += dt;
+        if (holdAccum >= 1100) {
+          holdingEnd = false;
+          holdAccum = 0;
+          animProgressFloat = 0;
+          animStateIdx = 0;
+          lastSyncedStepIdx = -1;
+          activeContinuousApplyFn(0, false, false);
+          syncStepsToState(animStates[0]);
+          updateAnimDockUI(false);
+        }
+        animRafId = requestAnimationFrame(tickCont);
+        return;
+      }
+
+      animProgressFloat = Math.min(1, animProgressFloat + (dt * animSpeed) / totalFlightMs);
+      const reachedEnd = animProgressFloat >= 0.9999;
+      if (reachedEnd) {
+        animProgressFloat = 1;
+        animStateIdx = finalIdx;
+        const endSt = animStates[finalIdx];
+        activeContinuousApplyFn(1, Boolean(endSt && endSt.compare), false, endSt ? endSt.desc : '');
+        if (endSt && endSt.step !== lastSyncedStepIdx) {
+          lastSyncedStepIdx = endSt.step;
+          syncStepsToState(endSt);
+        }
+        updateAnimDockUI(false);
+        if (animLoop) {
+          holdingEnd = true;
+          holdAccum = 0;
+          animRafId = requestAnimationFrame(tickCont);
+          return;
+        }
+        stopAnim();
+        return;
+      }
+
+      const stIdx = findStateIdxForFloat(animProgressFloat);
+      const changed = stIdx !== animStateIdx;
+      animStateIdx = stIdx;
+      activeContinuousApplyFn(animProgressFloat, false, false);
+      const curSt = animStates[stIdx];
+      if (curSt && curSt.step !== lastSyncedStepIdx) {
+        lastSyncedStepIdx = curSt.step;
+        syncStepsToState(curSt);
+      }
+      updateAnimDockUI(!changed);
+      animRafId = requestAnimationFrame(tickCont);
+    }
+    animRafId = requestAnimationFrame(tickCont);
+    return;
+  }
+
   if (animStateIdx >= animStates.length - 1) {
     animStateIdx = 0;
     goToAnimState(0, false);
@@ -2621,7 +3351,10 @@ function drawLedDisplaySVG(str, opts) {
   opts = opts || {};
   const mirror = Boolean(opts.mirror);
   const brokenMap = opts.brokenMap || null;
+  const rawSegmentsMap = Array.isArray(opts.rawSegmentsMap) ? opts.rawSegmentsMap : null;
   const clickable = Boolean(opts.clickable);
+  const showBrokenOutline = Boolean(opts.showBrokenOutline);
+  const highlightDigit = typeof opts.highlightDigit === 'number' ? opts.highlightDigit : -1;
   const width = opts.width || 270;
   const tint = opts.tint || 'var(--led-on)';
 
@@ -2650,19 +3383,34 @@ function drawLedDisplaySVG(str, opts) {
                '<circle cx="106" cy="44" r="3.6" fill="' + tint + '"/>';
       continue;
     }
-    const onList = SEG_DEF[ch] || [];
+    const onList = (rawSegmentsMap && Array.isArray(rawSegmentsMap[digitIdx]))
+      ? rawSegmentsMap[digitIdx]
+      : (SEG_DEF[ch] || []);
     const deadList = (brokenMap && brokenMap[digitIdx]) ? brokenMap[digitIdx] : [];
     const xOff = xs[i];
+    if (highlightDigit === digitIdx) {
+      inner += '<rect x="' + (xOff - 2) + '" y="4" width="40" height="64" rx="6" fill="rgba(245,158,11,0.12)" stroke="#fbbf24" stroke-width="1.8"/>';
+    }
     const segKeys = ['a','b','c','d','e','f','g'];
     for (let s = 0; s < segKeys.length; s++) {
       const k = segKeys[s];
       const rc = segCoords[k];
-      const isLit = onList.indexOf(k) !== -1 && deadList.indexOf(k) === -1;
-      const fill = isLit ? tint : 'var(--led-off)';
+      const isShouldLit = onList.indexOf(k) !== -1;
+      const isBroken = deadList.indexOf(k) !== -1;
+      const isLit = isShouldLit && !isBroken;
+      let fill = isLit ? tint : 'var(--led-off)';
+      let extraAttr = '';
+      if (isLit) {
+        extraAttr = ' style="filter:drop-shadow(0 0 3px ' + tint + ');"';
+      } else if (showBrokenOutline && isBroken) {
+        fill = isShouldLit ? 'rgba(244,63,94,0.32)' : 'rgba(245,158,11,0.16)';
+        extraAttr = ' stroke="' + (isShouldLit ? '#fb7185' : '#fbbf24') + '" stroke-width="' + (isShouldLit ? '1.5' : '1.1') + '" stroke-dasharray="2.5 2"';
+      }
       const cls = clickable ? 'seg clickable' : 'seg';
+      const tipState = isBroken ? (isShouldLit ? 'buzilgan, ko\'rinmaydi' : 'buzilgan, bu raqamda kerak emas') : (isLit ? 'yoniq' : 'o\'chiq');
       inner += '<rect class="' + cls + '" data-d="' + digitIdx + '" data-s="' + k + '" x="' + (xOff + rc[0]) +
-        '" y="' + (6 + rc[1]) + '" width="' + rc[2] + '" height="' + rc[3] + '" rx="2.5" fill="' + fill + '"' +
-        (isLit ? ' style="filter:drop-shadow(0 0 3px ' + tint + ');"' : '') + '/>';
+        '" y="' + (6 + rc[1]) + '" width="' + rc[2] + '" height="' + rc[3] + '" rx="2.5" fill="' + fill + '"' + extraAttr +
+        '><title>' + (digitIdx + 1) + '-disp • ' + k + ' (' + tipState + ')</title></rect>';
     }
     digitIdx++;
   }
@@ -2676,11 +3424,16 @@ function drawLedDisplaySVG(str, opts) {
    RENDER VISUALIZER FOR CURRENT PROBLEM (ALL 6 ENGINES)
    ===================================================================== */
 function renderVisual(p) {
+  stopSmoothAnim();
   if (typeof activeVisualCleanup === 'function') {
     try { activeVisualCleanup(); } catch (err) {}
     activeVisualCleanup = null;
   }
   activeStepApplyFn = null;
+  activeContinuousApplyFn = null;
+  animProgressFloat = 0;
+  lastStripActiveIdx = -1;
+  lastSyncedStepIdx = -1;
 
   const body = document.getElementById('visualBody');
   const catBadge = document.getElementById('catBadge');
@@ -2956,21 +3709,28 @@ function renderVisual(p) {
           '<div id="dc2Lbl" style="font-size:15px;">' + fmtHM(first.m2) + '</div>' +
         '</div>' +
       '</div>' +
-      '<div class="visual-caption" id="vizCap">' + first.desc + '</div>';
+      '<div class="rot-readout-grid">' +
+        '<span class="rot-stat">Farq: <strong id="dcDiff" style="color:var(--emerald);">+0 min</strong></span>' +
+      '</div>' +
+      '<div class="visual-caption" id="vizCap">' + (first.desc || '') + '</div>';
 
-    const s1 = body.querySelector('#dc1 svg');
-    const s2 = body.querySelector('#dc2 svg');
-    const l1 = body.querySelector('#dc1Lbl');
-    const l2 = body.querySelector('#dc2Lbl');
+    const svg1 = body.querySelector('#dc1 svg');
+    const svg2 = body.querySelector('#dc2 svg');
+    const lbl1 = body.querySelector('#dc1Lbl');
+    const lbl2 = body.querySelector('#dc2Lbl');
+    const diffEl = body.querySelector('#dcDiff');
     const cap = body.querySelector('#vizCap');
 
     activeStepApplyFn = function (idx, st) {
-      s1.querySelector('.hand-hour').setAttribute('transform', 'rotate(' + (((st.m1 % 720) / 720) * 360).toFixed(1) + ' 100 100)');
-      s1.querySelector('.hand-min').setAttribute('transform', 'rotate(' + (((st.m1 % 60) / 60) * 360).toFixed(1) + ' 100 100)');
-      s2.querySelector('.hand-hour').setAttribute('transform', 'rotate(' + (((st.m2 % 720) / 720) * 360).toFixed(1) + ' 100 100)');
-      s2.querySelector('.hand-min').setAttribute('transform', 'rotate(' + (((st.m2 % 60) / 60) * 360).toFixed(1) + ' 100 100)');
-      l1.textContent = fmtHM(st.m1);
-      l2.textContent = fmtHM(st.m2);
+      const m1 = st.m1, m2 = st.m2;
+      svg1.querySelector('.hand-hour').setAttribute('transform', 'rotate(' + (((m1 % 720) / 720) * 360).toFixed(2) + ' 100 100)');
+      svg1.querySelector('.hand-min').setAttribute('transform', 'rotate(' + (((m1 % 60) / 60) * 360).toFixed(2) + ' 100 100)');
+      svg2.querySelector('.hand-hour').setAttribute('transform', 'rotate(' + (((m2 % 720) / 720) * 360).toFixed(2) + ' 100 100)');
+      svg2.querySelector('.hand-min').setAttribute('transform', 'rotate(' + (((m2 % 60) / 60) * 360).toFixed(2) + ' 100 100)');
+      lbl1.textContent = fmtHM(m1);
+      lbl2.textContent = fmtHM(m2);
+      const diff = Math.round(m2 - m1);
+      diffEl.textContent = '+' + diff + ' min' + (diff >= 60 ? ' (' + Math.floor(diff / 60) + ' h ' + (diff % 60) + ' min)' : '');
       cap.textContent = st.desc || '';
     };
   }
@@ -2978,14 +3738,12 @@ function renderVisual(p) {
   /* ------------ ENGINE 2: ANGLE GEOMETRY CLOCK ------------ */
   else if (v.type === 'angle') {
     const first = animStates[0];
-    const initMin = typeof first.min === 'number' ? first.min : ((first.h || 0) * 60 + (first.m || 0));
-    const initAng = calcClockAngle(Math.floor(initMin / 60), initMin % 60);
-
+    const initMin = typeof first.sec === 'number' ? (first.sec / 60) : ((first.h || 0) * 60 + (first.m || 0));
     body.innerHTML =
       buildAnalogSVG({ size: 280, angleMode: true, showSeconds: v.showSeconds, min: initMin, sec: first.sec }) +
       '<div class="rot-readout-grid">' +
-        '<span class="rot-stat">Vaqt: <strong id="angTimeLbl">' + (v.showSeconds ? fmtHMS(first.sec || 0) : fmtHM(initMin)) + '</strong></span>' +
-        '<span class="rot-stat" style="color:var(--primary);">Burchak: <strong id="angDegLbl">' + initAng.toFixed(initAng % 1 ? 1 : 0) + '°</strong></span>' +
+        '<span class="rot-stat">Vaqt: <strong id="angTime">00:00</strong></span>' +
+        '<span class="rot-stat">Burchak: <strong id="angVal" style="color:var(--primary);">0°</strong></span>' +
       '</div>' +
       '<div class="visual-caption" id="vizCap">' + (first.desc || '') + '</div>';
 
@@ -2994,259 +3752,899 @@ function renderVisual(p) {
     const mHand = svg.querySelector('.hand-min');
     const sHand = svg.querySelector('.hand-sec');
     const wedge = svg.querySelector('.angle-wedge');
-    const tLbl = body.querySelector('#angTimeLbl');
-    const dLbl = body.querySelector('#angDegLbl');
+    const tEl = body.querySelector('#angTime');
+    const aEl = body.querySelector('#angVal');
     const cap = body.querySelector('#vizCap');
 
     activeStepApplyFn = function (idx, st) {
-      const totalM = typeof st.min === 'number' ? st.min : ((st.h || 0) * 60 + (st.m || 0));
-      const ha = ((totalM % 720) / 720) * 360;
-      const ma = ((totalM % 60) / 60) * 360;
+      let minTotal, hVal, mVal;
+      if (typeof st.sec === 'number') {
+        minTotal = st.sec / 60;
+        hVal = (st.sec / 3600) % 12;
+        mVal = (st.sec % 3600) / 60;
+        tEl.textContent = fmtHMS(st.sec);
+      } else {
+        hVal = st.h || 0;
+        mVal = st.m || 0;
+        minTotal = hVal * 60 + mVal;
+        tEl.textContent = pad2(hVal) + ':' + pad2(mVal);
+      }
+      const ha = ((minTotal % 720) / 720) * 360;
+      const ma = ((minTotal % 60) / 60) * 360;
       hHand.setAttribute('transform', 'rotate(' + ha.toFixed(2) + ' 100 100)');
       mHand.setAttribute('transform', 'rotate(' + ma.toFixed(2) + ' 100 100)');
       if (sHand && typeof st.sec === 'number') {
         sHand.setAttribute('transform', 'rotate(' + (((st.sec % 60) / 60) * 360).toFixed(2) + ' 100 100)');
       }
-      if (wedge) wedge.setAttribute('d', computeWedgePath(ha, ma, 46));
-      const raw = Math.abs((ha % 360) - (ma % 360));
-      const ang = raw > 180 ? 360 - raw : raw;
-      tLbl.textContent = v.showSeconds ? fmtHMS(st.sec || totalM * 60) : fmtHM(totalM);
-      dLbl.textContent = (Math.abs(ang - Math.round(ang)) < 0.08 ? Math.round(ang) : ang.toFixed(1)) + '°';
+      wedge.setAttribute('d', computeWedgePath(ha, ma, 46));
+      const ang = calcClockAngle(hVal, mVal);
+      const angRounded = Math.round(ang * 10) / 10;
+      const isRight = Math.abs(ang - 90) < 0.25;
+      aEl.textContent = angRounded + '°' + (isRight ? ' (90° ✓)' : '');
+      aEl.style.color = isRight ? 'var(--emerald)' : 'var(--primary)';
+      wedge.setAttribute('fill', isRight ? 'rgba(16,185,129,0.28)' : 'rgba(79,70,229,0.22)');
+      wedge.setAttribute('stroke', isRight ? '#059669' : '#4f46e5');
       cap.textContent = st.desc || '';
     };
   }
 
-  /* ------------ ENGINE 3: ARITHMETIC / TIMELINE / TABLE / Q58 ------------ */
-  else if (v.type === 'arith' || (v.type === 'weekLine' && v.arithRows)) {
-    const rows = v.rows || v.arithRows;
-    let html = '<div class="arith-board">';
+  /* ------------ ENGINE 3A: ARITHMETIC BOARD & WEEK LINE ------------ */
+  else if (v.type === 'arith' || v.type === 'weekLine') {
+    const rows = v.type === 'weekLine' ? (v.arithRows || []) : (v.rows || []);
+    let html = '';
+    if (v.type === 'weekLine') {
+      const daysStrip = [
+        { d: '−2', name: 'Sesh', role: 'Kechadan oldin' },
+        { d: '−1', name: 'Chorsh', role: 'Kecha' },
+        { d: '0', name: 'Paysh', role: 'Bugun' },
+        { d: '+1', name: 'Juma', role: 'Ertaga ✓', cls: 'alt' },
+        { d: '+2', name: 'Shanba', role: 'Shart (+4)', cls: 'hi' }
+      ];
+      html += '<div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;width:100%;max-width:540px;">';
+      for (let i = 0; i < daysStrip.length; i++) {
+        const ds = daysStrip[i];
+        html += '<div class="cal-day ' + (ds.cls || '') + '" style="aspect-ratio:auto;padding:8px 4px;gap:2px;">' +
+          '<small style="opacity:0.8;">' + ds.d + '</small>' +
+          '<span style="font-size:12.5px;">' + ds.name + '</span>' +
+          '<small>' + ds.role + '</small></div>';
+      }
+      html += '</div>';
+    }
+    html += '<div class="arith-board">';
     for (let i = 0; i < rows.length; i++) {
       const r = rows[i];
-      const cls = r.done ? ' done' : (r.bad ? ' bad' : (r.active ? ' active' : ''));
-      html += '<div class="arith-row' + cls + '" data-ri="' + i + '"><span>' + r.k + '</span><strong>' + r.v + '</strong></div>';
+      const baseCls = r.done ? ' done' : (r.bad ? ' bad' : (r.active ? ' active' : ''));
+      html += '<div class="arith-row' + baseCls + '" data-ridx="' + i + '">' +
+        '<span>' + r.k + '</span><span style="text-align:right;">' + r.v + '</span></div>';
     }
-    html += '</div><div class="visual-caption" id="vizCap">' + (p.steps[0] || '') + '</div>';
+    html += '</div><div class="visual-caption" id="vizCap">' + (animStates[0] ? animStates[0].desc : '') + '</div>';
     body.innerHTML = html;
-    const cap = body.querySelector('#vizCap');
+
     const rowEls = body.querySelectorAll('.arith-row');
+    const cap = body.querySelector('#vizCap');
 
     activeStepApplyFn = function (idx, st) {
       for (let i = 0; i < rowEls.length; i++) {
-        rowEls[i].style.opacity = i <= Math.min(rowEls.length - 1, idx + 1) ? '1' : '0.35';
+        const r = rows[i];
+        rowEls[i].style.opacity = i <= idx ? '1' : '0.32';
+        rowEls[i].classList.toggle('active', i === idx && !r.done && !r.bad);
       }
       cap.textContent = st.desc || '';
     };
   }
 
+  /* ------------ ENGINE 3B: PROPORTIONAL TIMELINE BAR ------------ */
   else if (v.type === 'timeline') {
     const segs = v.segments || [];
-    let bar = '<div class="timeline-track"><div class="tl-bar">';
+    let totalW = 0;
+    for (let i = 0; i < segs.length; i++) totalW += segs[i].w;
+    let html = '<div class="timeline-track"><div class="tl-bar">';
     for (let i = 0; i < segs.length; i++) {
-      bar += '<div class="tl-seg" data-si="' + i + '" style="flex:' + segs[i].w + ';background:' + segs[i].color + ';" title="' + segs[i].label + '">' + segs[i].label + '</div>';
+      const pct = (segs[i].w / Math.max(1, totalW)) * 100;
+      html += '<div class="tl-seg" data-sidx="' + i + '" style="width:' + pct.toFixed(2) + '%;background:' + segs[i].color + ';" title="' + segs[i].label + '">' + segs[i].label + '</div>';
     }
-    bar += '</div><div style="text-align:center;font-weight:800;font-size:13.5px;color:var(--primary);">' + (v.summary || '') + '</div></div>' +
-      '<div class="visual-caption" id="vizCap">' + (p.steps[0] || '') + '</div>';
-    body.innerHTML = bar;
+    html += '</div>' +
+      '<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:6px;">';
+    for (let i = 0; i < segs.length; i++) {
+      html += '<span class="seglab-pill" style="border-color:' + segs[i].color + ';">' +
+        '<span style="display:inline-block;width:9px;height:9px;border-radius:3px;background:' + segs[i].color + ';margin-right:5px;"></span>' +
+        segs[i].label + '</span>';
+    }
+    html += '</div></div><div class="visual-caption" id="vizCap">' + (v.summary || '') + '</div>';
+    body.innerHTML = html;
+
     const segEls = body.querySelectorAll('.tl-seg');
     const cap = body.querySelector('#vizCap');
 
     activeStepApplyFn = function (idx, st) {
-      const ratio = animStates.length <= 1 ? 1 : (idx + 1) / animStates.length;
-      const limit = Math.max(1, Math.ceil(segEls.length * ratio));
       for (let i = 0; i < segEls.length; i++) {
-        segEls[i].classList.toggle('dim', i >= limit);
+        segEls[i].classList.toggle('dim', i > idx);
       }
-      cap.textContent = st.desc || '';
+      cap.textContent = st.desc || v.summary || '';
     };
   }
 
+  /* ------------ ENGINE 3C: BUS SCHEDULE TABLE (Q25) ------------ */
   else if (v.type === 'table') {
+    const hdrs = v.headers || [];
+    const rows = v.rows || [];
+    const hiList = v.highlights || [];
     let html = '<div class="viz-table-wrap"><table class="viz-table"><thead><tr>';
-    for (let c = 0; c < v.headers.length; c++) html += '<th>' + v.headers[c] + '</th>';
+    for (let h = 0; h < hdrs.length; h++) html += '<th>' + hdrs[h] + '</th>';
     html += '</tr></thead><tbody>';
-    for (let r = 0; r < v.rows.length; r++) {
+    for (let r = 0; r < rows.length; r++) {
       html += '<tr>';
-      for (let c = 0; c < v.rows[r].length; c++) {
-        let cls = '';
-        if (v.highlights) {
-          for (let h = 0; h < v.highlights.length; h++) {
-            if (v.highlights[h][0] === r && v.highlights[h][1] === c) cls = v.highlights[h][2];
-          }
+      for (let c = 0; c < rows[r].length; c++) {
+        let cls = c === 0 ? 'style="font-weight:800;text-align:left;background:var(--surface-2);"' : '';
+        let extraCls = '';
+        for (let k = 0; k < hiList.length; k++) {
+          if (hiList[k][0] === r && hiList[k][1] === c) extraCls = hiList[k][2];
         }
-        html += '<td class="' + cls + '">' + v.rows[r][c] + '</td>';
+        html += '<td class="' + extraCls + '" data-r="' + r + '" data-c="' + c + '" ' + cls + '>' + rows[r][c] + '</td>';
       }
       html += '</tr>';
     }
     html += '</tbody></table></div><div class="visual-caption" id="vizCap">' + (v.summary || '') + '</div>';
     body.innerHTML = html;
+
     const cap = body.querySelector('#vizCap');
+    const trEls = body.querySelectorAll('tbody tr');
+
     activeStepApplyFn = function (idx, st) {
+      for (let r = 0; r < trEls.length; r++) {
+        trEls[r].style.opacity = (idx === 0 || r <= idx) ? '1' : '0.45';
+      }
       cap.textContent = st.desc || v.summary || '';
     };
   }
 
+  /* ------------ ENGINE 3D: INTERACTIVE LUNCH PLANNER (Q58) ------------ */
   else if (v.type === 'lunch58') {
-    let selectedLunch = 13;
-    function renderLunch() {
-      const hours = [12, 13, 14, 15];
-      let btns = '<div class="visual-sub-controls">';
-      for (let i = 0; i < hours.length; i++) {
-        const lh = hours[i];
-        const ok = (lh - 8 >= 6) || (18 - lh >= 6);
-        btns += '<button class="chip-btn' + (selectedLunch === lh ? ' active' : '') + (selectedLunch === lh ? '' : (ok ? ' good' : ' bad')) +
-          '" data-lh="' + lh + '">Tushlik ' + lh + ':00 ' + (ok ? '✓' : '✗') + '</button>';
+    body.innerHTML =
+      '<div class="visual-sub-controls" id="l58Btns">' +
+        '<button class="chip-btn active" data-lh="12">12:00</button>' +
+        '<button class="chip-btn" data-lh="13">13:00</button>' +
+        '<button class="chip-btn" data-lh="14">14:00</button>' +
+        '<button class="chip-btn" data-lh="15">15:00</button>' +
+      '</div>' +
+      '<div class="timeline-track">' +
+        '<div style="display:flex;justify-content:space-between;font-size:11px;font-weight:800;color:var(--text-muted);">' +
+          '<span>07:00</span><span>10:00</span><span>13:00</span><span>16:00</span><span>19:00</span>' +
+        '</div>' +
+        '<div id="l58Bar" style="position:relative;height:52px;border-radius:12px;border:1px solid var(--border);background:var(--surface-2);overflow:hidden;"></div>' +
+        '<div class="rot-readout-grid" id="l58Info"></div>' +
+      '</div>' +
+      '<div class="visual-caption" id="vizCap"></div>';
+
+    const bar = body.querySelector('#l58Bar');
+    const info = body.querySelector('#l58Info');
+    const cap = body.querySelector('#vizCap');
+    const btnWrap = body.querySelector('#l58Btns');
+
+    function drawLunch(hour, desc) {
+      const pct = function (h) { return ((h - 7) / 12) * 100; };
+      const gap1 = hour - 8;
+      const gap2 = 18 - hour;
+      const q1 = gap1 >= 6;
+      const q2 = gap2 >= 6;
+      const canQ = q1 || q2;
+      let inner = '';
+      if (q1) {
+        const l = pct(11), w = pct(hour - 3) - l;
+        inner += '<div style="position:absolute;top:4px;bottom:4px;left:' + l.toFixed(1) + '%;width:' + Math.max(w, 4).toFixed(1) + '%;background:var(--emerald);border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:800;">Q</div>';
       }
-      btns += '</div>';
-
-      // Build 07:00–19:00 hour blocks (12 hours)
-      let cells = '<div style="display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:3px;width:100%;max-width:560px;">';
-      let safeHours = [];
-      for (let h = 7; h <= 19; h++) {
-        const isP = (h === 8 || h === selectedLunch || h === 18);
-        const canQ = !isP && Math.abs(h - 8) >= 3 && Math.abs(h - selectedLunch) >= 3 && Math.abs(h - 18) >= 3 && h >= 7 && h <= 19;
-        if (canQ) safeHours.push(h + ':00');
-        let bg = 'var(--surface-2)', fg = 'var(--text-muted)', tag = '';
-        if (isP) { bg = '#4f46e5'; fg = '#fff'; tag = 'P'; }
-        else if (canQ) { bg = '#059669'; fg = '#fff'; tag = 'Q!'; }
-        cells += '<div style="padding:7px 2px;border-radius:8px;border:1px solid var(--border);background:' + bg + ';color:' + fg +
-          ';text-align:center;font-size:10.5px;font-weight:800;"><div>' + h + '</div><div style="min-height:13px;">' + tag + '</div></div>';
+      if (q2) {
+        const l = pct(hour + 3), w = pct(15) - l;
+        inner += '<div style="position:absolute;top:4px;bottom:4px;left:' + l.toFixed(1) + '%;width:' + Math.max(w, 4).toFixed(1) + '%;background:var(--emerald);border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:800;">Q</div>';
       }
-      cells += '</div>';
+      const pMarks = [
+        { h: 8, lbl: 'P 08' },
+        { h: hour, lbl: 'P ' + hour },
+        { h: 18, lbl: 'P 18' }
+      ];
+      for (let i = 0; i < pMarks.length; i++) {
+        const pm = pMarks[i];
+        inner += '<div style="position:absolute;top:0;bottom:0;left:' + pct(pm.h).toFixed(1) + '%;width:4px;background:var(--primary);transform:translateX(-50%);"></div>' +
+          '<span style="position:absolute;bottom:2px;left:' + pct(pm.h).toFixed(1) + '%;transform:translateX(-50%);font-size:9.5px;font-weight:800;background:var(--primary);color:#fff;padding:1px 4px;border-radius:4px;white-space:nowrap;">' + pm.lbl + '</span>';
+      }
+      bar.innerHTML = inner;
+      info.innerHTML =
+        '<span class="rot-stat">1-oraliq (08–' + hour + '): <strong>' + gap1 + ' soat</strong></span>' +
+        '<span class="rot-stat">2-oraliq (' + hour + '–18): <strong>' + gap2 + ' soat</strong></span>' +
+        '<span class="rot-stat" style="color:' + (canQ ? 'var(--emerald)' : 'var(--rose)') + ';">' + (canQ ? 'Q sig\'adi ✓' : 'Q sig\'maydi ✗') + '</span>';
+      cap.textContent = desc || '';
 
-      const msg = safeHours.length > 0
-        ? 'Tushlik ' + selectedLunch + ':00 → Q dorini ' + safeHours.join(' yoki ') + ' da ichish MUMKIN ✓'
-        : 'Tushlik ' + selectedLunch + ':00 → Oraliqlar [8..' + selectedLunch + '] = ' + (selectedLunch - 8) + 'h va [' + selectedLunch + '..18] = ' + (18 - selectedLunch) + 'h (< 6h). Q doriga JOY YO\'Q! ✗';
-
-      body.innerHTML = btns + cells + '<div class="visual-caption" id="vizCap">' + msg + '</div>';
-      const bEls = body.querySelectorAll('[data-lh]');
-      for (let i = 0; i < bEls.length; i++) {
-        bEls[i].addEventListener('click', function () {
-          selectedLunch = parseInt(this.getAttribute('data-lh'), 10);
-          sfxTick();
-          renderLunch();
-        });
+      const btns = btnWrap.querySelectorAll('[data-lh]');
+      for (let i = 0; i < btns.length; i++) {
+        btns[i].classList.toggle('active', parseInt(btns[i].getAttribute('data-lh'), 10) === hour);
       }
     }
-    renderLunch();
-    activeStepApplyFn = function (idx) {
-      const map = [12, 13, 14, 15];
-      selectedLunch = map[Math.min(map.length - 1, idx)];
-      renderLunch();
+
+    const lBtns = btnWrap.querySelectorAll('[data-lh]');
+    for (let i = 0; i < lBtns.length; i++) {
+      lBtns[i].addEventListener('click', function () {
+        const h = parseInt(this.getAttribute('data-lh'), 10);
+        for (let s = 0; s < animStates.length; s++) {
+          if (animStates[s].lunch === h) {
+            goToAnimState(s, true);
+            sfxTick();
+            return;
+          }
+        }
+      });
+    }
+
+    activeStepApplyFn = function (idx, st) {
+      drawLunch(st.lunch || 12, st.desc);
     };
   }
 
-  /* ------------ ENGINE 4: DIGITAL 7-SEGMENT LED / MIRROR ------------ */
+  /* ------------ ENGINE 4A: DIGITAL 7-SEGMENT & MIRROR ------------ */
   else if (v.type === 'digital') {
     const first = animStates[0];
-    const hasMirror = Boolean(v.mirror);
-    const mirStr = mirrorTimeStr(first.time);
-    body.innerHTML =
-      '<div style="display:flex;flex-direction:column;align-items:center;gap:12px;">' +
-        '<div><div style="text-align:center;font-size:12px;font-weight:800;color:var(--text-muted);margin-bottom:5px;">Haqiqiy raqamli soat</div>' +
-          '<div id="ledMain">' + drawLedDisplaySVG(first.time, { width: 290 }) + '</div></div>' +
-        (hasMirror
-          ? '<div><div style="text-align:center;font-size:12px;font-weight:800;color:var(--sky);margin-bottom:5px;">🪞 Ko\'zgudagi aksi: <span id="mirTxt">' + mirStr + '</span></div>' +
-              '<div id="ledMir">' + drawLedDisplaySVG(first.time, { width: 290, mirror: true, tint: '#38bdf8' }) + '</div></div>'
-          : '') +
-      '</div>' +
-      '<div class="visual-caption" id="vizCap">' + (first.desc || '') + '</div>';
+    let html = '';
+    if (v.mirror) {
+      html += '<div class="mini-clocks-row">' +
+        '<div class="mini-opt-card">' +
+          '<div style="color:var(--primary);">Haqiqiy soat</div>' +
+          '<div id="digReal">' + drawLedDisplaySVG(first.time, { width: 220 }) + '</div>' +
+          '<div id="digRealTxt" style="font-size:13px;">' + first.time + '</div>' +
+        '</div>' +
+        '<div class="mini-opt-card" id="digMirCard">' +
+          '<div>Oynadagi aksi (↔)</div>' +
+          '<div id="digMir">' + drawLedDisplaySVG(first.time, { width: 220, mirror: true, tint: '#38bdf8' }) + '</div>' +
+          '<div id="digMirTxt" style="font-size:13px;">' + mirrorTimeStr(first.time) + '</div>' +
+        '</div>' +
+      '</div>';
+    } else {
+      html += '<div id="digMain">' + drawLedDisplaySVG(first.time, { width: 295 }) + '</div>';
+      html += '<div class="rot-readout-grid" id="digMeta"></div>';
+    }
+    html += '<div class="visual-caption" id="vizCap">' + (first.desc || '') + '</div>';
+    body.innerHTML = html;
 
-    const ledMain = body.querySelector('#ledMain');
-    const ledMir = body.querySelector('#ledMir');
-    const mirTxt = body.querySelector('#mirTxt');
     const cap = body.querySelector('#vizCap');
 
     activeStepApplyFn = function (idx, st) {
-      ledMain.innerHTML = drawLedDisplaySVG(st.time, { width: 290 });
-      if (ledMir) ledMir.innerHTML = drawLedDisplaySVG(st.time, { width: 290, mirror: true, tint: '#38bdf8' });
-      if (mirTxt) mirTxt.textContent = mirrorTimeStr(st.time);
+      const tStr = st.time || '00:00';
+      if (v.mirror) {
+        body.querySelector('#digReal').innerHTML = drawLedDisplaySVG(tStr, { width: 220 });
+        body.querySelector('#digMir').innerHTML = drawLedDisplaySVG(tStr, { width: 220, mirror: true, tint: '#38bdf8' });
+        const mStr = mirrorTimeStr(tStr);
+        body.querySelector('#digRealTxt').textContent = tStr;
+        body.querySelector('#digMirTxt').textContent = mStr + (mStr === tStr ? ' (= BIR XIL ✓)' : '');
+        const card = body.querySelector('#digMirCard');
+        card.classList.toggle('correct', mStr === tStr || (p.id === 37 && mStr === '05:51'));
+      } else {
+        body.querySelector('#digMain').innerHTML = drawLedDisplaySVG(tStr, { width: 295 });
+        const meta = body.querySelector('#digMeta');
+        const digits = tStr.replace(':', '').split('').map(function (c) { return parseInt(c, 10) || 0; });
+        if (p.id === 31) {
+          const sum = digits[0] + digits[1] + digits[2] + digits[3];
+          meta.innerHTML = '<span class="rot-stat">Yig\'indi: <strong>' + digits.join(' + ') + ' = ' + sum + '</strong></span>';
+        } else if (p.id === 34) {
+          const hr = digits[0] * 10 + digits[1];
+          meta.innerHTML = '<span class="rot-stat">Tekshiruv: <strong>' + digits[2] + ' × ' + digits[3] + ' = ' + hr + ' ✓</strong></span>';
+        } else {
+          meta.innerHTML = '<span class="rot-stat">Raqamlar: <strong>{' + digits.join(', ') + '}</strong></span>';
+        }
+      }
       cap.textContent = st.desc || '';
     };
   }
 
+  /* ------------ ENGINE 4B: BROKEN 7-SEGMENT LAB (Q38: 06:33 → 06:52 = C) ------------ */
   else if (v.type === 'segLab') {
-    let showTime = v.timeNow || '06:25';
-    const brokenMap = [
-      (v.broken[0] || []).slice(),
-      (v.broken[1] || []).slice(),
-      (v.broken[2] || []).slice(),
-      (v.broken[3] || []).slice()
+    const baseBroken = (v.broken || [['e'], ['f'], ['c'], ['b']]).map(function (arr) { return arr.slice(); });
+    let interactiveBroken = baseBroken.map(function (arr) { return arr.slice(); });
+    let activeMode = 'now';
+    let hiDigit = -1;
+
+    const OPTIONS_38 = [
+      { key: 'A', label: 'A (1) — 06:42', time: '06:42', broken: [['a'], ['f'], ['e'], ['b']], ok: false, note: "1-disp: 'a' (boshida 'e') ✗" },
+      { key: 'B', label: 'B (2) — 06:44', time: '06:44', broken: [['a'], ['f'], ['e'], ['f']], ok: false, note: "1-disp: 'a' & 'f' takror ✗" },
+      { key: 'C', label: 'C (3) — 06:52', time: '06:52', broken: [['e'], ['f'], ['c'], ['b']], ok: true, note: '[e, f, c, b] 100% mos ✓' },
+      { key: 'D', label: 'D (4) — 06:54', time: '06:54', broken: [['e'], ['f'], ['c'], ['f']], ok: false, note: "'f' 2- va 4-dispda takror ✗" }
     ];
 
-    function renderLab() {
-      body.innerHTML =
-        '<div style="text-align:center;font-size:12px;font-weight:800;color:var(--text-muted);">Chiziqlarni bosib buzilgan segmentlarni sinab ko\'ring:</div>' +
-        '<div>' + drawLedDisplaySVG(showTime, { width: 310, brokenMap: brokenMap, clickable: true }) + '</div>' +
-        '<div class="visual-sub-controls">' +
-          '<button class="chip-btn' + (showTime === '06:25' ? ' active' : '') + '" id="slNow">06:25 (Hozir)</button>' +
-          '<button class="chip-btn' + (showTime === '06:44' ? ' active' : '') + '" id="slNext">06:44 (+19 min) ✓</button>' +
-          '<button class="chip-btn" id="slA">A: 06:42</button>' +
-          '<button class="chip-btn" id="slC">C: 06:52</button>' +
-          '<button class="chip-btn" id="slD">D: 06:54</button>' +
-        '</div>' +
-        '<div class="visual-caption" id="vizCap">Ko\'rsatilayotgan vaqt: <strong>' + showTime + '</strong> (06:25 + 19 min = 06:44 → B / 2)</div>';
+    const refDiagramSVG =
+      '<svg width="56" height="68" viewBox="0 0 56 68" style="background:var(--led-bg);border-radius:10px;border:1px solid var(--border);">' +
+        '<rect x="14" y="6" width="28" height="6" rx="2" fill="#38bdf8"/>' +
+        '<text x="28" y="11" text-anchor="middle" font-size="8" font-weight="800" fill="#0f172a">a</text>' +
+        '<rect x="42" y="12" width="6" height="20" rx="2" fill="#38bdf8"/>' +
+        '<text x="45" y="25" text-anchor="middle" font-size="8" font-weight="800" fill="#0f172a">b</text>' +
+        '<rect x="42" y="36" width="6" height="20" rx="2" fill="#38bdf8"/>' +
+        '<text x="45" y="49" text-anchor="middle" font-size="8" font-weight="800" fill="#0f172a">c</text>' +
+        '<rect x="14" y="56" width="28" height="6" rx="2" fill="#38bdf8"/>' +
+        '<text x="28" y="61" text-anchor="middle" font-size="8" font-weight="800" fill="#0f172a">d</text>' +
+        '<rect x="8" y="36" width="6" height="20" rx="2" fill="#fb7185"/>' +
+        '<text x="11" y="49" text-anchor="middle" font-size="8" font-weight="800" fill="#fff">e</text>' +
+        '<rect x="8" y="12" width="6" height="20" rx="2" fill="#fbbf24"/>' +
+        '<text x="11" y="25" text-anchor="middle" font-size="8" font-weight="800" fill="#0f172a">f</text>' +
+        '<rect x="14" y="31" width="28" height="6" rx="2" fill="#38bdf8"/>' +
+        '<text x="28" y="36" text-anchor="middle" font-size="8" font-weight="800" fill="#0f172a">g</text>' +
+      '</svg>';
 
-      body.querySelector('#slNow').addEventListener('click', function () { showTime = '06:25'; renderLab(); sfxTick(); });
-      body.querySelector('#slNext').addEventListener('click', function () { showTime = '06:44'; renderLab(); sfxTick(); });
-      body.querySelector('#slA').addEventListener('click', function () { showTime = '06:42'; renderLab(); sfxTick(); });
-      body.querySelector('#slC').addEventListener('click', function () { showTime = '06:52'; renderLab(); sfxTick(); });
-      body.querySelector('#slD').addEventListener('click', function () { showTime = '06:54'; renderLab(); sfxTick(); });
+    body.innerHTML =
+      '<div class="seglab-top-row">' +
+        '<div id="segMainWrap"></div>' +
+        '<div class="seglab-ref-card">' + refDiagramSVG + '<span>a–g sxema</span></div>' +
+      '</div>' +
+      '<div class="seglab-legend" id="segLegend"></div>' +
+      '<div class="visual-sub-controls" id="segModeBtns">' +
+        '<button class="chip-btn active" data-mode="now">Hozir: 06:33</button>' +
+        '<button class="chip-btn" data-mode="C">+19 min: 06:52 (C ✓)</button>' +
+        '<button class="chip-btn" id="segResetBtn">↻ Tiklash</button>' +
+      '</div>' +
+      '<div class="seglab-grid" id="segOptsGrid"></div>' +
+      '<div class="visual-caption" id="vizCap"></div>';
 
-      const segEls = body.querySelectorAll('.seg.clickable');
-      for (let i = 0; i < segEls.length; i++) {
-        segEls[i].addEventListener('click', function () {
-          const d = parseInt(this.getAttribute('data-d'), 10);
-          const s = this.getAttribute('data-s');
-          const pos = brokenMap[d].indexOf(s);
-          if (pos === -1) brokenMap[d].push(s);
-          else brokenMap[d].splice(pos, 1);
+    const mainWrap = body.querySelector('#segMainWrap');
+    const legendEl = body.querySelector('#segLegend');
+    const optsGrid = body.querySelector('#segOptsGrid');
+    const modeBtns = body.querySelector('#segModeBtns');
+    const cap = body.querySelector('#vizCap');
+
+    function drawSegMain() {
+      let dispTime = v.timeNow || '06:33';
+      let dispBroken = interactiveBroken;
+      if (activeMode !== 'now') {
+        for (let i = 0; i < OPTIONS_38.length; i++) {
+          if (OPTIONS_38[i].key === activeMode) {
+            dispTime = OPTIONS_38[i].time;
+            dispBroken = OPTIONS_38[i].broken;
+            break;
+          }
+        }
+      }
+      mainWrap.innerHTML = drawLedDisplaySVG(dispTime, {
+        width: 268,
+        brokenMap: dispBroken,
+        showBrokenOutline: true,
+        clickable: activeMode === 'now',
+        highlightDigit: hiDigit
+      });
+
+      if (activeMode === 'now') {
+        const segEls = mainWrap.querySelectorAll('.seg.clickable');
+        for (let i = 0; i < segEls.length; i++) {
+          segEls[i].addEventListener('click', function () {
+            const dIdx = parseInt(this.getAttribute('data-d'), 10);
+            const sKey = this.getAttribute('data-s');
+            const arr = interactiveBroken[dIdx];
+            const pos = arr.indexOf(sKey);
+            if (pos === -1) interactiveBroken[dIdx] = [sKey];
+            else arr.splice(pos, 1);
+            sfxTick();
+            drawSegMain();
+          });
+        }
+      }
+
+      // Legend showing each display's broken element and uniqueness
+      const flat = dispBroken.map(function (b) { return b[0] || '—'; });
+      let legHtml = '';
+      for (let i = 0; i < 4; i++) {
+        const elem = flat[i];
+        let count = 0;
+        for (let j = 0; j < 4; j++) if (elem !== '—' && flat[j] === elem) count++;
+        const pCls = count > 1 ? 'dup' : (elem !== '—' ? 'uniq' : 'warn');
+        legHtml += '<span class="seglab-pill ' + pCls + '">' + (i + 1) + '-disp: ' + elem + (count > 1 ? ' (takror!)' : '') + '</span>';
+      }
+      legendEl.innerHTML = legHtml;
+
+      // Update mode chips
+      const chips = modeBtns.querySelectorAll('[data-mode]');
+      for (let i = 0; i < chips.length; i++) {
+        chips[i].classList.toggle('active', chips[i].getAttribute('data-mode') === activeMode);
+      }
+
+      // Render 4 option comparison cards
+      let gridHtml = '';
+      for (let i = 0; i < OPTIONS_38.length; i++) {
+        const o = OPTIONS_38[i];
+        const cls = 'seglab-card ' + (o.ok ? 'is-valid' : 'is-invalid') + (activeMode === o.key ? ' selected' : '');
+        gridHtml += '<div class="' + cls + '" data-optkey="' + o.key + '">' +
+          '<div class="seglab-card-head">' +
+            '<span>' + o.label + '</span>' +
+            '<span class="seglab-badge ' + (o.ok ? 'ok' : 'bad') + '">' + (o.ok ? 'TO\'G\'RI' : 'XATO') + '</span>' +
+          '</div>' +
+          drawLedDisplaySVG(o.time, { width: 170, brokenMap: o.broken, showBrokenOutline: true, tint: o.ok ? '#10b981' : '#fb7185' }) +
+          '<span style="font-size:10.5px;font-weight:700;color:var(--text-muted);text-align:center;">' + o.note + '</span>' +
+        '</div>';
+      }
+      optsGrid.innerHTML = gridHtml;
+
+      const cards = optsGrid.querySelectorAll('.seglab-card');
+      for (let i = 0; i < cards.length; i++) {
+        cards[i].addEventListener('click', function () {
+          activeMode = this.getAttribute('data-optkey');
+          hiDigit = -1;
           sfxTick();
-          renderLab();
+          drawSegMain();
+          const chosen = OPTIONS_38.filter(function (x) { return x.key === activeMode; })[0];
+          if (chosen) cap.textContent = chosen.label + ' — ' + chosen.note;
         });
       }
     }
-    renderLab();
-    activeStepApplyFn = function (idx) {
-      showTime = idx >= 1 ? '06:44' : '06:25';
-      renderLab();
+
+    const mChips = modeBtns.querySelectorAll('[data-mode]');
+    for (let i = 0; i < mChips.length; i++) {
+      mChips[i].addEventListener('click', function () {
+        activeMode = this.getAttribute('data-mode');
+        hiDigit = -1;
+        sfxTick();
+        drawSegMain();
+        cap.textContent = activeMode === 'C'
+          ? '06:33 + 19 min = 06:52 [e, f, c, b] → C (3) variantiga 100% mos! ✓'
+          : "Boshlang'ich soat: 06:33 — buzilgan chiziqlarni bosib sinab ko'ring.";
+      });
+    }
+    body.querySelector('#segResetBtn').addEventListener('click', function () {
+      interactiveBroken = baseBroken.map(function (arr) { return arr.slice(); });
+      activeMode = 'now';
+      hiDigit = -1;
+      sfxTick();
+      drawSegMain();
+      cap.textContent = "Boshlang'ich holat tiklandi: 06:33 [e, f, c, b].";
+    });
+
+    activeStepApplyFn = function (idx, st) {
+      activeMode = st.mode || 'now';
+      hiDigit = typeof st.hi === 'number' ? st.hi : -1;
+      interactiveBroken = baseBroken.map(function (arr) { return arr.slice(); });
+      drawSegMain();
+      cap.textContent = st.desc || '';
     };
   }
 
-  /* ------------ ENGINE 5: TIME-ZONE FLIGHT ARC ------------ */
+  /* ------------ ENGINE 5: TIME-ZONE FLIGHT ARC (CONTINUOUS 60FPS) ------------ */
   else if (v.type === 'flight') {
-    body.innerHTML =
-      '<svg width="100%" viewBox="0 0 420 190" style="max-width:460px;background:var(--surface-2);border:1px solid var(--border);border-radius:16px;">' +
-        '<path d="M 60 130 Q 210 20 360 130" fill="none" stroke="var(--primary)" stroke-width="3" stroke-dasharray="7 6"/>' +
-        '<g id="planeGrp" transform="translate(60,130)">' +
-          '<circle r="16" fill="var(--primary)" opacity="0.16"/>' +
-          '<text text-anchor="middle" dominant-baseline="central" font-size="22">✈️</text>' +
-        '</g>' +
-        '<circle cx="60" cy="130" r="8" fill="#0ea5e9"/>' +
-        '<text x="60" y="152" text-anchor="middle" font-size="13" font-weight="800" fill="var(--text)">' + v.from + '</text>' +
-        '<text x="60" y="170" text-anchor="middle" font-size="11" font-weight="700" fill="var(--text-muted)">' + v.dep + '</text>' +
-        '<circle cx="360" cy="130" r="8" fill="#059669"/>' +
-        '<text x="360" y="152" text-anchor="middle" font-size="13" font-weight="800" fill="var(--text)">' + v.to + '</text>' +
-        '<text x="360" y="170" text-anchor="middle" font-size="11" font-weight="700" fill="#059669">' + v.arrTo + '</text>' +
-        '<text x="210" y="34" text-anchor="middle" font-size="12" font-weight="800" fill="var(--primary)">Parvoz: ' + v.dur + '</text>' +
-        '<rect x="145" y="112" width="130" height="28" rx="14" fill="var(--amber-soft)" stroke="var(--amber)"/>' +
-        '<text x="210" y="130" text-anchor="middle" font-size="12" font-weight="800" fill="var(--amber)">' + v.diff + '</text>' +
-      '</svg>' +
-      '<div class="rot-readout-grid">' +
-        '<span class="rot-stat">' + v.from + ' vaqti bilan qo\'nish: <strong>' + v.arrFrom + '</strong></span>' +
-        '<span class="rot-stat">' + v.to + ' mahalliy vaqti: <strong>' + v.arrTo + '</strong></span>' +
-      '</div>' +
-      '<div class="visual-caption" id="vizCap">' + (p.steps[0] || '') + '</div>';
+    const depMinFrom = typeof v.depMinFrom === 'number' ? v.depMinFrom : 0;
+    const durMin = typeof v.durMin === 'number' ? v.durMin : 240;
+    const offsetMin = typeof v.offsetMin === 'number' ? v.offsetMin : 0;
+    const dayNames = Array.isArray(v.dayNames) && v.dayNames.length ? v.dayNames : ['1-kun', '2-kun'];
+    const fromFlag = v.fromFlag || '🛫';
+    const toFlag = v.toFlag || '🛬';
+    const offHrsRaw = offsetMin / 60;
+    const offAbsHrs = Math.abs(offHrsRaw);
+    const offHrsLabel = (Math.abs(offAbsHrs - Math.round(offAbsHrs)) < 0.01 ? Math.round(offAbsHrs) : offAbsHrs.toFixed(1));
+    const offSignTo = offsetMin >= 0 ? '+' : '−';
+    const offSignFrom = offsetMin >= 0 ? '−' : '+';
 
-    const plane = body.querySelector('#planeGrp');
+    function fmtDurShort(mins) {
+      const m = Math.max(0, Math.round(mins));
+      return Math.floor(m / 60) + ' h ' + pad2(m % 60) + ' min';
+    }
+    function fmtAbsTime(absMin) {
+      const dayIdx = Math.floor(absMin / 1440);
+      const mod = ((absMin % 1440) + 1440) % 1440;
+      const dayLbl = dayNames[dayIdx] || ((dayIdx + 1) + '-kun');
+      return {
+        hhmm: pad2(Math.floor(mod / 60)) + ':' + pad2(mod % 60),
+        dayIdx: dayIdx,
+        dayLbl: dayLbl,
+        mod: mod
+      };
+    }
+    function getSkyRGB(modMin) {
+      const h = (((modMin % 1440) + 1440) % 1440) / 60;
+      const stops = [
+        [0,    [15, 23, 52]],
+        [4,    [24, 34, 78]],
+        [5.5,  [99, 68, 128]],
+        [6.5,  [245, 158, 110]],
+        [8,    [96, 175, 245]],
+        [13,   [56, 152, 236]],
+        [17,   [86, 165, 235]],
+        [18.5, [238, 126, 98]],
+        [20,   [48, 43, 99]],
+        [22,   [19, 28, 60]],
+        [24,   [15, 23, 52]]
+      ];
+      for (let i = 0; i < stops.length - 1; i++) {
+        if (h >= stops[i][0] && h <= stops[i + 1][0]) {
+          const k = (h - stops[i][0]) / (stops[i + 1][0] - stops[i][0]);
+          const c1 = stops[i][1], c2 = stops[i + 1][1];
+          return [
+            Math.round(c1[0] + (c2[0] - c1[0]) * k),
+            Math.round(c1[1] + (c2[1] - c1[1]) * k),
+            Math.round(c1[2] + (c2[2] - c1[2]) * k)
+          ];
+        }
+      }
+      return [15, 23, 52];
+    }
+    function rgbStr(c) { return 'rgb(' + c[0] + ',' + c[1] + ',' + c[2] + ')'; }
+    function getTodMeta(modMin) {
+      const h = (((modMin % 1440) + 1440) % 1440) / 60;
+      if (h < 5 || h >= 20) return { label: 'Tun', cls: 'night', isNight: true };
+      if (h < 7) return { label: 'Tong', cls: 'dawn', isNight: false };
+      if (h < 18) return { label: 'Kunduz', cls: 'day', isNight: false };
+      return { label: 'Shom', cls: 'dusk', isNight: false };
+    }
+
+    // Parallel offset timeline bounds (shared axis so time gap stays visibly constant!)
+    const fromStart = depMinFrom;
+    const fromEnd = depMinFrom + durMin;
+    const toStart = fromStart + offsetMin;
+    const toEnd = fromEnd + offsetMin;
+    const axisMin = Math.min(fromStart, toStart);
+    const axisMax = Math.max(fromEnd, toEnd);
+    const axisSpan = Math.max(1, axisMax - axisMin);
+    const fromLeftPct = ((fromStart - axisMin) / axisSpan) * 100;
+    const toLeftPct = ((toStart - axisMin) / axisSpan) * 100;
+    const durWidthPct = (durMin / axisSpan) * 100;
+
+    // Build subtle midnight dots for either city bar
+    function buildMidDots(bStart, bEnd) {
+      let html = '';
+      for (let m = Math.ceil((bStart + 1) / 1440) * 1440; m < bEnd; m += 1440) {
+        const pct = ((m - bStart) / Math.max(1, bEnd - bStart)) * 100;
+        html += '<span class="flight-tl-mid-dot" style="left:' + pct.toFixed(1) + '%;" title="00:00 — Yangi kun boshlandi!"></span>';
+      }
+      return html;
+    }
+
+    let showDiff = true;
+    let lastFromDayIdx = fmtAbsTime(depMinFrom).dayIdx;
+    let lastToDayIdx = fmtAbsTime(depMinFrom + offsetMin).dayIdx;
+
+    body.innerHTML =
+      '<div class="flight-lab">' +
+        '<div class="flight-sky-wrap">' +
+          '<svg id="flSkySvg" width="100%" viewBox="0 0 460 132" style="display:block;">' +
+            '<defs>' +
+              '<linearGradient id="flightSkyGrad" x1="0%" y1="0%" x2="100%" y2="0%">' +
+                '<stop id="flSkyL" offset="0%" stop-color="#101835"/>' +
+                '<stop id="flSkyR" offset="100%" stop-color="#131c3f"/>' +
+              '</linearGradient>' +
+            '</defs>' +
+            '<rect width="460" height="132" fill="url(#flightSkyGrad)"/>' +
+            /* Subtle stars layer (fades with daylight) */
+            '<g id="flStars">' +
+              '<circle cx="42" cy="24" r="1.4" fill="#fff" opacity="0.85"/>' +
+              '<circle cx="88" cy="40" r="1.1" fill="#fff" opacity="0.65"/>' +
+              '<circle cx="136" cy="20" r="1.6" fill="#fff" opacity="0.9"/>' +
+              '<circle cx="182" cy="36" r="1" fill="#fff" opacity="0.6"/>' +
+              '<circle cx="282" cy="22" r="1.5" fill="#fff" opacity="0.85"/>' +
+              '<circle cx="332" cy="44" r="1.1" fill="#fff" opacity="0.65"/>' +
+              '<circle cx="378" cy="24" r="1.6" fill="#fff" opacity="0.8"/>' +
+              '<circle cx="424" cy="38" r="1.2" fill="#fff" opacity="0.7"/>' +
+            '</g>' +
+            /* Celestial indicators (Moon/Sun) left & right */
+            '<g id="flCelL" transform="translate(36,28)"></g>' +
+            '<g id="flCelR" transform="translate(424,28)"></g>' +
+            /* Horizon glow ground ribbon */
+            '<path d="M 0 112 Q 230 98 460 112 L 460 132 L 0 132 Z" fill="rgba(15,23,42,0.52)"/>' +
+            /* Dashed full flight arc + solid glowing progress arc */
+            '<path d="M 56 104 Q 230 14 404 104" fill="none" stroke="rgba(255,255,255,0.42)" stroke-width="2.6" stroke-dasharray="6 6"/>' +
+            '<path id="flRouteProg" pathLength="100" d="M 56 104 Q 230 14 404 104" fill="none" stroke="#38bdf8" stroke-width="4" stroke-linecap="round" stroke-dasharray="100" stroke-dashoffset="100"/>' +
+            /* Top elapsed flight counter pill */
+            '<rect x="148" y="8" width="164" height="22" rx="11" fill="rgba(15,23,42,0.74)" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>' +
+            '<text id="flElapsedTxt" x="230" y="23" text-anchor="middle" font-size="11.2" font-weight="800" fill="#fff">Parvoz: 0 h 00 min / ' + v.dur + '</text>' +
+            /* Departure & arrival markers */
+            '<circle cx="56" cy="104" r="7" fill="#0ea5e9" stroke="#fff" stroke-width="2"/>' +
+            '<rect x="16" y="112" width="80" height="17" rx="8" fill="rgba(15,23,42,0.72)"/>' +
+            '<text x="56" y="124" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">' + v.from + '</text>' +
+            '<circle cx="404" cy="104" r="7" fill="#10b981" stroke="#fff" stroke-width="2"/>' +
+            '<rect x="364" y="112" width="80" height="17" rx="8" fill="rgba(15,23,42,0.72)"/>' +
+            '<text x="404" y="124" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">' + v.to + '</text>' +
+            /* Center difference pill on arc horizon */
+            '<rect id="flArcDiffBox" x="155" y="106" width="150" height="21" rx="10.5" fill="rgba(245,158,11,0.92)" stroke="#fff" stroke-width="1.2"/>' +
+            '<text id="flArcDiffTxt" x="230" y="120" text-anchor="middle" font-size="10.8" font-weight="800" fill="#fff">' + v.diff + ' (' + v.to + ' ' + offSignTo + offHrsLabel + 'h)</text>' +
+            /* Vector airplane rotated tangent along curve */
+            '<g id="flPlane" transform="translate(56,104)">' +
+              '<circle r="14" fill="rgba(56,189,248,0.28)"/>' +
+              '<path d="M 11 0 L -4 -3.2 L -8 -9 L -10 -9 L -7.5 -2.2 L -12 -1.2 L -12 1.2 L -7.5 2.2 L -10 9 L -8 9 L -4 3.2 Z" fill="#fff" stroke="#0f172a" stroke-width="0.9" stroke-linejoin="round"/>' +
+            '</g>' +
+          '</svg>' +
+        '</div>' +
+
+        /* Side-by-side live dual analog + digital clocks */
+        '<div class="flight-clocks-grid">' +
+          '<div class="flight-city-card is-from" id="flCardFrom">' +
+            '<div class="flight-city-head">' +
+              '<span class="flight-city-name">' + fromFlag + ' ' + v.from + '</span>' +
+              '<span class="flight-badges">' +
+                '<span class="flight-day-tag" id="flDayFrom">' + dayNames[0] + '</span>' +
+                '<span class="flight-tod-tag night" id="flTodFrom">Tun</span>' +
+              '</span>' +
+            '</div>' +
+            '<div class="flight-clock-box" id="flClkFrom">' + buildAnalogSVG({ size: 100, min: depMinFrom }) + '</div>' +
+            '<div class="flight-digital" id="flDigFrom">' + fmtAbsTime(depMinFrom).hhmm + '</div>' +
+            '<div class="flight-delta" id="flDelFrom">+0 h 00 min</div>' +
+          '</div>' +
+
+          '<div class="flight-diff-bridge" id="flBridge">' +
+            '<div class="flight-diff-pill" id="flBridgeTop">' + offSignTo + offHrsLabel + ' soat ▶</div>' +
+            '<div class="flight-diff-pill" id="flBridgeBot" style="font-size:11px;opacity:0.9;">◀ ' + offSignFrom + offHrsLabel + ' soat</div>' +
+            '<div class="flight-diff-sub" id="flBridgeSub">' + v.to + ' oldinda</div>' +
+          '</div>' +
+
+          '<div class="flight-city-card is-to" id="flCardTo">' +
+            '<div class="flight-city-head">' +
+              '<span class="flight-city-name">' + toFlag + ' ' + v.to + '</span>' +
+              '<span class="flight-badges">' +
+                '<span class="flight-day-tag" id="flDayTo">' + fmtAbsTime(depMinFrom + offsetMin).dayLbl + '</span>' +
+                '<span class="flight-tod-tag night" id="flTodTo">Tun</span>' +
+              '</span>' +
+            '</div>' +
+            '<div class="flight-clock-box" id="flClkTo">' + buildAnalogSVG({ size: 100, min: depMinFrom + offsetMin }) + '</div>' +
+            '<div class="flight-digital" id="flDigTo">' + fmtAbsTime(depMinFrom + offsetMin).hhmm + '</div>' +
+            '<div class="flight-delta" id="flDelTo" style="color:var(--emerald);">+0 h 00 min</div>' +
+          '</div>' +
+        '</div>' +
+
+        /* Parallel offset timelines showing constant time difference */
+        '<div class="flight-tl-wrap">' +
+          '<div class="flight-tl-head">' +
+            '<span>⏱ Ikkala davlat vaqti (parallel chiziq)</span>' +
+            '<span id="flTlStat" style="color:var(--primary);">Farq doimo: ' + offHrsLabel + ' soat</span>' +
+          '</div>' +
+          '<div class="flight-tl-row">' +
+            '<span class="flight-tl-city">' + fromFlag + ' ' + v.from + '</span>' +
+            '<div class="flight-tl-track">' +
+              '<div class="flight-tl-span" style="left:' + fromLeftPct.toFixed(2) + '%;width:' + durWidthPct.toFixed(2) + '%;">' +
+                '<div class="flight-tl-fill" id="flFillFrom"></div>' +
+                buildMidDots(fromStart, fromEnd) +
+                '<div class="flight-tl-span-lbl"><span>' + fmtAbsTime(fromStart).hhmm + '</span><span>' + fmtAbsTime(fromEnd).hhmm + '</span></div>' +
+              '</div>' +
+              '<div class="flight-tl-pin" id="flPinFrom" style="left:' + fromLeftPct.toFixed(2) + '%;"></div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="flight-tl-row">' +
+            '<span class="flight-tl-city">' + toFlag + ' ' + v.to + '</span>' +
+            '<div class="flight-tl-track">' +
+              '<div class="flight-tl-span to-span" id="flSpanTo" style="left:' + toLeftPct.toFixed(2) + '%;width:' + durWidthPct.toFixed(2) + '%;">' +
+                '<div class="flight-tl-fill to-fill" id="flFillTo"></div>' +
+                buildMidDots(toStart, toEnd) +
+                '<div class="flight-tl-span-lbl"><span>' + fmtAbsTime(toStart).hhmm + '</span><span>' + fmtAbsTime(toEnd).hhmm + '</span></div>' +
+              '</div>' +
+              '<div class="flight-tl-pin" id="flPinTo" style="left:' + toLeftPct.toFixed(2) + '%;"></div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="flight-tl-row">' +
+            '<span class="flight-tl-city" style="color:var(--amber);">Farq</span>' +
+            '<div class="flight-tl-gap-bar">' +
+              '<div class="flight-tl-link" id="flGapLink">' + offSignTo + offHrsLabel + ' soat</div>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+
+        /* Quick teaching toggles */
+        '<div class="visual-sub-controls">' +
+          '<button class="chip-btn active" id="flDiffToggle">👁 Farqni ko\'rsatish: YOQ</button>' +
+          '<button class="chip-btn" id="flCompareBtn">⇄ Farqni taqqoslash (' + fmtAbsTime(fromEnd).hhmm + ' ↔ ' + fmtAbsTime(toEnd).hhmm + ')</button>' +
+        '</div>' +
+
+        '<div class="visual-caption" id="vizCap">' + (animStates[0] ? animStates[0].desc : '') + '</div>' +
+      '</div>';
+
+    // Grab cached DOM nodes once for silky 60fps updates
+    const skyL = body.querySelector('#flSkyL');
+    const skyR = body.querySelector('#flSkyR');
+    const stars = body.querySelector('#flStars');
+    const celL = body.querySelector('#flCelL');
+    const celR = body.querySelector('#flCelR');
+    const routeProg = body.querySelector('#flRouteProg');
+    const plane = body.querySelector('#flPlane');
+    const elapsedTxt = body.querySelector('#flElapsedTxt');
+    const arcDiffBox = body.querySelector('#flArcDiffBox');
+    const arcDiffTxt = body.querySelector('#flArcDiffTxt');
+
+    const cardFrom = body.querySelector('#flCardFrom');
+    const cardTo = body.querySelector('#flCardTo');
+    const dayFrom = body.querySelector('#flDayFrom');
+    const dayTo = body.querySelector('#flDayTo');
+    const todFrom = body.querySelector('#flTodFrom');
+    const todTo = body.querySelector('#flTodTo');
+    const clkFromSvg = body.querySelector('#flClkFrom svg');
+    const clkToSvg = body.querySelector('#flClkTo svg');
+    const clkFromBox = body.querySelector('#flClkFrom');
+    const clkToBox = body.querySelector('#flClkTo');
+    const digFrom = body.querySelector('#flDigFrom');
+    const digTo = body.querySelector('#flDigTo');
+    const delFrom = body.querySelector('#flDelFrom');
+    const delTo = body.querySelector('#flDelTo');
+
+    const bridge = body.querySelector('#flBridge');
+    const bridgeTop = body.querySelector('#flBridgeTop');
+    const bridgeBot = body.querySelector('#flBridgeBot');
+    const bridgeSub = body.querySelector('#flBridgeSub');
+
+    const fillFrom = body.querySelector('#flFillFrom');
+    const fillTo = body.querySelector('#flFillTo');
+    const pinFrom = body.querySelector('#flPinFrom');
+    const pinTo = body.querySelector('#flPinTo');
+    const spanTo = body.querySelector('#flSpanTo');
+    const tlStat = body.querySelector('#flTlStat');
+    const gapLink = body.querySelector('#flGapLink');
     const cap = body.querySelector('#vizCap');
 
+    const moonSVG = '<circle r="9" fill="#fef08a"/><circle cx="4" cy="-3" r="8" fill="#18224e"/>';
+    const sunSVG = '<circle r="9" fill="#fbbf24" stroke="#fef08a" stroke-width="2.5"/>';
+
+    function updateFlightClockHands(svg, minVal) {
+      const ha = ((minVal % 720) / 720) * 360;
+      const ma = ((minVal % 60) / 60) * 360;
+      svg.querySelector('.hand-hour').setAttribute('transform', 'rotate(' + ha.toFixed(2) + ' 100 100)');
+      svg.querySelector('.hand-min').setAttribute('transform', 'rotate(' + ma.toFixed(2) + ' 100 100)');
+    }
+
+    function flashBadge(el) {
+      el.classList.remove('flash');
+      void el.offsetWidth;
+      el.classList.add('flash');
+    }
+
+    function renderFlightFrame(t01, isCompare, fromUserScrub, overrideDesc) {
+      const t = Math.max(0, Math.min(1, t01));
+      const exactElapsed = t * durMin;
+      const dispElapsed = Math.round(exactElapsed);
+      const fromAbsExact = depMinFrom + exactElapsed;
+      const toAbsExact = fromAbsExact + offsetMin;
+      const fromAbsDisp = depMinFrom + dispElapsed;
+      const toAbsDisp = fromAbsDisp + offsetMin;
+
+      const fInfo = fmtAbsTime(fromAbsDisp);
+      const tInfo = fmtAbsTime(toAbsDisp);
+      const fTod = getTodMeta(fromAbsExact);
+      const tTod = getTodMeta(toAbsExact);
+
+      // Update sky gradient & stars smoothly
+      skyL.setAttribute('stop-color', rgbStr(getSkyRGB(fromAbsExact)));
+      skyR.setAttribute('stop-color', rgbStr(getSkyRGB(toAbsExact)));
+      const nightFactor = (fTod.isNight && tTod.isNight) ? 0.92 : ((fTod.isNight || tTod.isNight) ? 0.45 : 0.05);
+      stars.setAttribute('opacity', String(nightFactor));
+      celL.innerHTML = fTod.isNight ? moonSVG : sunSVG;
+      celR.innerHTML = tTod.isNight ? moonSVG : sunSVG;
+
+      // Quadratic Bezier point & tangent angle for airplane
+      const x = (1 - t) * (1 - t) * 56 + 2 * (1 - t) * t * 230 + t * t * 404;
+      const y = (1 - t) * (1 - t) * 104 + 2 * (1 - t) * t * 14 + t * t * 104;
+      const dx = 2 * (1 - t) * (230 - 56) + 2 * t * (404 - 230);
+      const dy = 2 * (1 - t) * (14 - 104) + 2 * t * (104 - 14);
+      const deg = Math.atan2(dy, dx) * (180 / Math.PI);
+      plane.setAttribute('transform', 'translate(' + x.toFixed(1) + ',' + y.toFixed(1) + ') rotate(' + deg.toFixed(1) + ')');
+      routeProg.setAttribute('stroke-dashoffset', String((100 - t * 100).toFixed(2)));
+      elapsedTxt.textContent = 'Parvoz: ' + fmtDurShort(dispElapsed) + ' / ' + v.dur;
+
+      // Update Departure City Clock
+      updateFlightClockHands(clkFromSvg, fromAbsExact);
+      digFrom.textContent = fInfo.hhmm;
+      delFrom.textContent = '+' + fmtDurShort(dispElapsed);
+      dayFrom.textContent = fInfo.dayLbl;
+      dayFrom.classList.toggle('next-day', fInfo.dayIdx > 0);
+      todFrom.textContent = fTod.label;
+      todFrom.className = 'flight-tod-tag ' + fTod.cls;
+      if (fInfo.dayIdx !== lastFromDayIdx) {
+        if (animPlaying && fInfo.dayIdx > lastFromDayIdx) sfxTick();
+        lastFromDayIdx = fInfo.dayIdx;
+        flashBadge(dayFrom);
+      }
+
+      // Update Destination City Clock (respect classroom quiz hide mode)
+      const revealDestNow = showDiff || isCompare || t >= 0.998;
+      if (revealDestNow) {
+        updateFlightClockHands(clkToSvg, toAbsExact);
+        clkToBox.classList.remove('mystery');
+        digTo.textContent = tInfo.hhmm;
+        dayTo.textContent = tInfo.dayLbl;
+        dayTo.classList.toggle('next-day', tInfo.dayIdx > 0);
+        todTo.textContent = tTod.label;
+        todTo.className = 'flight-tod-tag ' + tTod.cls;
+        delTo.textContent = showDiff ? ('+' + fmtDurShort(dispElapsed)) : 'Qo\'ndi!';
+        if (tInfo.dayIdx !== lastToDayIdx) {
+          if (animPlaying && tInfo.dayIdx > lastToDayIdx) sfxTick();
+          lastToDayIdx = tInfo.dayIdx;
+          flashBadge(dayTo);
+        }
+      } else {
+        clkToBox.classList.add('mystery');
+        digTo.textContent = '??:??';
+        dayTo.textContent = '—';
+        dayTo.classList.remove('next-day');
+        todTo.textContent = '?';
+        todTo.className = 'flight-tod-tag';
+        delTo.textContent = 'Yashiringan';
+      }
+
+      // Update Difference Bridge & Comparison Highlights
+      const showGap = showDiff || isCompare;
+      cardFrom.classList.toggle('is-compare', Boolean(isCompare));
+      cardTo.classList.toggle('is-compare', Boolean(isCompare));
+      bridge.classList.toggle('is-compare', Boolean(isCompare));
+      bridge.classList.toggle('is-hidden', !showGap);
+
+      if (showGap) {
+        bridgeTop.textContent = offSignTo + offHrsLabel + ' soat ▶';
+        bridgeBot.textContent = '◀ ' + offSignFrom + offHrsLabel + ' soat';
+        bridgeSub.textContent = isCompare ? (tInfo.hhmm + ' − ' + fInfo.hhmm) : (v.to + ' oldinda');
+        arcDiffBox.setAttribute('fill', isCompare ? '#059669' : 'rgba(245,158,11,0.92)');
+        arcDiffTxt.textContent = isCompare
+          ? (tInfo.hhmm + ' − ' + fInfo.hhmm + ' = ' + offHrsLabel + ' soat ✓')
+          : (v.diff + ' (' + v.to + ' ' + offSignTo + offHrsLabel + 'h)');
+      } else {
+        bridgeTop.textContent = '? soat';
+        bridgeBot.textContent = 'Farq?';
+        bridgeSub.textContent = 'Toping';
+        arcDiffBox.setAttribute('fill', 'rgba(71,85,105,0.88)');
+        arcDiffTxt.textContent = 'Farq: ? soat';
+      }
+
+      // Update Synchronized Parallel Offset Timelines
+      const progW = (t * 100).toFixed(2) + '%';
+      const curFromPct = fromLeftPct + durWidthPct * t;
+      const curToPct = toLeftPct + durWidthPct * t;
+      fillFrom.style.width = progW;
+      pinFrom.style.left = curFromPct.toFixed(2) + '%';
+
+      spanTo.style.opacity = showGap ? '1' : '0.2';
+      fillTo.style.width = progW;
+      pinTo.style.left = curToPct.toFixed(2) + '%';
+      pinTo.style.opacity = revealDestNow ? '1' : '0';
+
+      if (showGap) {
+        const gL = Math.min(curFromPct, curToPct);
+        const gW = Math.abs(curToPct - curFromPct);
+        gapLink.style.opacity = '1';
+        gapLink.style.left = gL.toFixed(2) + '%';
+        gapLink.style.width = Math.max(gW, 14).toFixed(2) + '%';
+        gapLink.classList.toggle('is-compare', Boolean(isCompare));
+        gapLink.textContent = isCompare
+          ? (offHrsLabel + ' soat farq ✓')
+          : (offSignTo + offHrsLabel + ' soat');
+        tlStat.textContent = isCompare
+          ? (tInfo.hhmm + ' − ' + fInfo.hhmm + ' = ' + offHrsLabel + ' soat ✓')
+          : ('Farq doimo: ' + offHrsLabel + ' soat');
+      } else {
+        gapLink.style.opacity = '0.25';
+        gapLink.style.left = '35%';
+        gapLink.style.width = '30%';
+        gapLink.classList.remove('is-compare');
+        gapLink.textContent = '? soat';
+        tlStat.textContent = 'Farq yashirilgan';
+      }
+
+      // Update live caption
+      if (overrideDesc) {
+        cap.textContent = overrideDesc;
+      } else if (fromUserScrub) {
+        cap.textContent = 'Parvoz: ' + fmtDurShort(dispElapsed) + ' • ' +
+          v.from + ': ' + fInfo.hhmm + ' (' + fInfo.dayLbl + ')' +
+          (revealDestNow ? (' ↔ ' + v.to + ': ' + tInfo.hhmm + ' (' + tInfo.dayLbl + ')') : '');
+      } else {
+        const stObj = animStates[animStateIdx];
+        cap.textContent = (stObj && stObj.desc) ? stObj.desc : '';
+      }
+    }
+
+    const diffToggleBtn = body.querySelector('#flDiffToggle');
+    diffToggleBtn.addEventListener('click', function () {
+      showDiff = !showDiff;
+      this.classList.toggle('active', showDiff);
+      this.textContent = showDiff ? "👁 Farqni ko'rsatish: YOQ" : "👁 Farqni ko'rsatish: O'CH";
+      sfxTick();
+      const curSt = animStates[animStateIdx];
+      renderFlightFrame(animProgressFloat, Boolean(curSt && curSt.compare), true);
+    });
+
+    body.querySelector('#flCompareBtn').addEventListener('click', function () {
+      sfxTick();
+      goToAnimState(animStates.length - 1, true);
+    });
+
+    activeContinuousApplyFn = renderFlightFrame;
     activeStepApplyFn = function (idx, st) {
-      const t = animStates.length <= 1 ? 1 : idx / (animStates.length - 1);
-      // Quadratic bezier point from (60,130), ctrl (210,20), to (360,130)
-      const x = (1 - t) * (1 - t) * 60 + 2 * (1 - t) * t * 210 + t * t * 360;
-      const y = (1 - t) * (1 - t) * 130 + 2 * (1 - t) * t * 20 + t * t * 130;
-      plane.setAttribute('transform', 'translate(' + x.toFixed(1) + ',' + y.toFixed(1) + ')');
-      cap.textContent = st.desc || '';
+      const targetT = (st && typeof st.t === 'number') ? st.t : 0;
+      animProgressFloat = targetT;
+      renderFlightFrame(targetT, Boolean(st && st.compare), false, st ? st.desc : '');
+    };
+    activeVisualCleanup = function () {
+      stopSmoothAnim();
+      const scrub = document.getElementById('animScrubber');
+      if (scrub) scrub.step = '1';
     };
   }
 
@@ -3255,7 +4653,11 @@ function renderVisual(p) {
     const hdrs = ['Du', 'Se', 'Cho', 'Pa', 'Ju', 'Sha', 'Ya'];
     let html = '<div style="font-size:13px;font-weight:800;color:var(--primary);text-align:center;">' + (v.title || '') + '</div>';
     html += '<div class="cal-grid">';
-    for (let i = 0; i < 7; i++) html += '<div class="cal-hdr">' + hdrs[i] + '</div>';
+    for (let i = 0; i < 7; i++) {
+      const hiHdr = v.hiCols && v.hiCols.indexOf(i) !== -1;
+      const hdrStyle = hiHdr ? ' style="color:var(--primary);background:var(--primary-soft);border-radius:8px;"' : '';
+      html += '<div class="cal-hdr"' + hdrStyle + '>' + hdrs[i] + '</div>';
+    }
     const startOff = v.startOffset || 0;
     for (let e = 0; e < startOff; e++) html += '<div class="cal-day empty"></div>';
 
@@ -3273,7 +4675,13 @@ function renderVisual(p) {
     html += '</div><div class="visual-caption" id="vizCap">' + (p.steps[0] || '') + '</div>';
     body.innerHTML = html;
     const cap = body.querySelector('#vizCap');
+    const dayEls = body.querySelectorAll('.cal-day[data-day]');
     activeStepApplyFn = function (idx, st) {
+      const focus = (st && Array.isArray(st.focusDays)) ? st.focusDays : null;
+      for (let i = 0; i < dayEls.length; i++) {
+        const dNum = parseInt(dayEls[i].getAttribute('data-day'), 10);
+        dayEls[i].style.opacity = (!focus || focus.indexOf(dNum) !== -1) ? '1' : '0.32';
+      }
       cap.textContent = st.desc || '';
     };
   }
@@ -3514,6 +4922,19 @@ function bindEvents() {
 
   document.getElementById('animScrubber').addEventListener('input', function () {
     const pct = parseFloat(this.value) || 0;
+    if (typeof activeContinuousApplyFn === 'function') {
+      stopAnim();
+      animProgressFloat = Math.max(0, Math.min(1, pct / 100));
+      animStateIdx = findStateIdxForFloat(animProgressFloat);
+      activeContinuousApplyFn(animProgressFloat, false, true);
+      const curSt = animStates[animStateIdx];
+      if (curSt && curSt.step !== lastSyncedStepIdx) {
+        lastSyncedStepIdx = curSt.step;
+        syncStepsToState(curSt);
+      }
+      updateAnimDockUI(false);
+      return;
+    }
     const maxIdx = Math.max(0, animStates.length - 1);
     const idx = Math.round((pct / 100) * maxIdx);
     goToAnimState(idx, true);
