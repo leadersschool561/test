@@ -1068,7 +1068,115 @@
       grid-template-columns: repeat(7, minmax(0, 1fr));
       gap: 5px;
       width: 100%;
-      max-width: 440px;
+      max-width: 490px;
+    }
+    .cal-hdr {
+      text-align: center;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--text-muted);
+      padding: 4px 2px;
+    }
+    .cal-day {
+      position: relative;
+      min-height: 54px;
+      padding: 3px 2px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+      font-size: 12.5px;
+      font-weight: 700;
+      transition: all 0.18s ease;
+    }
+    .cal-day.empty {
+      min-height: 0;
+      border-color: transparent;
+      background: transparent;
+    }
+    .cal-day.is-clickable { cursor: pointer; }
+    .cal-day.hi {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .cal-day.alt {
+      background: var(--emerald-soft);
+      border-color: var(--emerald);
+      color: var(--emerald);
+    }
+    .cal-day.warn {
+      background: var(--amber-soft);
+      border-color: var(--amber);
+      color: var(--amber);
+    }
+    .cal-day.bad {
+      background: var(--rose-soft);
+      border-color: var(--rose);
+      color: var(--rose);
+    }
+    .cal-day.is-cur-focus {
+      box-shadow: 0 0 0 2.5px var(--amber), 0 5px 14px rgba(217, 119, 6, 0.32);
+      transform: scale(1.07);
+      z-index: 2;
+    }
+    .cal-val {
+      font-size: 9px;
+      font-weight: 800;
+      line-height: 1.15;
+      padding: 1.5px 4px;
+      border-radius: 5px;
+      white-space: nowrap;
+      letter-spacing: -0.02em;
+      background: rgba(15, 23, 42, 0.1);
+      color: var(--text);
+    }
+    html.dark .cal-val {
+      background: rgba(255, 255, 255, 0.14);
+      color: #f8fafc;
+    }
+    .cal-day.hi .cal-val {
+      background: rgba(255, 255, 255, 0.24);
+      color: #fff;
+    }
+    .cal-day.alt .cal-val {
+      background: #059669;
+      color: #fff;
+    }
+    .cal-day.warn .cal-val {
+      background: #d97706;
+      color: #fff;
+    }
+    .cal-day.bad .cal-val {
+      background: #e11d48;
+      color: #fff;
+    }
+    .cal-val.is-zero {
+      background: transparent;
+      color: var(--text-muted);
+      opacity: 0.7;
+    }
+    .cal-num {
+      font-size: 13px;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+    .cal-sub {
+      font-size: 8.5px;
+      font-weight: 800;
+      line-height: 1;
+      opacity: 0.9;
+      white-space: nowrap;
+    }
+    .cal-day small { font-size: 8.5px; font-weight: 800; line-height: 1; }
+    .cal-day.is-week-focus {
+      box-shadow: 0 0 0 2.5px var(--primary), 0 4px 12px rgba(79, 70, 229, 0.25);
+      transform: scale(1.05);
+      z-index: 2;
     }
     .cal-hdr {
       text-align: center;
@@ -1419,6 +1527,11 @@
       .btn { padding: 7px 9px; font-size: 12px; }
       .anim-btn { padding: 6px 8px; font-size: 11.5px; }
       .anim-btn.play-btn { min-width: 98px; }
+      .cal-grid { gap: 3px; }
+      .cal-day { min-height: 46px; padding: 2px 1px; border-radius: 8px; }
+      .cal-val { font-size: 7.5px; padding: 1px 2px; }
+      .cal-num { font-size: 11.5px; }
+      .cal-sub { font-size: 7.5px; }
     }
   </style>
 </head>
@@ -2586,8 +2699,53 @@ const PROBLEMS = [
       "3-chorshanba: 15 dan 21 gacha! Demak 22-kun bo'la olmaydi (22 allaqachon 4-hafta!)."
     ],
     tip: "Oyning n-chi kuni doimo (7(n−1)+1) dan (7n) gacha bo'ladi.",
-    viz: { type: 'calendar', days: 31, startOffset: 0, title: "3-chorshanba oralig'i: 15–21",
-      highlights: [15,16,17,18,19,20,21], badDays: [22] }
+    viz: {
+      type: 'calendar',
+      days: 31,
+      startOffset: 0,
+      colHeaders: ['1-k', '2-k', '3-k', '4-k', '5-k', '6-k', '7-k'],
+      title: "3-chorshanba oralig'i: 15–21 (22 — 4-hafta ✗)",
+      highlights: [15, 16, 17, 18, 19, 20, 21],
+      badDays: [22],
+      dayValues: {
+        1:'1-h', 2:'1-h', 3:'1-h', 4:'1-h', 5:'1-h', 6:'1-h', 7:'1-h',
+        8:'2-h', 9:'2-h', 10:'2-h', 11:'2-h', 12:'2-h', 13:'2-h', 14:'2-h',
+        15:'3-h', 16:'3-h ✓', 17:'3-h', 18:'3-h ✓', 19:'3-h ✓', 20:'3-h', 21:'3-h ✓',
+        22:'4-h ✗', 23:'4-h', 24:'4-h', 25:'4-h', 26:'4-h', 27:'4-h', 28:'4-h',
+        29:'5-h', 30:'5-h', 31:'5-h'
+      },
+      states: [
+        {
+          label: '1-hafta (1–7)',
+          focusDays: [1, 2, 3, 4, 5, 6, 7],
+          step: 0,
+          stats: [{ k: '1-chorshanba', v: '1–7-kunlar' }],
+          desc: "1-hafta (1–7): oyning birinchi chorshanbasi shu 7 kundan biriga tushadi."
+        },
+        {
+          label: '2-hafta (8–14)',
+          focusDays: [8, 9, 10, 11, 12, 13, 14],
+          step: 1,
+          stats: [{ k: '2-chorshanba', v: '8–14-kunlar' }],
+          desc: "2-hafta (8–14): ikkinchi chorshanba shu 7 kundan biriga tushadi."
+        },
+        {
+          label: '3-hafta (15–21) ✓',
+          focusDays: [15, 16, 17, 18, 19, 20, 21],
+          step: 2,
+          stats: [{ k: '3-chorshanba', v: '15–21-kunlar ✓', hi: true }],
+          desc: "3-hafta (15–21): 16, 18, 19 va 21-kunlar barchasi mumkin ✓."
+        },
+        {
+          label: '22-kun ✗',
+          focusDays: [15, 16, 17, 18, 19, 20, 21, 22],
+          curDay: [22],
+          step: 2,
+          stats: [{ k: 'Mumkin', v: '15–21' }, { k: '22-kun', v: '4-hafta ✗', bad: true }],
+          desc: "22-kun — bu 4-hafta (4-chorshanba bo'lishi mumkin). Demak 22-kunda bo'la olmaydi ✗!"
+        }
+      ]
+    }
   },
   {
     id: 46, cat: 'calendar',
@@ -2608,30 +2766,122 @@ const PROBLEMS = [
       title: "1-sana: Shanba • 12-chorshanba — 29-shanba (24 ta namoyish)",
       range: [12, 29],
       doubleDays: [12, 15, 19, 22, 26, 29],
+      dayValues: {
+        12:'2 ta', 13:'1 ta', 14:'1 ta', 15:'2 ta', 16:'1 ta', 17:'1 ta',
+        18:'1 ta', 19:'2 ta', 20:'1 ta', 21:'1 ta', 22:'2 ta', 23:'1 ta',
+        24:'1 ta', 25:'1 ta', 26:'2 ta', 27:'1 ta', 28:'1 ta', 29:'2 ta'
+      },
+      daySubs: {
+        12:'=2', 13:'=3', 14:'=4', 15:'=6', 16:'=7', 17:'=8',
+        18:'=9', 19:'=11', 20:'=12', 21:'=13', 22:'=15', 23:'=16',
+        24:'=17', 25:'=18', 26:'=20', 27:'=21', 28:'=22', 29:'=24'
+      },
       states: [
         {
           label: '18 kun (12–29)',
           focusDays: [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29],
           step: 0,
+          stats: [{ k: 'Kechki', v: '18 ta' }, { k: 'Tushlik', v: '6 ta' }, { k: 'Kunlar', v: '12–29 (18 kun)' }],
           desc: "1-sana Shanba bo'lganda 12-sana Chorshanbaga (Cho) to'g'ri keladi. Oraliqda: 29 − 12 + 1 = 18 kun."
         },
         {
           label: 'Cho: +3',
           focusDays: [12, 19, 26],
+          curDay: [12, 19, 26],
           step: 1,
-          desc: "Chorshanba (Cho) ustunidagi sanalar: 12, 19, 26 → 3 ta tushlik namoyishi."
+          stats: [{ k: 'Kechki', v: '18 ta' }, { k: 'Cho tushlik', v: '+3 ta' }, { k: 'Oraliq jami', v: '21 ta' }],
+          desc: "Chorshanba (Cho) ustunidagi sanalar: 12, 19, 26 — har birida 2 ta (jami +3 ta tushlik)."
         },
         {
           label: 'Sha: +3',
           focusDays: [15, 22, 29],
+          curDay: [15, 22, 29],
           step: 2,
-          desc: "Shanba (Sha) ustunidagi sanalar: 15, 22, 29 → 3 ta tushlik namoyishi."
+          stats: [{ k: 'Kechki', v: '18 ta' }, { k: 'Sha tushlik', v: '+3 ta' }, { k: 'Jami', v: '24 ta' }],
+          desc: "Shanba (Sha) ustunidagi sanalar: 15, 22, 29 — har birida 2 ta (jami +3 ta tushlik)."
         },
         {
           label: 'Jami: 24 ✓',
           focusDays: null,
           step: 3,
-          desc: "Jami: 18 (kechki) + 3 (Cho) + 3 (Sha) = 24 marta namoyish! ✓"
+          stats: [{ k: 'Kechki', v: '18 ta' }, { k: 'Tushlik', v: '+6 ta' }, { k: 'Jami', v: '24 marta ✓', hi: true }],
+          desc: "Jami: 18 (kechki) + 3 (Cho) + 3 (Sha) = 24 marta namoyish! (=24) ✓"
+        }
+      ]
+    }
+  },
+  {
+    id: 47, cat: 'calendar',
+    q: "Jadval bo'yicha Dushanba, Seshanba, Chorshanba va Payshanba kunlari 1 soatdan matematika bor (Juma yo'q). Dekabr oyida (31 kun) matematika darsi eng ko'pi bilan qancha akademik soat bo'ladi?",
+    opts: ["19", "18", "17", "16"], ans: 0,
+    steps: [
+      "Dekabrda 31 kun = 4 to'liq hafta (28 kun) + 3 ta qo'shimcha kun.",
+      "4 to'liq haftada: 4 × 4 = 16 soat matematika.",
+      "3 ta ketma-ket qo'shimcha kun Du-Se-Cho yoki Se-Cho-Pa bo'lsa +3 soat qo'shiladi.",
+      "Eng ko'pi: 16 + 3 = 19 soat!"
+    ],
+    tip: "31 kunlik oyda istalgan 3 ta ketma-ket hafta kuni 5 marta keladi.",
+    viz: {
+      type: 'calendar',
+      days: 31,
+      startOffset: 0,
+      hiCols: [0, 1, 2, 3],
+      title: "Dekabr 1 = Dushanba → Maksimal 19 soat",
+      mathDays: [1, 2, 3, 4, 8, 9, 10, 11, 15, 16, 17, 18, 22, 23, 24, 25, 29, 30, 31],
+      dayValues: {
+        1:'1 s', 2:'1 s', 3:'1 s', 4:'1 s', 5:'0 s',
+        8:'1 s', 9:'1 s', 10:'1 s', 11:'1 s', 12:'0 s',
+        15:'1 s', 16:'1 s', 17:'1 s', 18:'1 s', 19:'0 s',
+        22:'1 s', 23:'1 s', 24:'1 s', 25:'1 s', 26:'0 s',
+        29:'1 s', 30:'1 s', 31:'1 s'
+      },
+      zeroDays: [5, 12, 19, 26],
+      daySubs: {
+        1:'=1', 2:'=2', 3:'=3', 4:'=4',
+        8:'=5', 9:'=6', 10:'=7', 11:'=8',
+        15:'=9', 16:'=10', 17:'=11', 18:'=12',
+        22:'=13', 23:'=14', 24:'=15', 25:'=16',
+        29:'=17', 30:'=18', 31:'=19'
+      },
+      states: [
+        {
+          label: '1-hafta (+4)',
+          focusDays: [1, 2, 3, 4],
+          step: 0,
+          stats: [{ k: '1-hafta', v: '4 soat' }, { k: 'Jami', v: '4 soat' }],
+          desc: "1-hafta (Du–Pa): 1, 2, 3, 4-kunlar → 4 soat matematika (Juma = 0 s)."
+        },
+        {
+          label: '2-hafta (+8)',
+          focusDays: [1, 2, 3, 4, 8, 9, 10, 11],
+          curDay: [8, 9, 10, 11],
+          step: 1,
+          stats: [{ k: '2 hafta', v: '8 soat' }, { k: 'Jami', v: '8 soat' }],
+          desc: "2-hafta: +4 soat → jami 8 soat matematika."
+        },
+        {
+          label: '3-hafta (+12)',
+          focusDays: [1, 2, 3, 4, 8, 9, 10, 11, 15, 16, 17, 18],
+          curDay: [15, 16, 17, 18],
+          step: 1,
+          stats: [{ k: '3 hafta', v: '12 soat' }, { k: 'Jami', v: '12 soat' }],
+          desc: "3-hafta: +4 soat → jami 12 soat matematika."
+        },
+        {
+          label: '4-hafta (+16)',
+          focusDays: [1, 2, 3, 4, 8, 9, 10, 11, 15, 16, 17, 18, 22, 23, 24, 25],
+          curDay: [22, 23, 24, 25],
+          step: 1,
+          stats: [{ k: '4 hafta', v: '16 soat' }, { k: 'Jami', v: '16 soat' }],
+          desc: "4 to'liq hafta: 4 × 4 = 16 soat matematika."
+        },
+        {
+          label: '29–31 (+3 = 19 ✓)',
+          focusDays: null,
+          curDay: [29, 30, 31],
+          step: 2,
+          stats: [{ k: '4 hafta', v: '16 soat' }, { k: '29–31', v: '+3 soat' }, { k: 'Jami', v: '19 soat ✓', hi: true }],
+          desc: "Oxirgi 3 kun (29-Du, 30-Se, 31-Cho): +3 soat → jami eng ko'pi 19 soat! ✓"
         }
       ]
     }
@@ -2727,9 +2977,145 @@ const PROBLEMS = [
       "1-holat: 5 ta seshanba + 4 ta juma → 5×10 + (18+12+18+12) = 110 km.",
       "2-holat: 4 ta seshanba + 5 ta juma (18 dan boshlab!) → 4×10 + (18+12+18+12+18) = 40 + 78 = 118 km!"
     ],
-    tip: "Eng katta masofa uchun ko'p yuguradigan kunni (juma) 5 martaga keltiring va 18 km dan boshlang.",
-    viz: { type: 'calendar', days: 31, startOffset: 4, title: "1-kun = Juma → 5 Juma (78 km) + 4 Sesh (40 km) = 118 km",
-      altDays: [5,12,19,26], mathDays: [1,8,15,22,29] }
+    tip: "Eng katta masofa uchun ko'p yuguradigan kunni (juma) 5 martaga keltiring va 18 km dan boshlang. Kalendar tepasidagi tugmalar bilan 118 km, 112 km va 110 km holatlarini solishtiring!",
+    viz: {
+      type: 'calendar',
+      days: 31,
+      startOffset: 4,
+      hiCols: [1, 4],
+      title: "1-kun = Juma (18 km dan) → 5 Juma (78 km) + 4 Sesh (40 km) = 118 km",
+      altDays: [5, 12, 19, 26],
+      mathDays: [1, 8, 15, 22, 29],
+      dayValues: {
+        1:'18 km', 5:'10 km', 8:'12 km', 12:'10 km', 15:'18 km',
+        19:'10 km', 22:'12 km', 26:'10 km', 29:'18 km'
+      },
+      daySubs: {
+        1:'=18', 5:'=28', 8:'=40', 12:'=50', 15:'=68',
+        19:'=78', 22:'=90', 26:'=100', 29:'=118'
+      },
+      scenarios: [
+        {
+          key: 'max118',
+          chip: '5 Juma (18 dan): 118 km ✓',
+          startOffset: 4,
+          hiCols: [1, 4],
+          title: "1-kun = Juma (18 km dan) → 5 Juma (78 km) + 4 Sesh (40 km) = 118 km",
+          altDays: [5, 12, 19, 26],
+          mathDays: [1, 8, 15, 22, 29],
+          dayValues: {
+            1:'18 km', 5:'10 km', 8:'12 km', 12:'10 km', 15:'18 km',
+            19:'10 km', 22:'12 km', 26:'10 km', 29:'18 km'
+          },
+          daySubs: {
+            1:'=18', 5:'=28', 8:'=40', 12:'=50', 15:'=68',
+            19:'=78', 22:'=90', 26:'=100', 29:'=118'
+          },
+          states: [
+            { label: '1-Ju (+18)', focusDays: [1], curDay: [1], step: 2, stats: [{ k: 'Juma', v: '18 km' }, { k: 'Seshanba', v: '0 km' }, { k: 'Jami', v: '18 km' }], desc: "1-kun (Juma): 18 km yugurdi → jami 18 km." },
+            { label: '5-Se (+10)', focusDays: [1, 5], curDay: [5], step: 2, stats: [{ k: 'Juma', v: '18 km' }, { k: 'Seshanba', v: '10 km' }, { k: 'Jami', v: '28 km' }], desc: "5-kun (Seshanba): +10 km → jami 28 km." },
+            { label: '8-Ju (+12)', focusDays: [1, 5, 8], curDay: [8], step: 2, stats: [{ k: 'Juma', v: '30 km' }, { k: 'Seshanba', v: '10 km' }, { k: 'Jami', v: '40 km' }], desc: "8-kun (Juma): +12 km → jami 40 km." },
+            { label: '12-Se (+10)', focusDays: [1, 5, 8, 12], curDay: [12], step: 2, stats: [{ k: 'Juma', v: '30 km' }, { k: 'Seshanba', v: '20 km' }, { k: 'Jami', v: '50 km' }], desc: "12-kun (Seshanba): +10 km → jami 50 km." },
+            { label: '15-Ju (+18)', focusDays: [1, 5, 8, 12, 15], curDay: [15], step: 2, stats: [{ k: 'Juma', v: '48 km' }, { k: 'Seshanba', v: '20 km' }, { k: 'Jami', v: '68 km' }], desc: "15-kun (Juma): +18 km → jami 68 km." },
+            { label: '19-Se (+10)', focusDays: [1, 5, 8, 12, 15, 19], curDay: [19], step: 2, stats: [{ k: 'Juma', v: '48 km' }, { k: 'Seshanba', v: '30 km' }, { k: 'Jami', v: '78 km' }], desc: "19-kun (Seshanba): +10 km → jami 78 km." },
+            { label: '22-Ju (+12)', focusDays: [1, 5, 8, 12, 15, 19, 22], curDay: [22], step: 2, stats: [{ k: 'Juma', v: '60 km' }, { k: 'Seshanba', v: '30 km' }, { k: 'Jami', v: '90 km' }], desc: "22-kun (Juma): +12 km → jami 90 km." },
+            { label: '26-Se (+10)', focusDays: [1, 5, 8, 12, 15, 19, 22, 26], curDay: [26], step: 2, stats: [{ k: 'Juma', v: '60 km' }, { k: 'Seshanba', v: '40 km' }, { k: 'Jami', v: '100 km' }], desc: "26-kun (Seshanba): +10 km → jami 100 km." },
+            { label: '29-Ju (+18)', focusDays: [1, 5, 8, 12, 15, 19, 22, 26, 29], curDay: [29], step: 2, stats: [{ k: 'Juma (5 ta)', v: '78 km' }, { k: 'Sesh (4 ta)', v: '40 km' }, { k: 'Jami', v: '118 km ✓', hi: true }], desc: "29-kun (Juma): +18 km → jami 118 km! ✓" },
+            { label: 'Jami: 118 ✓', focusDays: null, step: 2, stats: [{ k: 'Juma (5 ta)', v: '78 km' }, { k: 'Sesh (4 ta)', v: '40 km' }, { k: 'Jami', v: '118 km ✓', hi: true }], desc: "Eng katta natija: (18+12+18+12+18) + (4×10) = 78 + 40 = 118 km! ✓" }
+          ]
+        },
+        {
+          key: 'fri12',
+          chip: '5 Juma (12 dan): 112 km',
+          startOffset: 4,
+          hiCols: [1, 4],
+          title: "1-kun = Juma (12 km dan) → 5 Juma (72 km) + 4 Sesh (40 km) = 112 km",
+          altDays: [5, 12, 19, 26],
+          mathDays: [1, 8, 15, 22, 29],
+          dayValues: {
+            1:'12 km', 5:'10 km', 8:'18 km', 12:'10 km', 15:'12 km',
+            19:'10 km', 22:'18 km', 26:'10 km', 29:'12 km'
+          },
+          daySubs: {
+            1:'=12', 5:'=22', 8:'=40', 12:'=50', 15:'=62',
+            19:'=72', 22:'=90', 26:'=100', 29:'=112'
+          },
+          states: [
+            { label: '1-Ju (+12)', focusDays: [1], curDay: [1], step: 2, stats: [{ k: 'Juma', v: '12 km' }, { k: 'Seshanba', v: '0 km' }, { k: 'Jami', v: '12 km' }], desc: "Agar juma 12 km dan boshlansa: 1-kun = 12 km." },
+            { label: '5-Se (+10)', focusDays: [1, 5], curDay: [5], step: 2, stats: [{ k: 'Juma', v: '12 km' }, { k: 'Seshanba', v: '10 km' }, { k: 'Jami', v: '22 km' }], desc: "5-kun (Se): +10 km → 22 km." },
+            { label: '8-Ju (+18)', focusDays: [1, 5, 8], curDay: [8], step: 2, stats: [{ k: 'Juma', v: '30 km' }, { k: 'Seshanba', v: '10 km' }, { k: 'Jami', v: '40 km' }], desc: "8-kun (Ju): +18 km → 40 km." },
+            { label: '12-Se (+10)', focusDays: [1, 5, 8, 12], curDay: [12], step: 2, stats: [{ k: 'Juma', v: '30 km' }, { k: 'Seshanba', v: '20 km' }, { k: 'Jami', v: '50 km' }], desc: "12-kun (Se): +10 km → 50 km." },
+            { label: '15-Ju (+12)', focusDays: [1, 5, 8, 12, 15], curDay: [15], step: 2, stats: [{ k: 'Juma', v: '42 km' }, { k: 'Seshanba', v: '20 km' }, { k: 'Jami', v: '62 km' }], desc: "15-kun (Ju): +12 km → 62 km." },
+            { label: '19-Se (+10)', focusDays: [1, 5, 8, 12, 15, 19], curDay: [19], step: 2, stats: [{ k: 'Juma', v: '42 km' }, { k: 'Seshanba', v: '30 km' }, { k: 'Jami', v: '72 km' }], desc: "19-kun (Se): +10 km → 72 km." },
+            { label: '22-Ju (+18)', focusDays: [1, 5, 8, 12, 15, 19, 22], curDay: [22], step: 2, stats: [{ k: 'Juma', v: '60 km' }, { k: 'Seshanba', v: '30 km' }, { k: 'Jami', v: '90 km' }], desc: "22-kun (Ju): +18 km → 90 km." },
+            { label: '26-Se (+10)', focusDays: [1, 5, 8, 12, 15, 19, 22, 26], curDay: [26], step: 2, stats: [{ k: 'Juma', v: '60 km' }, { k: 'Seshanba', v: '40 km' }, { k: 'Jami', v: '100 km' }], desc: "26-kun (Se): +10 km → 100 km." },
+            { label: '29-Ju (+12)', focusDays: [1, 5, 8, 12, 15, 19, 22, 26, 29], curDay: [29], step: 2, stats: [{ k: 'Juma (5 ta)', v: '72 km' }, { k: 'Sesh (4 ta)', v: '40 km' }, { k: 'Jami', v: '112 km (kamroq)', bad: true }], desc: "29-kun (Ju): +12 km → 112 km (118 km dan 6 km kam!)." },
+            { label: 'Jami: 112', focusDays: null, step: 2, stats: [{ k: 'Juma (5 ta)', v: '72 km' }, { k: 'Sesh (4 ta)', v: '40 km' }, { k: 'Jami', v: '112 km (kamroq)', bad: true }], desc: "12 km dan boshlansa: 72 + 40 = 112 km (eng katta emas)." }
+          ]
+        },
+        {
+          key: 'tue5',
+          chip: '5 Sesh + 4 Juma: 110 km',
+          startOffset: 1,
+          hiCols: [1, 4],
+          title: "1-kun = Seshanba → 5 Sesh (50 km) + 4 Juma (60 km) = 110 km",
+          altDays: [1, 8, 15, 22, 29],
+          mathDays: [4, 11, 18, 25],
+          dayValues: {
+            1:'10 km', 4:'18 km', 8:'10 km', 11:'12 km', 15:'10 km',
+            18:'18 km', 22:'10 km', 25:'12 km', 29:'10 km'
+          },
+          daySubs: {
+            1:'=10', 4:'=28', 8:'=38', 11:'=50', 15:'=60',
+            18:'=78', 22:'=88', 25:'=100', 29:'=110'
+          },
+          states: [
+            { label: '1-Se (+10)', focusDays: [1], curDay: [1], step: 1, stats: [{ k: 'Seshanba', v: '10 km' }, { k: 'Juma', v: '0 km' }, { k: 'Jami', v: '10 km' }], desc: "1-kun (Seshanba): 10 km." },
+            { label: '4-Ju (+18)', focusDays: [1, 4], curDay: [4], step: 1, stats: [{ k: 'Seshanba', v: '10 km' }, { k: 'Juma', v: '18 km' }, { k: 'Jami', v: '28 km' }], desc: "4-kun (Ju): +18 km → 28 km." },
+            { label: '8-Se (+10)', focusDays: [1, 4, 8], curDay: [8], step: 1, stats: [{ k: 'Seshanba', v: '20 km' }, { k: 'Juma', v: '18 km' }, { k: 'Jami', v: '38 km' }], desc: "8-kun (Se): +10 km → 38 km." },
+            { label: '11-Ju (+12)', focusDays: [1, 4, 8, 11], curDay: [11], step: 1, stats: [{ k: 'Seshanba', v: '20 km' }, { k: 'Juma', v: '30 km' }, { k: 'Jami', v: '50 km' }], desc: "11-kun (Ju): +12 km → 50 km." },
+            { label: '15-Se (+10)', focusDays: [1, 4, 8, 11, 15], curDay: [15], step: 1, stats: [{ k: 'Seshanba', v: '30 km' }, { k: 'Juma', v: '30 km' }, { k: 'Jami', v: '60 km' }], desc: "15-kun (Se): +10 km → 60 km." },
+            { label: '18-Ju (+18)', focusDays: [1, 4, 8, 11, 15, 18], curDay: [18], step: 1, stats: [{ k: 'Seshanba', v: '30 km' }, { k: 'Juma', v: '48 km' }, { k: 'Jami', v: '78 km' }], desc: "18-kun (Ju): +18 km → 78 km." },
+            { label: '22-Se (+10)', focusDays: [1, 4, 8, 11, 15, 18, 22], curDay: [22], step: 1, stats: [{ k: 'Seshanba', v: '40 km' }, { k: 'Juma', v: '48 km' }, { k: 'Jami', v: '88 km' }], desc: "22-kun (Se): +10 km → 88 km." },
+            { label: '25-Ju (+12)', focusDays: [1, 4, 8, 11, 15, 18, 22, 25], curDay: [25], step: 1, stats: [{ k: 'Seshanba', v: '40 km' }, { k: 'Juma', v: '60 km' }, { k: 'Jami', v: '100 km' }], desc: "25-kun (Ju): +12 km → 100 km." },
+            { label: '29-Se (+10)', focusDays: [1, 4, 8, 11, 15, 18, 22, 25, 29], curDay: [29], step: 1, stats: [{ k: 'Sesh (5 ta)', v: '50 km' }, { k: 'Juma (4 ta)', v: '60 km' }, { k: 'Jami', v: '110 km (kamroq)', bad: true }], desc: "29-kun (Se): +10 km → 110 km (118 km dan 8 km kam!)." },
+            { label: 'Jami: 110', focusDays: null, step: 1, stats: [{ k: 'Sesh (5 ta)', v: '50 km' }, { k: 'Juma (4 ta)', v: '60 km' }, { k: 'Jami', v: '110 km (kamroq)', bad: true }], desc: "5 ta Seshanba + 4 ta Juma = 50 + 60 = 110 km (eng katta emas)." }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    id: 53, cat: 'calendar',
+    q: "Agar avgust oyining birinchi kuni yakshanba bo'lsa, unda bu oyning oxirgi kuni qaysi kun bo'ladi?",
+    opts: ["Dushanba", "Chorshanba", "Seshanba", "Yakshanba"], ans: 2,
+    steps: [
+      "Avgust oyi 31 kunlik.",
+      "1, 8, 15, 22, 29-avgust — yakshanba.",
+      "30-avgust — dushanba, 31-avgust — SESHANBA!"
+    ],
+    tip: "29-sana har doim 1-sana bilan bir xil hafta kunida keladi!",
+    viz: {
+      type: 'calendar',
+      days: 31,
+      startOffset: 6,
+      hiCols: [1, 6],
+      title: "Avgust 1 = Yakshanba → 31 = Seshanba",
+      highlights: [1, 8, 15, 22, 29],
+      warnDays: [30],
+      altDays: [31],
+      dayValues: { 1:'Ya', 8:'Ya', 15:'Ya', 22:'Ya', 29:'Ya', 30:'Du', 31:'Se ✓' },
+      daySubs: { 1:'1-Ya', 8:'+7', 15:'+14', 22:'+21', 29:'+28', 30:'+1', 31:'+2' },
+      states: [
+        { label: '1-avg (Ya)', focusDays: [1], curDay: [1], step: 0, stats: [{ k: '1-avgust', v: 'Yakshanba' }], desc: "Shart: 1-avgust — Yakshanba." },
+        { label: '8-avg (+7)', focusDays: [1, 8], curDay: [8], step: 1, stats: [{ k: '8-avgust', v: 'Yakshanba (+7)' }], desc: "1 + 7 = 8-avgust ham Yakshanba." },
+        { label: '15-avg (+14)', focusDays: [1, 8, 15], curDay: [15], step: 1, stats: [{ k: '15-avgust', v: 'Yakshanba (+14)' }], desc: "8 + 7 = 15-avgust ham Yakshanba." },
+        { label: '22-avg (+21)', focusDays: [1, 8, 15, 22], curDay: [22], step: 1, stats: [{ k: '22-avgust', v: 'Yakshanba (+21)' }], desc: "15 + 7 = 22-avgust ham Yakshanba." },
+        { label: '29-avg (+28)', focusDays: [1, 8, 15, 22, 29], curDay: [29], step: 1, stats: [{ k: '29-avgust', v: 'Yakshanba (+28)' }], desc: "22 + 7 = 29-avgust ham Yakshanba (5-yakshanba)." },
+        { label: '30-avg (Du)', focusDays: [29, 30], curDay: [30], step: 2, stats: [{ k: '29-avg', v: 'Ya' }, { k: '30-avg', v: 'Dushanba' }], desc: "30-avgust — Dushanba." },
+        { label: '31-avg (Se) ✓', focusDays: null, curDay: [31], step: 2, stats: [{ k: '29-avg', v: 'Ya' }, { k: '30-avg', v: 'Du' }, { k: '31-avg', v: 'Seshanba ✓', hi: true }], desc: "31-avgust — SESHANBA! ✓" }
+      ]
+    }
   },
   {
     id: 53, cat: 'calendar',
@@ -3803,9 +4189,9 @@ function renderVisual(p) {
       html += '<div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;width:100%;max-width:540px;">';
       for (let i = 0; i < daysStrip.length; i++) {
         const ds = daysStrip[i];
-        html += '<div class="cal-day ' + (ds.cls || '') + '" style="aspect-ratio:auto;padding:8px 4px;gap:2px;">' +
-          '<small style="opacity:0.8;">' + ds.d + '</small>' +
-          '<span style="font-size:12.5px;">' + ds.name + '</span>' +
+        html += '<div class="cal-day ' + (ds.cls || '') + '" data-widx="' + i + '" style="min-height:0;padding:8px 4px;gap:3px;">' +
+          '<span class="cal-val">' + ds.d + '</span>' +
+          '<span style="font-size:12.5px;font-weight:800;">' + ds.name + '</span>' +
           '<small>' + ds.role + '</small></div>';
       }
       html += '</div>';
@@ -3821,6 +4207,7 @@ function renderVisual(p) {
     body.innerHTML = html;
 
     const rowEls = body.querySelectorAll('.arith-row');
+    const weekCards = body.querySelectorAll('[data-widx]');
     const cap = body.querySelector('#vizCap');
 
     activeStepApplyFn = function (idx, st) {
@@ -3828,6 +4215,10 @@ function renderVisual(p) {
         const r = rows[i];
         rowEls[i].style.opacity = i <= idx ? '1' : '0.32';
         rowEls[i].classList.toggle('active', i === idx && !r.done && !r.bad);
+      }
+      for (let w = 0; w < weekCards.length; w++) {
+        weekCards[w].style.opacity = w <= idx ? '1' : '0.45';
+        weekCards[w].classList.toggle('is-week-focus', w === idx);
       }
       cap.textContent = st.desc || '';
     };
@@ -4650,38 +5041,164 @@ function renderVisual(p) {
 
   /* ------------ ENGINE 6: INTERACTIVE CALENDAR GRID ------------ */
   else if (v.type === 'calendar') {
-    const hdrs = ['Du', 'Se', 'Cho', 'Pa', 'Ju', 'Sha', 'Ya'];
-    let html = '<div style="font-size:13px;font-weight:800;color:var(--primary);text-align:center;">' + (v.title || '') + '</div>';
-    html += '<div class="cal-grid">';
-    for (let i = 0; i < 7; i++) {
-      const hiHdr = v.hiCols && v.hiCols.indexOf(i) !== -1;
-      const hdrStyle = hiHdr ? ' style="color:var(--primary);background:var(--primary-soft);border-radius:8px;"' : '';
-      html += '<div class="cal-hdr"' + hdrStyle + '>' + hdrs[i] + '</div>';
-    }
-    const startOff = v.startOffset || 0;
-    for (let e = 0; e < startOff; e++) html += '<div class="cal-day empty"></div>';
+    const scenarios = (Array.isArray(v.scenarios) && v.scenarios.length > 0) ? v.scenarios : null;
+    let curData = scenarios ? scenarios[0] : v;
+    let curScenIdx = 0;
+    let dayEls = [];
 
-    for (let d = 1; d <= v.days; d++) {
-      let cls = '';
-      let sub = '';
-      if (v.badDays && v.badDays.indexOf(d) !== -1) { cls = 'bad'; sub = '✗'; }
-      else if (v.doubleDays && v.doubleDays.indexOf(d) !== -1) { cls = 'hi'; sub = '2×'; }
-      else if (v.range && d >= v.range[0] && d <= v.range[1]) { cls = 'alt'; sub = '1×'; }
-      else if (v.highlights && v.highlights.indexOf(d) !== -1) { cls = 'hi'; }
-      else if (v.mathDays && v.mathDays.indexOf(d) !== -1) { cls = 'hi'; sub = p.id === 52 ? 'J' : 'M'; }
-      else if (v.altDays && v.altDays.indexOf(d) !== -1) { cls = 'alt'; sub = p.id === 52 ? 'S' : '★'; }
-      html += '<div class="cal-day ' + cls + '" data-day="' + d + '"><span>' + d + '</span>' + (sub ? '<small>' + sub + '</small>' : '') + '</div>';
+    if (scenarios) {
+      animStates = curData.states;
     }
-    html += '</div><div class="visual-caption" id="vizCap">' + (p.steps[0] || '') + '</div>';
-    body.innerHTML = html;
+
+    let scenBarHtml = '';
+    if (scenarios) {
+      scenBarHtml = '<div class="visual-sub-controls" id="calScenBtns">';
+      for (let s = 0; s < scenarios.length; s++) {
+        scenBarHtml += '<button class="chip-btn' + (s === 0 ? ' active' : '') + '" data-scidx="' + s + '">' + scenarios[s].chip + '</button>';
+      }
+      scenBarHtml += '</div>';
+    }
+
+    body.innerHTML =
+      scenBarHtml +
+      '<div id="calTitle" style="font-size:13px;font-weight:800;color:var(--primary);text-align:center;"></div>' +
+      '<div class="cal-grid" id="calGridHost"></div>' +
+      '<div class="rot-readout-grid" id="calStats" style="display:none;"></div>' +
+      '<div class="visual-caption" id="vizCap">' + (p.steps[0] || '') + '</div>';
+
+    const calTitleEl = body.querySelector('#calTitle');
+    const calGridHost = body.querySelector('#calGridHost');
+    const calStatsEl = body.querySelector('#calStats');
     const cap = body.querySelector('#vizCap');
-    const dayEls = body.querySelectorAll('.cal-day[data-day]');
+
+    function buildCalendarGrid(data) {
+      const hdrs = (Array.isArray(data.colHeaders) && data.colHeaders.length === 7)
+        ? data.colHeaders
+        : ['Du', 'Se', 'Cho', 'Pa', 'Ju', 'Sha', 'Ya'];
+      const daysCount = data.days || v.days || 31;
+      const startOff = typeof data.startOffset === 'number' ? data.startOffset : (v.startOffset || 0);
+      const dayValues = data.dayValues || {};
+      const daySubs = data.daySubs || {};
+      const zeroDays = data.zeroDays || [];
+
+      calTitleEl.textContent = data.title || v.title || '';
+
+      let gHtml = '';
+      for (let i = 0; i < 7; i++) {
+        const hiHdr = data.hiCols && data.hiCols.indexOf(i) !== -1;
+        const hdrStyle = hiHdr ? ' style="color:var(--primary);background:var(--primary-soft);border-radius:8px;"' : '';
+        gHtml += '<div class="cal-hdr"' + hdrStyle + '>' + hdrs[i] + '</div>';
+      }
+      for (let e = 0; e < startOff; e++) {
+        gHtml += '<div class="cal-day empty"></div>';
+      }
+
+      for (let d = 1; d <= daysCount; d++) {
+        let cls = '';
+        let valTxt = dayValues[d] || '';
+        let subTxt = daySubs[d] || '';
+        if (data.badDays && data.badDays.indexOf(d) !== -1) {
+          cls = 'bad';
+          if (!valTxt) valTxt = '✗';
+        } else if (data.doubleDays && data.doubleDays.indexOf(d) !== -1) {
+          cls = 'hi';
+          if (!valTxt) valTxt = '2×';
+        } else if (data.range && d >= data.range[0] && d <= data.range[1]) {
+          cls = 'alt';
+          if (!valTxt) valTxt = '1×';
+        } else if (data.highlights && data.highlights.indexOf(d) !== -1) {
+          cls = 'hi';
+        } else if (data.mathDays && data.mathDays.indexOf(d) !== -1) {
+          cls = 'hi';
+          if (!valTxt) valTxt = p.id === 52 ? 'J' : 'M';
+        } else if (data.warnDays && data.warnDays.indexOf(d) !== -1) {
+          cls = 'warn';
+        } else if (data.altDays && data.altDays.indexOf(d) !== -1) {
+          cls = 'alt';
+          if (!valTxt) valTxt = p.id === 52 ? 'S' : '★';
+        }
+
+        const isZero = zeroDays.indexOf(d) !== -1;
+        const hasStateMatch = Array.isArray(animStates) && animStates.some(function (st) {
+          if (!st || !st.curDay) return false;
+          return Array.isArray(st.curDay) ? st.curDay.indexOf(d) !== -1 : st.curDay === d;
+        });
+
+        gHtml += '<div class="cal-day' + (cls ? ' ' + cls : '') + (hasStateMatch ? ' is-clickable' : '') + '" data-day="' + d + '">' +
+          (valTxt ? '<span class="cal-val' + (isZero ? ' is-zero' : '') + '">' + valTxt + '</span>' : '') +
+          '<span class="cal-num">' + d + '</span>' +
+          (subTxt ? '<span class="cal-sub">' + subTxt + '</span>' : '') +
+        '</div>';
+      }
+
+      calGridHost.innerHTML = gHtml;
+      dayEls = calGridHost.querySelectorAll('.cal-day[data-day]');
+
+      for (let i = 0; i < dayEls.length; i++) {
+        dayEls[i].addEventListener('click', function () {
+          const dNum = parseInt(this.getAttribute('data-day'), 10);
+          for (let s = 0; s < animStates.length; s++) {
+            const st = animStates[s];
+            if (!st || !st.curDay) continue;
+            const match = Array.isArray(st.curDay) ? st.curDay.indexOf(dNum) !== -1 : st.curDay === dNum;
+            if (match) {
+              goToAnimState(s, true);
+              sfxTick();
+              return;
+            }
+          }
+        });
+      }
+    }
+
+    buildCalendarGrid(curData);
+
+    if (scenarios) {
+      const sBtns = body.querySelectorAll('#calScenBtns [data-scidx]');
+      for (let i = 0; i < sBtns.length; i++) {
+        sBtns[i].addEventListener('click', function () {
+          const idx = parseInt(this.getAttribute('data-scidx'), 10);
+          if (idx === curScenIdx) return;
+          stopAnim();
+          curScenIdx = idx;
+          curData = scenarios[idx];
+          animStates = curData.states;
+          for (let j = 0; j < sBtns.length; j++) {
+            sBtns[j].classList.toggle('active', j === idx);
+          }
+          buildCalendarGrid(curData);
+          renderStateStrip();
+          goToAnimState(animStates.length - 1, true);
+          sfxTick();
+        });
+      }
+    }
+
     activeStepApplyFn = function (idx, st) {
       const focus = (st && Array.isArray(st.focusDays)) ? st.focusDays : null;
+      const curDay = (st && st.curDay) ? (Array.isArray(st.curDay) ? st.curDay : [st.curDay]) : [];
       for (let i = 0; i < dayEls.length; i++) {
         const dNum = parseInt(dayEls[i].getAttribute('data-day'), 10);
-        dayEls[i].style.opacity = (!focus || focus.indexOf(dNum) !== -1) ? '1' : '0.32';
+        dayEls[i].style.opacity = (!focus || focus.indexOf(dNum) !== -1) ? '1' : '0.45';
+        dayEls[i].classList.toggle('is-cur-focus', curDay.indexOf(dNum) !== -1);
       }
+
+      if (st && Array.isArray(st.stats) && st.stats.length > 0) {
+        let sHtml = '';
+        for (let i = 0; i < st.stats.length; i++) {
+          const it = st.stats[i];
+          const style = it.hi
+            ? ' style="border-color:var(--emerald);background:var(--emerald-soft);color:var(--emerald);"'
+            : (it.bad ? ' style="border-color:var(--rose);background:var(--rose-soft);color:var(--rose);"' : '');
+          sHtml += '<span class="rot-stat"' + style + '>' + it.k + ': <strong>' + it.v + '</strong></span>';
+        }
+        calStatsEl.innerHTML = sHtml;
+        calStatsEl.style.display = 'flex';
+      } else {
+        calStatsEl.innerHTML = '';
+        calStatsEl.style.display = 'none';
+      }
+
       cap.textContent = st.desc || '';
     };
   }
